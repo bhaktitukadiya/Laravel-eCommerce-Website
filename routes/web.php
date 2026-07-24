@@ -17,4 +17,10 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
+Route::middleware(['auth'])->prefix('admin')->group(function () {
+
+        Route::get('/dashboard', [DashboardController::class,'index'])->name('dashboard');
+
+});
+
 require __DIR__.'/auth.php';
