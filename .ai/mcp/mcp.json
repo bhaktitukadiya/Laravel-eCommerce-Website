@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "laravel-boost": {
+      "command": "/Users/macbook/.config/herd-lite/bin/php",
+      "args": [
+        "/Users/macbook/Desktop/laravel/artisan",
+        "boost:mcp"
+      ]
+    }
+  }
+}
