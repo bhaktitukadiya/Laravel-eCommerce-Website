@@ -1,5 +1,8 @@
 <?php
 
+use App\Http\Controllers\Admin\PermissionController;
+use App\Http\Controllers\Admin\RoleController;
+use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Frontend\HomeController;
@@ -26,6 +29,35 @@ Route::middleware('auth')->group(function () {
 Route::middleware(['auth'])->prefix('admin')->group(function () {
 
         Route::get('/dashboard', [DashboardController::class,'index'])->name('dashboard');
+
+        // Role Management Routes
+//        Route::resource('roles', RoleController::class);
+
+        Route::get('/roles', [RoleController::class, 'index'])
+        ->middleware('permission:role.view')
+        ->name('roles.index');
+
+        Route::get('/roles/create', [RoleController::class, 'create'])
+        ->middleware('permission:role.create')
+        ->name('roles.create');
+
+        Route::post('/roles', [RoleController::class, 'store'])
+        ->middleware('permission:role.create')
+        ->name('roles.store');
+
+        Route::get('/roles/{role}/edit', [RoleController::class, 'edit'])
+        ->middleware('permission:role.edit')
+        ->name('roles.edit');
+
+        Route::put('/roles/{role}', [RoleController::class, 'update'])
+        ->middleware('permission:role.edit')
+        ->name('roles.update');
+
+        Route::delete('/roles/{role}', [RoleController::class, 'destroy'])
+        ->middleware('permission:role.delete')
+        ->name('roles.destroy');
+        Route::resource('permissions', PermissionController::class);
+        Route::resource('users', UserController::class);
 
 });
 

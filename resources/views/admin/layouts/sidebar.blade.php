@@ -39,6 +39,24 @@
         Customers
     </a>
 
+    @can('role.view')
+        <a href="{{ route('roles.index') }}">
+            Roles
+        </a>
+    @endcan
+
+    @can('permission.view')
+        <a href="{{ route('permissions.index') }}">
+            Permissions
+        </a>
+    @endcan
+
+    @can('user.view')
+        <a href="{{ route('users.index') }}">
+            Users
+        </a>
+    @endcan
+
     <a href="#">
         <i class="fa fa-star"></i>
         Reviews
