@@ -1,1 +1,63 @@
-<?php
+<div class="sidebar position-fixed">
+
+    <h4 class="text-center text-white py-3">E-Commerce</h4>
+
+    <a
+        class="{{ request()->routeIs('dashboard') ? 'bg-primary' : '' }}"
+        href="{{ route('dashboard') }}"
+    >
+        Dashboard
+    </a>
+
+    <a href="#">
+        <i class="fa fa-list"></i>
+        Category
+    </a>
+
+    <a href="#">
+        <i class="fa fa-folder"></i>
+        Sub Category
+    </a>
+
+    <a href="#">
+        <i class="fa fa-tag"></i>
+        Brand
+    </a>
+
+    <a href="#">
+        <i class="fa fa-box"></i>
+        Products
+    </a>
+
+    <a href="#">
+        <i class="fa fa-cart-shopping"></i>
+        Orders
+    </a>
+
+    <a href="#">
+        <i class="fa fa-users"></i>
+        Customers
+    </a>
+
+    <a href="#">
+        <i class="fa fa-star"></i>
+        Reviews
+    </a>
+
+    <a href="#">
+        <i class="fa fa-envelope"></i>
+        Subscribers
+    </a>
+
+    <a href="#">
+        <i class="fa fa-cog"></i>
+        Settings
+    </a>
+
+    <form action="{{ route('logout') }}" method="POST">
+
+        @csrf
+        <button class="btn btn-danger w-100 mt-3">Logout</button>
+
+    </form>
+</div>

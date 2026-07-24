@@ -1,0 +1,32 @@
+body{
+    background:#f4f6f9;
+}
+
+.sidebar{
+    width:260px;
+    min-height:100vh;
+    background:#212529;
+}
+
+.sidebar a{
+    color:#fff;
+    text-decoration:none;
+    display:block;
+    padding:12px 20px;
+}
+
+.sidebar a:hover{
+    background:#0d6efd;
+}
+
+.content{
+    margin-left:260px;
+}
+
+.topbar{
+    height:60px;
+}
+
+.card-box{
+    border-radius:10px;
+}
