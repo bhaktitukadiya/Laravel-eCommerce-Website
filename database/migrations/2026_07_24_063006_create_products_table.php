@@ -21,6 +21,11 @@ return new class extends Migration
             $table->text('description')->nullable();
             $table->decimal('price', 10, 2);
             $table->decimal('sale_price', 10, 2)->nullable();
+            $table->enum('discount_type', ['percent', 'fixed'])->nullable();
+            $table->decimal('discount_value', 10, 2)->nullable();
+            $table->dateTime('discount_start_date')->nullable();
+            $table->dateTime('discount_end_date')->nullable();
+            $table->string('video_link')->nullable();
             $table->string('sku')->nullable();
             $table->integer('quantity')->default(0);
             $table->string('image')->nullable();

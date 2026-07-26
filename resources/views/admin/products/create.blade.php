@@ -12,10 +12,11 @@
         <form action="{{ route('admin.products.store') }}" method="POST" enctype="multipart/form-data">
             @csrf
 
+            <!-- Basic Info -->
             <div class="row">
                 <div class="col-md-5 mb-3">
                     <label for="name" class="form-label font-weight-bold">Product Name <span class="text-danger">*</span></label>
-                    <input type="text" name="name" id="name" class="form-control @error('name') is-invalid @enderror" value="{{ old('name') }}" placeholder="e.g. Wireless Noise Cancelling Headphones" required>
+                    <input type="text" name="name" id="name" class="form-control @error('name') is-invalid @enderror" value="{{ old('name') }}" placeholder="e.g. Wireless Headphones" required>
                     @error('name')
                         <div class="invalid-feedback">{{ $message }}</div>
                     @enderror
@@ -67,9 +68,10 @@
                 </div>
             </div>
 
+            <!-- Pricing & Inventory -->
             <div class="row">
                 <div class="col-md-4 mb-3">
-                    <label for="price" class="form-label font-weight-bold">Price ($) <span class="text-danger">*</span></label>
+                    <label for="price" class="form-label font-weight-bold">Regular Price ($) <span class="text-danger">*</span></label>
                     <input type="number" step="0.01" name="price" id="price" class="form-control @error('price') is-invalid @enderror" value="{{ old('price') }}" placeholder="99.99" required>
                     @error('price')
                         <div class="invalid-feedback">{{ $message }}</div>
@@ -93,6 +95,79 @@
                 </div>
             </div>
 
+            <!-- Discount Section -->
+            <div class="card mb-4 bg-light border">
+                <div class="card-header bg-white font-weight-bold"><i class="fa fa-percent me-2 text-primary"></i>Product Discount Settings</div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-3 mb-3">
+                            <label for="discount_type" class="form-label font-weight-bold">Discount Type</label>
+                            <select name="discount_type" id="discount_type" class="form-select @error('discount_type') is-invalid @enderror">
+                                <option value="">No Discount</option>
+                                <option value="percent" {{ old('discount_type') == 'percent' ? 'selected' : '' }}>Percentage (%)</option>
+                                <option value="fixed" {{ old('discount_type') == 'fixed' ? 'selected' : '' }}>Fixed Amount ($)</option>
+                            </select>
+                            @error('discount_type')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+                        </div>
+
+                        <div class="col-md-3 mb-3">
+                            <label for="discount_value" class="form-label font-weight-bold">Discount Value</label>
+                            <input type="number" step="0.01" name="discount_value" id="discount_value" class="form-control @error('discount_value') is-invalid @enderror" value="{{ old('discount_value') }}" placeholder="e.g. 15">
+                            @error('discount_value')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+                        </div>
+
+                        <div class="col-md-3 mb-3">
+                            <label for="discount_start_date" class="form-label font-weight-bold">Start Date</label>
+                            <input type="datetime-local" name="discount_start_date" id="discount_start_date" class="form-control @error('discount_start_date') is-invalid @enderror" value="{{ old('discount_start_date') }}">
+                            @error('discount_start_date')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+                        </div>
+
+                        <div class="col-md-3 mb-3">
+                            <label for="discount_end_date" class="form-label font-weight-bold">End Date</label>
+                            <input type="datetime-local" name="discount_end_date" id="discount_end_date" class="form-control @error('discount_end_date') is-invalid @enderror" value="{{ old('discount_end_date') }}">
+                            @error('discount_end_date')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Media & Gallery -->
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <label for="image" class="form-label font-weight-bold">Thumbnail Image</label>
+                    <input type="file" name="image" id="image" class="form-control @error('image') is-invalid @enderror" accept="image/*">
+                    @error('image')
+                        <div class="invalid-feedback">{{ $message }}</div>
+                    @enderror
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <label for="gallery" class="form-label font-weight-bold">Image Gallery (Multiple)</label>
+                    <input type="file" name="gallery[]" id="gallery" class="form-control @error('gallery.*') is-invalid @enderror" accept="image/*" multiple>
+                    <small class="text-muted">You can select multiple images at once.</small>
+                    @error('gallery.*')
+                        <div class="invalid-feedback">{{ $message }}</div>
+                    @enderror
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <label for="video_link" class="form-label font-weight-bold">Video Gallery URL</label>
+                    <input type="url" name="video_link" id="video_link" class="form-control @error('video_link') is-invalid @enderror" value="{{ old('video_link') }}" placeholder="https://youtube.com/watch?v=...">
+                    <small class="text-muted">YouTube, Vimeo, or MP4 URL.</small>
+                    @error('video_link')
+                        <div class="invalid-feedback">{{ $message }}</div>
+                    @enderror
+                </div>
+            </div>
+
             <div class="row">
                 <div class="col-md-6 mb-3">
                     <label for="sku" class="form-label font-weight-bold">SKU (Stock Keeping Unit)</label>
@@ -102,15 +177,7 @@
                     @enderror
                 </div>
 
-                <div class="col-md-3 mb-3">
-                    <label for="image" class="form-label font-weight-bold">Product Image</label>
-                    <input type="file" name="image" id="image" class="form-control @error('image') is-invalid @enderror" accept="image/*">
-                    @error('image')
-                        <div class="invalid-feedback">{{ $message }}</div>
-                    @enderror
-                </div>
-
-                <div class="col-md-3 mb-3">
+                <div class="col-md-6 mb-3">
                     <label for="status" class="form-label font-weight-bold">Status <span class="text-danger">*</span></label>
                     <select name="status" id="status" class="form-select @error('status') is-invalid @enderror" required>
                         <option value="1" {{ old('status', '1') == '1' ? 'selected' : '' }}>Active</option>

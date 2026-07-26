@@ -41,6 +41,14 @@
         Products
     </a>
 
+    <a
+        class="{{ request()->routeIs('admin.coupons.*') ? 'bg-primary' : '' }}"
+        href="{{ route('admin.coupons.index') }}"
+    >
+        <i class="fa fa-ticket"></i>
+        Coupons
+    </a>
+
     <a href="#">
         <i class="fa fa-cart-shopping"></i>
         Orders

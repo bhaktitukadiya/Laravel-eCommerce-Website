@@ -12,6 +12,7 @@ use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\SubCategoryController;
 use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\BrandController;
+use App\Http\Controllers\Admin\CouponController;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
@@ -34,11 +35,13 @@ Route::middleware(['auth'])->prefix('admin')->group(function () {
 
         Route::get('/dashboard', [DashboardController::class,'index'])->name('dashboard');
 
-        // Categories, Sub Categories, Brands & Products Management
+        // Categories, Sub Categories, Brands, Products & Coupons Management
         Route::resource('categories', CategoryController::class)->names('admin.categories');
         Route::resource('sub-categories', SubCategoryController::class)->names('admin.sub-categories');
         Route::resource('brands', BrandController::class)->names('admin.brands');
         Route::resource('products', ProductController::class)->names('admin.products');
+        Route::delete('product-images/{productImage}', [ProductController::class, 'deleteGalleryImage'])->name('admin.products.gallery.destroy');
+        Route::resource('coupons', CouponController::class)->names('admin.coupons');
 
         // Role Management Routes
 //        Route::resource('roles', RoleController::class);

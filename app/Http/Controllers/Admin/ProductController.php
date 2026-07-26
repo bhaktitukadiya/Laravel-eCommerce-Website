@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Brand;
 use App\Models\Category;
 use App\Models\Product;
+use App\Models\ProductImage;
 use App\Models\SubCategory;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
@@ -70,9 +71,15 @@ class ProductController extends Controller
             'description' => 'nullable|string',
             'price' => 'required|numeric|min:0',
             'sale_price' => 'nullable|numeric|min:0|lt:price',
+            'discount_type' => 'nullable|in:percent,fixed',
+            'discount_value' => 'nullable|numeric|min:0',
+            'discount_start_date' => 'nullable|date',
+            'discount_end_date' => 'nullable|date|after_or_equal:discount_start_date',
+            'video_link' => 'nullable|url|max:255',
             'sku' => 'nullable|string|max:100|unique:products,sku',
             'quantity' => 'required|integer|min:0',
             'image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
+            'gallery.*' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
             'status' => 'required|boolean',
         ]);
 
@@ -81,7 +88,7 @@ class ProductController extends Controller
             $imagePath = $request->file('image')->store('products', 'public');
         }
 
-        Product::create([
+        $product = Product::create([
             'category_id' => $request->category_id,
             'sub_category_id' => $request->sub_category_id,
             'brand_id' => $request->brand_id,
@@ -90,17 +97,32 @@ class ProductController extends Controller
             'description' => $request->description,
             'price' => $request->price,
             'sale_price' => $request->sale_price,
+            'discount_type' => $request->discount_type,
+            'discount_value' => $request->discount_value,
+            'discount_start_date' => $request->discount_start_date,
+            'discount_end_date' => $request->discount_end_date,
+            'video_link' => $request->video_link,
             'sku' => $request->sku ?: 'PRD-' . strtoupper(Str::random(8)),
             'quantity' => $request->quantity,
             'image' => $imagePath,
             'status' => $request->status,
         ]);
 
+        if ($request->hasFile('gallery')) {
+            foreach ($request->file('gallery') as $galleryFile) {
+                $path = $galleryFile->store('products/gallery', 'public');
+                $product->images()->create([
+                    'image' => $path,
+                ]);
+            }
+        }
+
         return redirect()->route('admin.products.index')->with('success', 'Product created successfully.');
     }
 
     public function edit(Product $product)
     {
+        $product->load('images');
         $categories = Category::where('status', true)->get();
         $subCategories = SubCategory::where('status', true)->get();
         $brands = Brand::where('status', true)->get();
@@ -117,9 +139,15 @@ class ProductController extends Controller
             'description' => 'nullable|string',
             'price' => 'required|numeric|min:0',
             'sale_price' => 'nullable|numeric|min:0|lt:price',
+            'discount_type' => 'nullable|in:percent,fixed',
+            'discount_value' => 'nullable|numeric|min:0',
+            'discount_start_date' => 'nullable|date',
+            'discount_end_date' => 'nullable|date|after_or_equal:discount_start_date',
+            'video_link' => 'nullable|url|max:255',
             'sku' => 'nullable|string|max:100|unique:products,sku,' . $product->id,
             'quantity' => 'required|integer|min:0',
             'image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
+            'gallery.*' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
             'status' => 'required|boolean',
         ]);
 
@@ -132,6 +160,11 @@ class ProductController extends Controller
             'description' => $request->description,
             'price' => $request->price,
             'sale_price' => $request->sale_price,
+            'discount_type' => $request->discount_type,
+            'discount_value' => $request->discount_value,
+            'discount_start_date' => $request->discount_start_date,
+            'discount_end_date' => $request->discount_end_date,
+            'video_link' => $request->video_link,
             'sku' => $request->sku,
             'quantity' => $request->quantity,
             'status' => $request->status,
@@ -146,6 +179,15 @@ class ProductController extends Controller
 
         $product->update($data);
 
+        if ($request->hasFile('gallery')) {
+            foreach ($request->file('gallery') as $galleryFile) {
+                $path = $galleryFile->store('products/gallery', 'public');
+                $product->images()->create([
+                    'image' => $path,
+                ]);
+            }
+        }
+
         return redirect()->route('admin.products.index')->with('success', 'Product updated successfully.');
     }
 
@@ -155,8 +197,25 @@ class ProductController extends Controller
             Storage::disk('public')->delete($product->image);
         }
 
+        foreach ($product->images as $img) {
+            if ($img->image && Storage::disk('public')->exists($img->image)) {
+                Storage::disk('public')->delete($img->image);
+            }
+        }
+
         $product->delete();
 
         return redirect()->route('admin.products.index')->with('success', 'Product deleted successfully.');
+    }
+
+    public function deleteGalleryImage(ProductImage $productImage)
+    {
+        if ($productImage->image && Storage::disk('public')->exists($productImage->image)) {
+            Storage::disk('public')->delete($productImage->image);
+        }
+
+        $productImage->delete();
+
+        return back()->with('success', 'Gallery image deleted successfully.');
     }
 }

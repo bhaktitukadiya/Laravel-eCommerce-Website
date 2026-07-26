@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Product extends Model
 {
@@ -16,14 +17,33 @@ class Product extends Model
         'description',
         'price',
         'sale_price',
+        'discount_type',
+        'discount_value',
+        'discount_start_date',
+        'discount_end_date',
+        'video_link',
         'sku',
         'quantity',
         'image',
         'status',
     ];
 
+    protected $casts = [
+        'discount_start_date' => 'datetime',
+        'discount_end_date' => 'datetime',
+        'status' => 'boolean',
+    ];
+
     /**
-     * Get the category of the product.
+     * Get product gallery images.
+     */
+    public function images(): HasMany
+    {
+        return $this->hasMany(ProductImage::class);
+    }
+
+    /**
+     * Get category of the product.
      */
     public function category(): BelongsTo
     {
@@ -31,7 +51,7 @@ class Product extends Model
     }
 
     /**
-     * Get the sub category of the product.
+     * Get sub category of the product.
      */
     public function subCategory(): BelongsTo
     {
@@ -39,10 +59,42 @@ class Product extends Model
     }
 
     /**
-     * Get the brand of the product.
+     * Get brand of the product.
      */
     public function brand(): BelongsTo
     {
         return $this->belongsTo(Brand::class);
+    }
+
+    /**
+     * Calculate current effective discounted price.
+     */
+    public function getDiscountedPriceAttribute(): float
+    {
+        $basePrice = (float)($this->sale_price ?: $this->price);
+
+        if (!$this->discount_type || !$this->discount_value) {
+            return $basePrice;
+        }
+
+        $now = now();
+        if ($this->discount_start_date && $now->lt($this->discount_start_date)) {
+            return $basePrice;
+        }
+
+        if ($this->discount_end_date && $now->gt($this->discount_end_date)) {
+            return $basePrice;
+        }
+
+        if ($this->discount_type === 'percent') {
+            $discount = ($basePrice * $this->discount_value) / 100;
+            return max(0, round($basePrice - $discount, 2));
+        }
+
+        if ($this->discount_type === 'fixed') {
+            return max(0, round($basePrice - $this->discount_value, 2));
+        }
+
+        return $basePrice;
     }
 }

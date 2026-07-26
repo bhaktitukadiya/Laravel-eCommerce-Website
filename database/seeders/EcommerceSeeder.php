@@ -110,5 +110,29 @@ class EcommerceSeeder extends Seeder
         if (!empty($products)) {
             DB::table('products')->insert($products);
         }
+
+        // Seed Sample Coupons
+        \App\Models\Coupon::create([
+            'code' => 'WELCOME20',
+            'discount_type' => 'percent',
+            'discount_value' => 20,
+            'min_purchase' => 50,
+            'max_discount' => 100,
+            'start_date' => now(),
+            'end_date' => now()->addMonths(3),
+            'total_use_limit' => 500,
+            'status' => true,
+        ]);
+
+        \App\Models\Coupon::create([
+            'code' => 'FLAT15',
+            'discount_type' => 'fixed',
+            'discount_value' => 15,
+            'min_purchase' => 30,
+            'start_date' => now(),
+            'end_date' => now()->addMonths(6),
+            'total_use_limit' => 200,
+            'status' => true,
+        ]);
     }
 }
