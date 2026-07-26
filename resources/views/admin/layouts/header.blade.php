@@ -38,7 +38,7 @@
                 </a>
                 <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0 mt-2">
                     <li class="dropdown-header bg-light fw-bold text-muted small py-2 px-3">ACCOUNT</li>
-                    <li><a class="dropdown-item py-2 px-3 small" href="{{ route('profile.edit') }}"><i class="fa fa-user me-2 text-muted"></i> Profile Settings</a></li>
+                    <li><a class="dropdown-item py-2 px-3 small" href="{{ route('admin.profile.index') }}"><i class="fa fa-user me-2 text-muted"></i> Admin Profile</a></li>
                     <li><hr class="dropdown-divider my-1"></li>
                     <li>
                         <form action="{{ route('logout') }}" method="POST">

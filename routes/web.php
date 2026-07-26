@@ -15,7 +15,10 @@ use App\Http\Controllers\Admin\BrandController;
 use App\Http\Controllers\Admin\CouponController;
 use App\Http\Controllers\Admin\OrderController;
 use App\Http\Controllers\Admin\CustomerController as AdminCustomerController;
+use App\Http\Controllers\Admin\GeneralSettingController;
 use App\Http\Controllers\Admin\PaymentSettingController;
+use App\Http\Controllers\Admin\ProfileController as AdminProfileController;
+use App\Http\Controllers\Admin\ReviewController as AdminReviewController;
 use App\Http\Controllers\Admin\SubscriberController as AdminSubscriberController;
 use App\Http\Controllers\Frontend\CheckoutController;
 use App\Http\Controllers\Frontend\NewsletterController;
@@ -50,6 +53,11 @@ Route::middleware(['auth'])->prefix('admin')->group(function () {
 
         Route::get('/dashboard', [DashboardController::class,'index'])->name('dashboard');
 
+        // Admin Profile Management Routes
+        Route::get('profile', [AdminProfileController::class, 'index'])->name('admin.profile.index');
+        Route::put('profile', [AdminProfileController::class, 'updateProfile'])->name('admin.profile.update');
+        Route::put('profile/password', [AdminProfileController::class, 'updatePassword'])->name('admin.profile.password');
+
         // Categories, Sub Categories, Brands, Products & Coupons Management
         Route::resource('categories', CategoryController::class)->names('admin.categories');
         Route::resource('sub-categories', SubCategoryController::class)->names('admin.sub-categories');
@@ -61,8 +69,12 @@ Route::middleware(['auth'])->prefix('admin')->group(function () {
         Route::patch('orders/{order}/status', [OrderController::class, 'updateStatus'])->name('admin.orders.update-status');
         Route::resource('customers', AdminCustomerController::class)->only(['index', 'show', 'destroy'])->names('admin.customers');
         Route::patch('customers/{customer}/toggle-status', [AdminCustomerController::class, 'toggleStatus'])->name('admin.customers.toggle-status');
+        Route::resource('reviews', AdminReviewController::class)->only(['index', 'show', 'destroy'])->names('admin.reviews');
+        Route::patch('reviews/{review}/toggle-status', [AdminReviewController::class, 'toggleStatus'])->name('admin.reviews.toggle-status');
         Route::get('settings/payment', [PaymentSettingController::class, 'index'])->name('admin.settings.payment.index');
         Route::post('settings/payment', [PaymentSettingController::class, 'update'])->name('admin.settings.payment.update');
+        Route::get('settings/general', [GeneralSettingController::class, 'index'])->name('admin.settings.general.index');
+        Route::post('settings/general', [GeneralSettingController::class, 'update'])->name('admin.settings.general.update');
 
         // Subscriber Management Routes
         Route::get('subscribers', [AdminSubscriberController::class, 'index'])->name('admin.subscribers.index');
