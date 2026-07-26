@@ -28,7 +28,20 @@ class AuthenticatedSessionController extends Controller
 
         $request->session()->regenerate();
 
-        return redirect()->intended(route('dashboard', absolute: false));
+        $user = Auth::user();
+
+        if ($user) {
+            if ($user->hasAnyRole(['Admin', 'Manager', 'Staff'])) {
+                return redirect()->intended(route('dashboard', absolute: false));
+            }
+
+            if ($user->roles->isEmpty()) {
+                \Spatie\Permission\Models\Role::firstOrCreate(['name' => 'Customer', 'guard_name' => 'web']);
+                $user->assignRole('Customer');
+            }
+        }
+
+        return redirect()->intended(route('customer.dashboard', absolute: false));
     }
 
     /**

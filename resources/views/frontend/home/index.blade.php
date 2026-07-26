@@ -7,9 +7,14 @@
 <h1>Welcome to Laravel E-Commerce</h1>
 
 @auth
-    <a href="{{ route('dashboard') }}">Dashboard</a>
+    @if(Auth::user()->hasAnyRole(['Admin', 'Manager', 'Staff']))
+        <a href="{{ route('dashboard') }}" class="text-indigo-600 underline">Admin Dashboard</a>
+    @else
+        <a href="{{ route('customer.dashboard') }}" class="text-indigo-600 underline">My Account Dashboard</a>
+    @endif
 @else
-    <a href="{{ route('login') }}">Login</a>
+    <a href="{{ route('login') }}" class="text-indigo-600 underline">Login</a> |
+    <a href="{{ route('register') }}" class="text-indigo-600 underline">Register</a>
 @endauth
 </body>
 </html>

@@ -6,14 +6,14 @@ use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Frontend\HomeController;
+use App\Http\Controllers\Frontend\CustomerController;
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\CategoryController;
+use App\Http\Controllers\Admin\SubCategoryController;
+use App\Http\Controllers\Admin\ProductController;
+use App\Http\Controllers\Admin\BrandController;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
-
-
-Route::get('/dashboard', function () {
-    return view('dashboard');
-})->middleware(['auth', 'verified'])->name('dashboard');
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])
@@ -22,13 +22,23 @@ Route::middleware('auth')->group(function () {
         ->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])
         ->name('profile.destroy');
-    Route::get('/dashboard', [DashboardController::class, 'index'])
-        ->name('dashboard');
+});
+
+// Customer Routes
+Route::middleware(['auth', 'role:Customer'])->prefix('customer')->as('customer.')->group(function () {
+    Route::get('/dashboard', [CustomerController::class, 'dashboard'])->name('dashboard');
+    Route::get('/orders', [CustomerController::class, 'orders'])->name('orders');
 });
 
 Route::middleware(['auth'])->prefix('admin')->group(function () {
 
         Route::get('/dashboard', [DashboardController::class,'index'])->name('dashboard');
+
+        // Categories, Sub Categories, Brands & Products Management
+        Route::resource('categories', CategoryController::class)->names('admin.categories');
+        Route::resource('sub-categories', SubCategoryController::class)->names('admin.sub-categories');
+        Route::resource('brands', BrandController::class)->names('admin.brands');
+        Route::resource('products', ProductController::class)->names('admin.products');
 
         // Role Management Routes
 //        Route::resource('roles', RoleController::class);

@@ -12,9 +12,24 @@
 
                 <!-- Navigation Links -->
                 <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
-                    <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
-                        {{ __('Dashboard') }}
+                    <x-nav-link :href="route('home')" :active="request()->routeIs('home')">
+                        {{ __('Home') }}
                     </x-nav-link>
+
+                    @auth
+                        @if(Auth::user()->hasAnyRole(['Admin', 'Manager', 'Staff']))
+                            <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
+                                {{ __('Admin Dashboard') }}
+                            </x-nav-link>
+                        @else
+                            <x-nav-link :href="route('customer.dashboard')" :active="request()->routeIs('customer.dashboard')">
+                                {{ __('My Account') }}
+                            </x-nav-link>
+                            <x-nav-link :href="route('customer.orders')" :active="request()->routeIs('customer.orders')">
+                                {{ __('My Orders') }}
+                            </x-nav-link>
+                        @endif
+                    @endauth
                 </div>
             </div>
 

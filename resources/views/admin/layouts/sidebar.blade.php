@@ -9,22 +9,34 @@
         Dashboard
     </a>
 
-    <a href="#">
+    <a
+        class="{{ request()->routeIs('admin.categories.*') ? 'bg-primary' : '' }}"
+        href="{{ route('admin.categories.index') }}"
+    >
         <i class="fa fa-list"></i>
         Category
     </a>
 
-    <a href="#">
+    <a
+        class="{{ request()->routeIs('admin.sub-categories.*') ? 'bg-primary' : '' }}"
+        href="{{ route('admin.sub-categories.index') }}"
+    >
         <i class="fa fa-folder"></i>
         Sub Category
     </a>
 
-    <a href="#">
+    <a
+        class="{{ request()->routeIs('admin.brands.*') ? 'bg-primary' : '' }}"
+        href="{{ route('admin.brands.index') }}"
+    >
         <i class="fa fa-tag"></i>
         Brand
     </a>
 
-    <a href="#">
+    <a
+        class="{{ request()->routeIs('admin.products.*') ? 'bg-primary' : '' }}"
+        href="{{ route('admin.products.index') }}"
+    >
         <i class="fa fa-box"></i>
         Products
     </a>
