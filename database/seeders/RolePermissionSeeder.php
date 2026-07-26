@@ -97,11 +97,36 @@ class RolePermissionSeeder extends Seeder
             ['email' => 'rrtukadiya@gmail.com'],
             [
                 'name' => 'admin',
+                'phone' => '+1 555-0199',
                 'password' => \Illuminate\Support\Facades\Hash::make('password'),
+                'status' => true,
                 'email_verified_at' => now(),
             ]
         );
-
         $adminUser->syncRoles([$admin]);
+
+        $managerUser = \App\Models\User::updateOrCreate(
+            ['email' => 'manager@example.com'],
+            [
+                'name' => 'Store Manager',
+                'phone' => '+1 555-0188',
+                'password' => \Illuminate\Support\Facades\Hash::make('password'),
+                'status' => true,
+                'email_verified_at' => now(),
+            ]
+        );
+        $managerUser->syncRoles([$manager]);
+
+        $staffUser = \App\Models\User::updateOrCreate(
+            ['email' => 'staff@example.com'],
+            [
+                'name' => 'Support Staff',
+                'phone' => '+1 555-0177',
+                'password' => \Illuminate\Support\Facades\Hash::make('password'),
+                'status' => true,
+                'email_verified_at' => now(),
+            ]
+        );
+        $staffUser->syncRoles([$staff]);
     }
 }

@@ -119,7 +119,7 @@ class RoleController extends Controller implements HasMiddleware
         $role->syncPermissions($request->permissions ?? []);
 
         return redirect()
-            ->route('roles.index')
+            ->route('admin.roles.index')
             ->with('success', 'Role updated successfully.');
     }
 

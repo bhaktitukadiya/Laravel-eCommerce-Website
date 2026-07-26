@@ -134,5 +134,80 @@ class EcommerceSeeder extends Seeder
             'total_use_limit' => 200,
             'status' => true,
         ]);
+
+        // Seed Sample Customers
+        $customerRole = \Spatie\Permission\Models\Role::firstOrCreate(['name' => 'Customer']);
+        $customerUsers = [];
+
+        for ($c = 1; $c <= 10; $c++) {
+            $cust = \App\Models\User::create([
+                'name' => $faker->name,
+                'email' => "customer{$c}@example.com",
+                'phone' => $faker->phoneNumber,
+                'password' => \Illuminate\Support\Facades\Hash::make('password'),
+                'status' => true,
+                'email_verified_at' => now(),
+            ]);
+            $cust->assignRole($customerRole);
+            $customerUsers[] = $cust;
+        }
+
+        // Seed Sample Orders
+        $allProducts = \App\Models\Product::take(50)->get();
+        $statuses = ['pending', 'processing', 'shipped', 'delivered', 'cancelled'];
+        $paymentStatuses = ['pending', 'paid', 'paid', 'paid', 'refunded'];
+
+        for ($o = 1; $o <= 25; $o++) {
+            $numItems = rand(1, 4);
+            $selectedProducts = $allProducts->random($numItems);
+            $assignedCustomer = $customerUsers[array_rand($customerUsers)];
+
+            $subtotal = 0;
+            $itemsData = [];
+
+            foreach ($selectedProducts as $p) {
+                $qty = rand(1, 3);
+                $itemTotal = $p->price * $qty;
+                $subtotal += $itemTotal;
+
+                $itemsData[] = [
+                    'product_id' => $p->id,
+                    'product_name' => $p->name,
+                    'price' => $p->price,
+                    'quantity' => $qty,
+                    'total' => $itemTotal,
+                ];
+            }
+
+            $shippingCost = rand(5, 15);
+            $grandTotal = $subtotal + $shippingCost;
+            $st = $statuses[array_rand($statuses)];
+            $paySt = $paymentStatuses[array_rand($paymentStatuses)];
+
+            $order = \App\Models\Order::create([
+                'order_number' => 'ORD-' . date('Y') . '-' . str_pad($o, 5, '0', STR_PAD_LEFT),
+                'user_id' => $assignedCustomer->id,
+                'subtotal' => $subtotal,
+                'discount_amount' => 0,
+                'coupon_code' => null,
+                'shipping_cost' => $shippingCost,
+                'grand_total' => $grandTotal,
+                'payment_method' => rand(0, 1) ? 'cod' : 'stripe',
+                'payment_status' => $paySt,
+                'order_status' => $st,
+                'shipping_name' => $assignedCustomer->name,
+                'shipping_email' => $assignedCustomer->email,
+                'shipping_phone' => $assignedCustomer->phone,
+                'shipping_address' => $faker->streetAddress,
+                'shipping_city' => $faker->city,
+                'shipping_state' => $faker->state,
+                'shipping_zip' => $faker->postcode,
+                'shipping_country' => 'United States',
+            ]);
+
+            foreach ($itemsData as $item) {
+                $order->items()->create($item);
+            }
+        }
     }
 }

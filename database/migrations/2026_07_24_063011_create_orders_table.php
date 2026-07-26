@@ -13,6 +13,25 @@ return new class extends Migration
     {
         Schema::create('orders', function (Blueprint $table) {
             $table->id();
+            $table->string('order_number')->unique();
+            $table->foreignId('user_id')->nullable()->constrained()->onDelete('set null');
+            $table->decimal('subtotal', 10, 2);
+            $table->decimal('discount_amount', 10, 2)->default(0);
+            $table->string('coupon_code')->nullable();
+            $table->decimal('shipping_cost', 10, 2)->default(0);
+            $table->decimal('grand_total', 10, 2);
+            $table->string('payment_method')->default('cod');
+            $table->enum('payment_status', ['pending', 'paid', 'failed', 'refunded'])->default('pending');
+            $table->enum('order_status', ['pending', 'processing', 'shipped', 'delivered', 'cancelled'])->default('pending');
+            $table->string('shipping_name');
+            $table->string('shipping_email');
+            $table->string('shipping_phone');
+            $table->text('shipping_address');
+            $table->string('shipping_city');
+            $table->string('shipping_state')->nullable();
+            $table->string('shipping_zip')->nullable();
+            $table->string('shipping_country')->default('USA');
+            $table->text('notes')->nullable();
             $table->timestamps();
         });
     }

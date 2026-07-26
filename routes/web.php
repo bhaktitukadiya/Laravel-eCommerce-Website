@@ -13,6 +13,8 @@ use App\Http\Controllers\Admin\SubCategoryController;
 use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\BrandController;
 use App\Http\Controllers\Admin\CouponController;
+use App\Http\Controllers\Admin\OrderController;
+use App\Http\Controllers\Admin\CustomerController as AdminCustomerController;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
@@ -42,6 +44,10 @@ Route::middleware(['auth'])->prefix('admin')->group(function () {
         Route::resource('products', ProductController::class)->names('admin.products');
         Route::delete('product-images/{productImage}', [ProductController::class, 'deleteGalleryImage'])->name('admin.products.gallery.destroy');
         Route::resource('coupons', CouponController::class)->names('admin.coupons');
+        Route::resource('orders', OrderController::class)->only(['index', 'show', 'destroy'])->names('admin.orders');
+        Route::patch('orders/{order}/status', [OrderController::class, 'updateStatus'])->name('admin.orders.update-status');
+        Route::resource('customers', AdminCustomerController::class)->only(['index', 'show', 'destroy'])->names('admin.customers');
+        Route::patch('customers/{customer}/toggle-status', [AdminCustomerController::class, 'toggleStatus'])->name('admin.customers.toggle-status');
 
         // Role Management Routes
 //        Route::resource('roles', RoleController::class);
