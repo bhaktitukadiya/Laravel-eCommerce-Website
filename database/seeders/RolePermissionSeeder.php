@@ -92,5 +92,16 @@ class RolePermissionSeeder extends Seeder
             'dashboard.view',
             'order.view'
         ]);
+
+        $adminUser = \App\Models\User::updateOrCreate(
+            ['email' => 'rrtukadiya@gmail.com'],
+            [
+                'name' => 'admin',
+                'password' => \Illuminate\Support\Facades\Hash::make('password'),
+                'email_verified_at' => now(),
+            ]
+        );
+
+        $adminUser->syncRoles([$admin]);
     }
 }

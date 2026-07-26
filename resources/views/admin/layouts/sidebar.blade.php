@@ -1,108 +1,116 @@
-<div class="sidebar position-fixed">
+<div class="sidebar sidebar-dark sidebar-fixed" id="sidebar">
+    <!-- Sidebar Brand -->
+    <div class="sidebar-brand d-none d-md-flex align-items-center justify-content-center px-3 text-white text-decoration-none">
+        <div class="d-flex align-items-center gap-2">
+            <div class="bg-primary text-white rounded-3 p-2 d-flex align-items-center justify-content-center" style="width: 38px; height: 38px;">
+                <i class="fa fa-shopping-bag fs-5"></i>
+            </div>
+            <div>
+                <span class="fw-bold text-white fs-5 d-block leading-none">CORE<span class="text-primary">UI</span></span>
+                <small class="text-muted text-uppercase" style="font-size: 0.65rem; letter-spacing: 1px;">Store Admin</small>
+            </div>
+        </div>
+    </div>
 
-    <h4 class="text-center text-white py-3">E-Commerce</h4>
+    <!-- Sidebar Navigation -->
+    <ul class="sidebar-nav custom-scroll py-2" data-coreui="navigation" data-simplebar="">
+        
+        <li class="nav-title">MAIN</li>
+        <li class="nav-item">
+            <a class="nav-link {{ request()->routeIs('dashboard') ? 'active' : '' }}" href="{{ route('dashboard') }}">
+                <i class="fa fa-gauge-high nav-icon"></i> Dashboard
+            </a>
+        </li>
 
-    <a
-        class="{{ request()->routeIs('dashboard') ? 'bg-primary' : '' }}"
-        href="{{ route('dashboard') }}"
-    >
-        Dashboard
-    </a>
+        <li class="nav-title">CATALOG</li>
+        <li class="nav-item">
+            <a class="nav-link {{ request()->routeIs('admin.categories.*') ? 'active' : '' }}" href="{{ route('admin.categories.index') }}">
+                <i class="fa fa-layer-group nav-icon"></i> Categories
+            </a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link {{ request()->routeIs('admin.sub-categories.*') ? 'active' : '' }}" href="{{ route('admin.sub-categories.index') }}">
+                <i class="fa fa-folder-tree nav-icon"></i> Sub Categories
+            </a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link {{ request()->routeIs('admin.brands.*') ? 'active' : '' }}" href="{{ route('admin.brands.index') }}">
+                <i class="fa fa-tags nav-icon"></i> Brands
+            </a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link {{ request()->routeIs('admin.products.*') ? 'active' : '' }}" href="{{ route('admin.products.index') }}">
+                <i class="fa fa-box-open nav-icon"></i> Products
+                <span class="badge bg-primary ms-auto">1K</span>
+            </a>
+        </li>
 
-    <a
-        class="{{ request()->routeIs('admin.categories.*') ? 'bg-primary' : '' }}"
-        href="{{ route('admin.categories.index') }}"
-    >
-        <i class="fa fa-list"></i>
-        Category
-    </a>
+        <li class="nav-title">SALES & PROMOTIONS</li>
+        <li class="nav-item">
+            <a class="nav-link {{ request()->routeIs('admin.coupons.*') ? 'active' : '' }}" href="{{ route('admin.coupons.index') }}">
+                <i class="fa fa-ticket nav-icon"></i> Coupons
+            </a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" href="#">
+                <i class="fa fa-cart-shopping nav-icon"></i> Orders
+            </a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" href="#">
+                <i class="fa fa-users nav-icon"></i> Customers
+            </a>
+        </li>
 
-    <a
-        class="{{ request()->routeIs('admin.sub-categories.*') ? 'bg-primary' : '' }}"
-        href="{{ route('admin.sub-categories.index') }}"
-    >
-        <i class="fa fa-folder"></i>
-        Sub Category
-    </a>
+        <li class="nav-title">USER MANAGEMENT</li>
+        @can('role.view')
+            <li class="nav-item">
+                <a class="nav-link {{ request()->routeIs('admin.roles.*') ? 'active' : '' }}" href="{{ route('admin.roles.index') }}">
+                    <i class="fa fa-shield-halved nav-icon"></i> Roles
+                </a>
+            </li>
+        @endcan
 
-    <a
-        class="{{ request()->routeIs('admin.brands.*') ? 'bg-primary' : '' }}"
-        href="{{ route('admin.brands.index') }}"
-    >
-        <i class="fa fa-tag"></i>
-        Brand
-    </a>
+        @can('permission.view')
+            <li class="nav-item">
+                <a class="nav-link {{ request()->routeIs('permissions.*') ? 'active' : '' }}" href="{{ route('permissions.index') }}">
+                    <i class="fa fa-key nav-icon"></i> Permissions
+                </a>
+            </li>
+        @endcan
 
-    <a
-        class="{{ request()->routeIs('admin.products.*') ? 'bg-primary' : '' }}"
-        href="{{ route('admin.products.index') }}"
-    >
-        <i class="fa fa-box"></i>
-        Products
-    </a>
+        @can('user.view')
+            <li class="nav-item">
+                <a class="nav-link {{ request()->routeIs('users.*') ? 'active' : '' }}" href="{{ route('users.index') }}">
+                    <i class="fa fa-user-gear nav-icon"></i> System Users
+                </a>
+            </li>
+        @endcan
 
-    <a
-        class="{{ request()->routeIs('admin.coupons.*') ? 'bg-primary' : '' }}"
-        href="{{ route('admin.coupons.index') }}"
-    >
-        <i class="fa fa-ticket"></i>
-        Coupons
-    </a>
+        <li class="nav-title">ENGAGEMENT & SYSTEM</li>
+        <li class="nav-item">
+            <a class="nav-link" href="#">
+                <i class="fa fa-star nav-icon"></i> Reviews
+            </a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" href="#">
+                <i class="fa fa-paper-plane nav-icon"></i> Subscribers
+            </a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" href="#">
+                <i class="fa fa-sliders nav-icon"></i> Settings
+            </a>
+        </li>
 
-    <a href="#">
-        <i class="fa fa-cart-shopping"></i>
-        Orders
-    </a>
-
-    <a href="#">
-        <i class="fa fa-users"></i>
-        Customers
-    </a>
-
-    @can('role.view')
-        <a href="{{ route('admin.roles.index') }}"
-            class="{{
-                    request()->routeIs('admin.roles.index') ||
-                    request()->routeIs('admin.roles.edit') ||
-                    request()->routeIs('admin.roles.show')
-                    ? 'bg-primary' : ''
-            }}
-       >
-            Roles
-        </a>
-    @endcan
-
-    @can('permission.view')
-        <a href="{{ route('permissions.index') }}">
-            Permissions
-        </a>
-    @endcan
-
-    @can('user.view')
-        <a href="{{ route('users.index') }}">
-            Users
-        </a>
-    @endcan
-
-    <a href="#">
-        <i class="fa fa-star"></i>
-        Reviews
-    </a>
-
-    <a href="#">
-        <i class="fa fa-envelope"></i>
-        Subscribers
-    </a>
-
-    <a href="#">
-        <i class="fa fa-cog"></i>
-        Settings
-    </a>
-
-    <form action="{{ route('logout') }}" method="POST">
-
-        @csrf
-        <button class="btn btn-danger w-100 mt-3">Logout</button>
-
-    </form>
+        <li class="nav-item mt-4 px-3">
+            <form action="{{ route('logout') }}" method="POST">
+                @csrf
+                <button type="submit" class="btn btn-outline-danger btn-sm w-100 py-2 d-flex align-items-center justify-content-center gap-2">
+                    <i class="fa fa-right-from-bracket"></i> Sign Out
+                </button>
+            </form>
+        </li>
+    </ul>
 </div>
