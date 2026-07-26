@@ -42,4 +42,16 @@ class User extends Authenticatable
     {
         return $this->hasMany(Order::class);
     }
+
+    /**
+     * Check if user has purchased a specific product.
+     */
+    public function hasPurchasedProduct(int|string $productId): bool
+    {
+        return OrderItem::whereHas('order', function ($query) {
+            $query->where('user_id', $this->id)
+                  ->whereIn('payment_status', ['paid', 'pending'])
+                  ->whereIn('order_status', ['delivered', 'processing', 'shipped']);
+        })->where('product_id', $productId)->exists();
+    }
 }

@@ -93,14 +93,16 @@
                 <i class="fa fa-star nav-icon"></i> Reviews
             </a>
         </li>
+        @can('subscriber.view')
+            <li class="nav-item">
+                <a class="nav-link {{ request()->routeIs('admin.subscribers.*') ? 'active' : '' }}" href="{{ route('admin.subscribers.index') }}">
+                    <i class="fa fa-paper-plane nav-icon"></i> Subscribers
+                </a>
+            </li>
+        @endcan
         <li class="nav-item">
-            <a class="nav-link" href="#">
-                <i class="fa fa-paper-plane nav-icon"></i> Subscribers
-            </a>
-        </li>
-        <li class="nav-item">
-            <a class="nav-link" href="#">
-                <i class="fa fa-sliders nav-icon"></i> Settings
+            <a class="nav-link {{ request()->routeIs('admin.settings.*') ? 'active' : '' }}" href="{{ route('admin.settings.payment.index') }}">
+                <i class="fa fa-qrcode nav-icon"></i> Payment Settings
             </a>
         </li>
 

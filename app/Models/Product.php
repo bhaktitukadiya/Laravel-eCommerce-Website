@@ -67,6 +67,26 @@ class Product extends Model
     }
 
     /**
+     * Get product reviews.
+     */
+    public function reviews(): HasMany
+    {
+        return $this->hasMany(Review::class);
+    }
+
+    /**
+     * Check if a specific user has purchased this product.
+     */
+    public function isPurchasedBy(?User $user): bool
+    {
+        if (!$user) {
+            return false;
+        }
+
+        return $user->hasPurchasedProduct($this->id);
+    }
+
+    /**
      * Calculate current effective discounted price.
      */
     public function getDiscountedPriceAttribute(): float

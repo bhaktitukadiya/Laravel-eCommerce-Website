@@ -44,7 +44,12 @@ class RolePermissionSeeder extends Seeder
 
             'order.view',
             'order.edit',
-            'order.delete'
+            'order.delete',
+
+            'subscriber.view',
+            'subscriber.create',
+            'subscriber.edit',
+            'subscriber.delete'
         ];
 
         foreach ($permissions as $permission) {

@@ -17,6 +17,8 @@ class Order extends Model
         'shipping_cost',
         'grand_total',
         'payment_method',
+        'transaction_id',
+        'upi_utr',
         'payment_status',
         'order_status',
         'shipping_name',

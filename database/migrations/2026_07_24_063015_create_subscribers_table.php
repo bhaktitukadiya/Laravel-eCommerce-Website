@@ -13,6 +13,10 @@ return new class extends Migration
     {
         Schema::create('subscribers', function (Blueprint $table) {
             $table->id();
+            $table->string('email')->unique();
+            $table->boolean('status')->default(true);
+            $table->timestamp('subscribed_at')->useCurrent();
+            $table->timestamp('unsubscribed_at')->nullable();
             $table->timestamps();
         });
     }

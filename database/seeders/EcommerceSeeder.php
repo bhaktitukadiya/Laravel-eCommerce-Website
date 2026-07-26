@@ -209,5 +209,15 @@ class EcommerceSeeder extends Seeder
                 $order->items()->create($item);
             }
         }
+
+        // Seed Sample Newsletter Subscribers
+        for ($s = 1; $s <= 15; $s++) {
+            \App\Models\Subscriber::create([
+                'email' => "subscriber{$s}@example.com",
+                'status' => $s % 4 !== 0, // 3 out of 4 active
+                'subscribed_at' => now()->subDays(rand(1, 60)),
+                'unsubscribed_at' => $s % 4 === 0 ? now() : null,
+            ]);
+        }
     }
 }

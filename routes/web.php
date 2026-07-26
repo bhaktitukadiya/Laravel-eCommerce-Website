@@ -15,8 +15,21 @@ use App\Http\Controllers\Admin\BrandController;
 use App\Http\Controllers\Admin\CouponController;
 use App\Http\Controllers\Admin\OrderController;
 use App\Http\Controllers\Admin\CustomerController as AdminCustomerController;
+use App\Http\Controllers\Admin\PaymentSettingController;
+use App\Http\Controllers\Admin\SubscriberController as AdminSubscriberController;
+use App\Http\Controllers\Frontend\CheckoutController;
+use App\Http\Controllers\Frontend\NewsletterController;
+use App\Http\Controllers\Frontend\ReviewController as FrontendReviewController;
+use App\Http\Controllers\Frontend\UpiPaymentController;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
+Route::post('/subscribe', [NewsletterController::class, 'subscribe'])->name('newsletter.subscribe');
+Route::post('/products/{product}/reviews', [FrontendReviewController::class, 'store'])->middleware('auth')->name('products.reviews.store');
+Route::get('/checkout', [CheckoutController::class, 'index'])->name('checkout.index');
+Route::post('/checkout', [CheckoutController::class, 'process'])->name('checkout.process');
+Route::get('/checkout/success/{order}', [CheckoutController::class, 'success'])->name('checkout.success');
+Route::get('/payment/upi/{order}', [UpiPaymentController::class, 'show'])->name('payment.upi.show');
+Route::post('/payment/upi/{order}/confirm', [UpiPaymentController::class, 'confirm'])->name('payment.upi.confirm');
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])
@@ -48,6 +61,15 @@ Route::middleware(['auth'])->prefix('admin')->group(function () {
         Route::patch('orders/{order}/status', [OrderController::class, 'updateStatus'])->name('admin.orders.update-status');
         Route::resource('customers', AdminCustomerController::class)->only(['index', 'show', 'destroy'])->names('admin.customers');
         Route::patch('customers/{customer}/toggle-status', [AdminCustomerController::class, 'toggleStatus'])->name('admin.customers.toggle-status');
+        Route::get('settings/payment', [PaymentSettingController::class, 'index'])->name('admin.settings.payment.index');
+        Route::post('settings/payment', [PaymentSettingController::class, 'update'])->name('admin.settings.payment.update');
+
+        // Subscriber Management Routes
+        Route::get('subscribers', [AdminSubscriberController::class, 'index'])->name('admin.subscribers.index');
+        Route::get('subscribers/send-mail', [AdminSubscriberController::class, 'sendMailForm'])->name('admin.subscribers.send-mail');
+        Route::post('subscribers/send-mail', [AdminSubscriberController::class, 'sendMail'])->name('admin.subscribers.send-mail.submit');
+        Route::patch('subscribers/{subscriber}/toggle-status', [AdminSubscriberController::class, 'toggleStatus'])->name('admin.subscribers.toggle-status');
+        Route::delete('subscribers/{subscriber}', [AdminSubscriberController::class, 'destroy'])->name('admin.subscribers.destroy');
 
         // Role Management Routes
 //        Route::resource('roles', RoleController::class);

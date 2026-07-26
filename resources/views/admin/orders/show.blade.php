@@ -178,8 +178,13 @@
                     </div>
                 </div>
                 <div class="mb-0">
-                    <small class="text-muted d-block text-uppercase font-weight-bold" style="font-size: 0.7rem;">Payment Method</small>
-                    <span class="badge bg-dark font-monospace text-uppercase">{{ $order->payment_method }}</span>
+                    <small class="text-muted d-block text-uppercase font-weight-bold" style="font-size: 0.7rem;">Payment Method & Transaction</small>
+                    <span class="badge bg-dark font-monospace text-uppercase me-1">{{ $order->payment_method }}</span>
+                    @if($order->upi_utr || $order->transaction_id)
+                        <div class="mt-2 p-2 bg-primary-subtle text-primary rounded border border-primary-subtle font-monospace small">
+                            <i class="fa fa-qrcode me-1"></i> UPI UTR Ref: <strong>{{ $order->upi_utr ?: $order->transaction_id }}</strong>
+                        </div>
+                    @endif
                 </div>
             </div>
         </div>
