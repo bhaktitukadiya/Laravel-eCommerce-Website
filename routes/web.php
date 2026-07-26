@@ -35,27 +35,32 @@ Route::middleware(['auth'])->prefix('admin')->group(function () {
 
         Route::get('/roles', [RoleController::class, 'index'])
         ->middleware('permission:role.view')
-        ->name('roles.index');
+        ->name('admin.roles.index');
 
         Route::get('/roles/create', [RoleController::class, 'create'])
         ->middleware('permission:role.create')
-        ->name('roles.create');
+        ->name('admin.roles.create');
 
         Route::post('/roles', [RoleController::class, 'store'])
         ->middleware('permission:role.create')
-        ->name('roles.store');
+        ->name('admin.roles.store');
 
         Route::get('/roles/{role}/edit', [RoleController::class, 'edit'])
         ->middleware('permission:role.edit')
-        ->name('roles.edit');
+        ->name('admin.roles.edit');
+
+        Route::get('/roles/{role}/show', [RoleController::class, 'show'])
+        ->middleware('permission:role.show')
+        ->name('admin.roles.show');
 
         Route::put('/roles/{role}', [RoleController::class, 'update'])
         ->middleware('permission:role.edit')
-        ->name('roles.update');
+        ->name('admin.roles.update');
 
         Route::delete('/roles/{role}', [RoleController::class, 'destroy'])
         ->middleware('permission:role.delete')
-        ->name('roles.destroy');
+        ->name('admin.roles.destroy');
+
         Route::resource('permissions', PermissionController::class);
         Route::resource('users', UserController::class);
 

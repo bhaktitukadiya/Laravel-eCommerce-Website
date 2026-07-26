@@ -40,7 +40,14 @@
     </a>
 
     @can('role.view')
-        <a href="{{ route('roles.index') }}">
+        <a href="{{ route('admin.roles.index') }}"
+            class="{{
+                    request()->routeIs('admin.roles.index') ||
+                    request()->routeIs('admin.roles.edit') ||
+                    request()->routeIs('admin.roles.show')
+                    ? 'bg-primary' : ''
+            }}
+       >
             Roles
         </a>
     @endcan
