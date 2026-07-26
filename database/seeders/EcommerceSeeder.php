@@ -1,0 +1,114 @@
+<?php
+
+namespace Database\Seeders;
+
+use App\Models\Brand;
+use App\Models\Category;
+use App\Models\SubCategory;
+use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
+use Faker\Factory as Faker;
+
+class EcommerceSeeder extends Seeder
+{
+    /**
+     * Run the database seeds.
+     */
+    public function run(): void
+    {
+        $faker = Faker::create();
+
+        // Seed Brands
+        $brandNames = ['Apple', 'Samsung', 'Sony', 'Nike', 'Adidas', 'Puma', 'LG', 'Dell', 'HP', 'Canon', 'Panasonic', 'Rolex'];
+        $brandIds = [];
+
+        foreach ($brandNames as $bName) {
+            $brand = Brand::create([
+                'name' => $bName,
+                'slug' => Str::slug($bName),
+                'logo' => 'https://picsum.photos/200/100?random=' . rand(1, 100),
+                'status' => true,
+                'is_featured' => rand(0, 1) === 1,
+            ]);
+            $brandIds[] = $brand->id;
+        }
+
+        $categoriesData = [
+            'Electronics' => ['Smartphones', 'Laptops & Computers', 'Headphones & Audio'],
+            'Fashion & Apparel' => ["Men's Clothing", "Women's Clothing", 'Shoes & Footwear'],
+            'Home & Kitchen' => ['Kitchen Appliances', 'Furniture', 'Home Decor'],
+            'Sports & Fitness' => ['Gym Equipment', 'Sportswear', 'Outdoor Gear'],
+            'Beauty & Personal Care' => ['Skincare', 'Haircare', 'Makeup'],
+            'Books & Stationery' => ['Fiction & Non-Fiction', 'Office Supplies', 'Art Materials'],
+            'Toys & Games' => ['Board Games', 'Action Figures', 'Puzzles'],
+            'Automotive & Tools' => ['Car Accessories', 'Hand Tools', 'Power Tools'],
+            'Health & Wellness' => ['Vitamins & Supplements', 'Fitness Trackers', 'Personal Health'],
+            'Jewelry & Accessories' => ['Watches', 'Necklaces & Rings', 'Bags & Wallets'],
+        ];
+
+        $subCategoryPairs = [];
+
+        foreach ($categoriesData as $catName => $subCats) {
+            $category = Category::create([
+                'name' => $catName,
+                'slug' => Str::slug($catName),
+                'image' => 'https://picsum.photos/600/400?random=' . rand(1, 100),
+                'status' => true,
+            ]);
+
+            foreach ($subCats as $subCatName) {
+                $subCategory = SubCategory::create([
+                    'category_id' => $category->id,
+                    'name' => $subCatName,
+                    'slug' => Str::slug($subCatName),
+                    'status' => true,
+                ]);
+
+                $subCategoryPairs[] = [
+                    'category_id' => $category->id,
+                    'sub_category_id' => $subCategory->id,
+                ];
+            }
+        }
+
+        $now = now();
+        $products = [];
+        $totalProducts = 1000;
+
+        for ($i = 1; $i <= $totalProducts; $i++) {
+            $pair = $subCategoryPairs[array_rand($subCategoryPairs)];
+            $name = ucfirst($faker->words(rand(2, 4), true)) . ' ' . rand(100, 999);
+            $price = $faker->randomFloat(2, 10, 999);
+            $hasSale = rand(0, 1) === 1;
+            $salePrice = $hasSale ? round($price * rand(70, 95) / 100, 2) : null;
+            $brandId = $brandIds[array_rand($brandIds)];
+
+            $products[] = [
+                'category_id' => $pair['category_id'],
+                'sub_category_id' => $pair['sub_category_id'],
+                'brand_id' => $brandId,
+                'name' => $name,
+                'slug' => Str::slug($name) . '-' . $i,
+                'description' => $faker->paragraph(rand(2, 4)),
+                'price' => $price,
+                'sale_price' => $salePrice,
+                'sku' => 'PRD-' . strtoupper(Str::random(6)) . '-' . $i,
+                'quantity' => rand(0, 150),
+                'image' => 'https://picsum.photos/600/600?random=' . (($i % 100) + 1),
+                'status' => true,
+                'created_at' => $now,
+                'updated_at' => $now,
+            ];
+
+            if (count($products) >= 200) {
+                DB::table('products')->insert($products);
+                $products = [];
+            }
+        }
+
+        if (!empty($products)) {
+            DB::table('products')->insert($products);
+        }
+    }
+}
