@@ -148,7 +148,7 @@
                                     </td>
                                     <td><span class="badge bg-light text-dark border">{{ $prd->category->name ?? 'N/A' }}</span></td>
                                     <td><span class="badge bg-secondary-subtle text-secondary">{{ $prd->brand->name ?? 'N/A' }}</span></td>
-                                    <td class="fw-bold text-dark">${{ number_format($prd->price, 2) }}</td>
+                                    <td class="fw-bold text-dark">{{ format_currency($prd->price) }}</td>
                                     <td>
                                         @if($prd->quantity > 20)
                                             <span class="badge bg-success-subtle text-success">{{ $prd->quantity }} in stock</span>
@@ -191,9 +191,9 @@
                                 <span class="badge bg-dark font-monospace fs-6 px-2 py-1 mb-1 d-inline-block">{{ $cpn->code }}</span>
                                 <div class="small fw-semibold text-success">
                                     @if($cpn->discount_type === 'percent')
-                                        {{ (float)$cpn->discount_value }}% OFF (Min ${{ $cpn->min_purchase }})
+                                        {{ (float)$cpn->discount_value }}% OFF (Min {{ format_currency($cpn->min_purchase) }})
                                     @else
-                                        ${{ number_format($cpn->discount_value, 2) }} OFF (Min ${{ $cpn->min_purchase }})
+                                        {{ format_currency($cpn->discount_value) }} OFF (Min {{ format_currency($cpn->min_purchase) }})
                                     @endif
                                 </div>
                             </div>

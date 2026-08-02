@@ -19,6 +19,6 @@ test('new users can register and get assigned customer role', function () {
     ]);
 
     $this->assertAuthenticated();
-    $response->assertRedirect(route('customer.dashboard', absolute: false));
+    $response->assertRedirect(route('home', absolute: false));
     $this->assertTrue(auth()->user()->hasRole('Customer'));
 });

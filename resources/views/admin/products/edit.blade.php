@@ -107,7 +107,7 @@
                 <div class="card-header bg-white font-weight-bold d-flex justify-content-between align-items-center">
                     <span><i class="fa fa-percent me-2 text-primary"></i>Product Discount Settings</span>
                     @if($product->discounted_price < $product->price)
-                        <span class="badge bg-success">Effective Discounted Price: ${{ number_format($product->discounted_price, 2) }}</span>
+                        <span class="badge bg-success">Effective Discounted Price: {{ format_currency($product->discounted_price) }}</span>
                     @endif
                 </div>
                 <div class="card-body">

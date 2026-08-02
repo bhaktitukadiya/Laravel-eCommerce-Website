@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Frontend\HomeController;
 use App\Http\Controllers\Frontend\CustomerController;
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\Auth\LoginController as AdminLoginController;
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\SubCategoryController;
 use App\Http\Controllers\Admin\ProductController;
@@ -25,7 +26,41 @@ use App\Http\Controllers\Frontend\NewsletterController;
 use App\Http\Controllers\Frontend\ReviewController as FrontendReviewController;
 use App\Http\Controllers\Frontend\UpiPaymentController;
 
+use App\Http\Controllers\Frontend\ShopController;
+use App\Http\Controllers\Frontend\CartController;
+use App\Http\Controllers\Frontend\WishlistController;
+use App\Http\Controllers\Frontend\CustomerAuthController;
+
 Route::get('/', [HomeController::class, 'index'])->name('home');
+Route::get('/shop', [ShopController::class, 'index'])->name('shop.index');
+Route::get('/products/{product}', [ShopController::class, 'show'])->name('shop.show');
+
+// Shopping Bag / Cart Routes
+Route::get('/cart', [CartController::class, 'index'])->name('cart.index');
+Route::post('/cart/add/{product}', [CartController::class, 'add'])->name('cart.add');
+Route::post('/cart/update/{item}', [CartController::class, 'update'])->name('cart.update');
+Route::post('/cart/remove/{item}', [CartController::class, 'remove'])->name('cart.remove');
+Route::post('/cart/coupon', [CartController::class, 'applyCoupon'])->name('cart.coupon');
+
+// Wishlist Routes (Customer Must Be Logged In)
+Route::middleware('auth')->group(function () {
+    Route::get('/wishlist', [WishlistController::class, 'index'])->name('wishlist.index');
+    Route::post('/wishlist/toggle/{product}', [WishlistController::class, 'toggle'])->name('wishlist.toggle');
+});
+
+use App\Http\Controllers\Frontend\SocialAuthController;
+
+// Customer Auth & Socialite Routes
+Route::get('/login', [CustomerAuthController::class, 'showLoginForm'])->name('login');
+Route::post('/login', [CustomerAuthController::class, 'login'])->name('login.post');
+Route::get('/register', [CustomerAuthController::class, 'showRegisterForm'])->name('register');
+Route::post('/register', [CustomerAuthController::class, 'register'])->name('register.post');
+Route::post('/logout', [CustomerAuthController::class, 'logout'])->name('customer.logout');
+
+// Socialite OAuth Routes (Google & GitHub)
+Route::get('/auth/{provider}/redirect', [SocialAuthController::class, 'redirectToProvider'])->name('social.redirect');
+Route::get('/auth/{provider}/callback', [SocialAuthController::class, 'handleProviderCallback'])->name('social.callback');
+
 Route::post('/subscribe', [NewsletterController::class, 'subscribe'])->name('newsletter.subscribe');
 Route::post('/products/{product}/reviews', [FrontendReviewController::class, 'store'])->middleware('auth')->name('products.reviews.store');
 Route::get('/checkout', [CheckoutController::class, 'index'])->name('checkout.index');
@@ -49,9 +84,15 @@ Route::middleware(['auth', 'role:Customer'])->prefix('customer')->as('customer.'
     Route::get('/orders', [CustomerController::class, 'orders'])->name('orders');
 });
 
-Route::middleware(['auth'])->prefix('admin')->group(function () {
+// Dedicated Admin Guest Routes
+Route::prefix('admin')->group(function () {
+    Route::get('login', [AdminLoginController::class, 'create'])->name('admin.login');
+    Route::post('login', [AdminLoginController::class, 'store'])->name('admin.login.store');
+});
 
-        Route::get('/dashboard', [DashboardController::class,'index'])->name('dashboard');
+Route::middleware(['auth'])->prefix('admin')->group(function () {
+    Route::post('logout', [AdminLoginController::class, 'destroy'])->name('admin.logout');
+    Route::get('/dashboard', [DashboardController::class,'index'])->name('dashboard');
 
         // Admin Profile Management Routes
         Route::get('profile', [AdminProfileController::class, 'index'])->name('admin.profile.index');

@@ -1,52 +1,138 @@
-<x-app-layout>
-    <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            {{ __('My Orders') }}
-        </h2>
-    </x-slot>
+@extends('frontend.layouts.master')
 
-    <div class="py-12">
-        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
-                <!-- Sidebar Menu -->
-                <div class="bg-white shadow rounded-lg p-4">
-                    <div class="border-b pb-4 mb-4 text-center">
-                        <div class="w-16 h-16 bg-indigo-100 text-indigo-600 rounded-full flex items-center justify-center font-bold text-2xl mx-auto mb-2">
+@section('title', 'My Orders - ' . \App\Models\SiteSetting::get('site_name', 'ecommerce'))
+
+@section('content')
+<div class="container py-5">
+    <div class="row g-4">
+        <!-- Customer Account Sidebar -->
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm rounded-3 overflow-hidden">
+                <div class="card-body text-center p-4 bg-light">
+                    @if(Auth::user()->avatar)
+                        <img src="{{ Auth::user()->avatar }}" class="rounded-circle border mb-3" style="width: 70px; height: 70px; object-fit: cover;">
+                    @else
+                        <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center mx-auto mb-3 font-weight-bold fs-3" style="width: 70px; height: 70px;">
                             {{ strtoupper(substr(Auth::user()->name, 0, 1)) }}
                         </div>
-                        <h3 class="font-semibold text-gray-800">{{ Auth::user()->name }}</h3>
-                        <p class="text-xs text-gray-500">{{ Auth::user()->email }}</p>
-                        <span class="inline-block mt-2 px-2 py-0.5 text-xs bg-indigo-50 text-indigo-700 rounded-full border border-indigo-200">Customer</span>
-                    </div>
-
-                    <nav class="space-y-1">
-                        <a href="{{ route('customer.dashboard') }}" class="flex items-center px-4 py-2 text-sm font-medium rounded-md text-gray-600 hover:bg-gray-50 hover:text-gray-900">
-                            <svg class="w-5 h-5 me-3 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 00-1-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 00-1 1m-6 0h6"/></svg>
-                            Dashboard
-                        </a>
-                        <a href="{{ route('customer.orders') }}" class="flex items-center px-4 py-2 text-sm font-medium rounded-md bg-indigo-50 text-indigo-700">
-                            <svg class="w-5 h-5 me-3 text-indigo-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 11h14l1 12H4L5 11z"/></svg>
-                            My Orders
-                        </a>
-                        <a href="{{ route('profile.edit') }}" class="flex items-center px-4 py-2 text-sm font-medium rounded-md text-gray-600 hover:bg-gray-50 hover:text-gray-900">
-                            <svg class="w-5 h-5 me-3 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
-                            Profile Settings
-                        </a>
-                    </nav>
+                    @endif
+                    <h5 class="fw-bold text-dark mb-0">{{ Auth::user()->name }}</h5>
+                    <p class="text-muted small mb-2">{{ Auth::user()->email }}</p>
+                    <span class="badge bg-primary-subtle text-primary border">Customer Account</span>
                 </div>
+                <div class="list-group list-group-flush">
+                    <a href="{{ route('customer.dashboard') }}" class="list-group-item list-group-item-action py-3 font-weight-bold border-0">
+                        <i class="fa fa-gauge-high me-2 text-secondary"></i> Dashboard Overview
+                    </a>
+                    <a href="{{ route('customer.orders') }}" class="list-group-item list-group-item-action py-3 font-weight-bold active border-0">
+                        <i class="fa fa-box me-2 text-primary"></i> My Orders & Purchases
+                    </a>
+                    <a href="{{ route('wishlist.index') }}" class="list-group-item list-group-item-action py-3 font-weight-bold border-0">
+                        <i class="fa fa-heart me-2 text-danger"></i> My Wishlist
+                    </a>
+                </div>
+            </div>
+        </div>
 
-                <!-- Orders Content -->
-                <div class="md:col-span-3">
-                    <div class="bg-white shadow rounded-lg p-6">
-                        <h3 class="text-lg font-medium text-gray-900 mb-4">Order History</h3>
-                        <div class="text-center py-12 text-gray-500">
-                            <svg class="w-16 h-16 mx-auto text-gray-300 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
-                            <p class="text-gray-600 font-medium">No orders found</p>
-                            <p class="text-sm text-gray-400 mt-1">When you place orders, they will appear here.</p>
+        <!-- Orders Main Section -->
+        <div class="col-md-9">
+            <div class="card border-0 shadow-sm rounded-3">
+                <div class="card-header bg-white py-3 border-bottom d-flex justify-content-between align-items-center">
+                    <h5 class="fw-extrabold text-dark mb-0"><i class="fa fa-box me-2 text-primary"></i> My Orders History</h5>
+                    <span class="badge bg-secondary">{{ $orders->total() }} Total Orders</span>
+                </div>
+                <div class="card-body p-4">
+                    @if($orders->isEmpty())
+                        <div class="text-center py-5">
+                            <div class="bg-light rounded-circle p-4 d-inline-block mb-3">
+                                <i class="fa fa-box-open fs-1 text-muted"></i>
+                            </div>
+                            <h5 class="fw-bold text-dark">No orders found</h5>
+                            <p class="text-muted small">You haven't placed any orders yet. Start exploring our collections today!</p>
+                            <a href="{{ route('shop.index') }}" class="btn btn-primary font-weight-bold px-4 py-2 mt-2">
+                                <i class="fa fa-bag-shopping me-2"></i> Start Shopping
+                            </a>
                         </div>
-                    </div>
+                    @else
+                        <div class="d-flex flex-column gap-4">
+                            @foreach($orders as $order)
+                                <div class="card border rounded-3 overflow-hidden shadow-xs">
+                                    <!-- Order Header -->
+                                    <div class="card-header bg-light d-flex flex-wrap justify-content-between align-items-center py-3 px-4">
+                                        <div class="d-flex gap-4 align-items-center">
+                                            <div>
+                                                <small class="text-muted text-uppercase d-block fw-bold" style="font-size: 0.7rem;">Order Reference</small>
+                                                <span class="fw-bold text-dark">{{ $order->order_number }}</span>
+                                            </div>
+                                            <div>
+                                                <small class="text-muted text-uppercase d-block fw-bold" style="font-size: 0.7rem;">Date Placed</small>
+                                                <span class="text-secondary small">{{ $order->created_at->format('M d, Y') }}</span>
+                                            </div>
+                                            <div>
+                                                <small class="text-muted text-uppercase d-block fw-bold" style="font-size: 0.7rem;">Total Amount</small>
+                                                <span class="fw-bold text-success">{{ format_currency($order->grand_total) }}</span>
+                                            </div>
+                                        </div>
+                                        <div class="d-flex gap-2 align-items-center mt-2 mt-sm-0">
+                                            <!-- Payment Status Badge -->
+                                            <span class="badge bg-{{ $order->payment_status === 'paid' ? 'success' : 'warning' }}-subtle text-{{ $order->payment_status === 'paid' ? 'success' : 'warning' }} border px-3 py-2">
+                                                <i class="fa fa-credit-card me-1"></i> {{ ucfirst($order->payment_status) }} ({{ strtoupper($order->payment_method) }})
+                                            </span>
+                                            <!-- Order Status Badge -->
+                                            <span class="badge bg-{{ $order->order_status === 'delivered' ? 'success' : ($order->order_status === 'cancelled' ? 'danger' : 'primary') }} px-3 py-2">
+                                                <i class="fa fa-truck me-1"></i> {{ ucfirst($order->order_status) }}
+                                            </span>
+                                        </div>
+                                    </div>
+
+                                    <!-- Order Items -->
+                                    <div class="card-body p-4">
+                                        <div class="d-flex flex-column gap-3">
+                                            @foreach($order->items as $item)
+                                                <div class="d-flex align-items-center justify-content-between border-bottom pb-3">
+                                                    <div class="d-flex align-items-center gap-3">
+                                                        @if($item->product && $item->product->primary_image)
+                                                            <img src="{{ asset('storage/' . $item->product->primary_image) }}" class="rounded border" style="width: 60px; height: 60px; object-fit: cover;">
+                                                        @else
+                                                            <div class="bg-light rounded border d-flex align-items-center justify-content-center" style="width: 60px; height: 60px;">
+                                                                <i class="fa fa-image text-muted"></i>
+                                                            </div>
+                                                        @endif
+                                                        <div>
+                                                            <h6 class="fw-bold text-dark mb-1">{{ $item->product_name }}</h6>
+                                                            <small class="text-muted">Qty: {{ $item->quantity }} &times; {{ format_currency($item->price) }}</small>
+                                                        </div>
+                                                    </div>
+                                                    <div class="text-end">
+                                                        <span class="fw-bold text-dark">{{ format_currency($item->total) }}</span>
+                                                    </div>
+                                                </div>
+                                            @endforeach
+                                        </div>
+                                    </div>
+
+                                    <!-- Order Footer Shipping Address Summary -->
+                                    <div class="card-footer bg-white border-top p-3 px-4 d-flex justify-content-between align-items-center">
+                                        <small class="text-muted">
+                                            <i class="fa fa-location-dot me-1 text-secondary"></i> Delivered to: <strong>{{ $order->shipping_name }}</strong>, {{ $order->shipping_address }}, {{ $order->shipping_city }}
+                                        </small>
+                                        @if($order->payment_method === 'upi_qr' && $order->payment_status !== 'paid')
+                                            <a href="{{ route('payment.upi.show', $order->id) }}" class="btn btn-sm btn-outline-primary font-weight-bold">
+                                                Complete UPI Payment
+                                            </a>
+                                        @endif
+                                    </div>
+                                </div>
+                            @endforeach
+                        </div>
+
+                        <div class="mt-4">
+                            {{ $orders->links() }}
+                        </div>
+                    @endif
                 </div>
             </div>
         </div>
     </div>
-</x-app-layout>
+</div>
+@endsection

@@ -1,6 +1,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>@yield('title', 'Admin Panel - CoreUI')</title>
+<title>@yield('title', 'Admin Panel') - {{ \App\Models\SiteSetting::get('site_name', 'ecommerce') }}</title>
+
+@if($siteFavicon = \App\Models\SiteSetting::get('site_favicon'))
+<link rel="icon" href="{{ asset('storage/' . $siteFavicon) }}">
+@endif
 
 <!-- CoreUI 5 CSS -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@coreui/coreui@5.0.0/dist/css/coreui.min.css">

@@ -65,7 +65,7 @@
                 </div>
                 <div class="text-end">
                     <small class="text-muted text-uppercase fw-bold d-block" style="font-size: 0.7rem;">Amount Due</small>
-                    <span class="fw-bold text-success fs-5">${{ number_format($order->grand_total, 2) }}</span>
+                    <span class="fw-bold text-success fs-5">{{ format_currency($order->grand_total) }}</span>
                 </div>
             </div>
 

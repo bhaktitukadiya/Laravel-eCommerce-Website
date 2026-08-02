@@ -32,7 +32,7 @@
                             <div>
                                 <h6 class="fw-bold text-dark mb-1">{{ $review->product->name }}</h6>
                                 <small class="text-muted font-monospace d-block">SKU: {{ $review->product->sku }}</small>
-                                <span class="badge bg-primary-subtle text-primary">${{ number_format($review->product->price, 2) }}</span>
+                                <span class="badge bg-primary-subtle text-primary">{{ format_currency($review->product->price) }}</span>
                             </div>
                         </div>
                     @else

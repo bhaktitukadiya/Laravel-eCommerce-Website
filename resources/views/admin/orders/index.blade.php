@@ -90,7 +90,7 @@
                                 <div class="fw-bold text-dark">{{ $order->shipping_name }}</div>
                                 <small class="text-muted">{{ $order->shipping_email }}</small>
                             </td>
-                            <td class="fw-bold text-success">${{ number_format($order->grand_total, 2) }}</td>
+                            <td class="fw-bold text-success">{{ format_currency($order->grand_total) }}</td>
                             <td>
                                 @if($order->payment_status === 'paid')
                                     <span class="badge bg-success">Paid ({{ strtoupper($order->payment_method) }})</span>

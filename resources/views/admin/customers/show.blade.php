@@ -64,7 +64,7 @@
             <div class="card-body p-3 d-flex align-items-center justify-content-between">
                 <div>
                     <span class="text-muted small font-weight-bold text-uppercase">Total Lifetime Spend</span>
-                    <h3 class="fw-bold my-1 text-success">${{ number_format($totalSpent, 2) }}</h3>
+                    <h3 class="fw-bold my-1 text-success">{{ format_currency($totalSpent) }}</h3>
                     <small class="text-success fw-semibold"><i class="fa fa-check-circle me-1"></i>Completed Transactions</small>
                 </div>
                 <div class="bg-success-subtle text-success rounded-3 p-3">
@@ -100,7 +100,7 @@
                             <td><span class="badge bg-dark font-monospace fs-6 px-2 py-1">{{ $order->order_number }}</span></td>
                             <td><small class="text-muted">{{ $order->created_at->format('M d, Y H:i') }}</small></td>
                             <td><span class="badge bg-secondary-subtle text-secondary">{{ $order->items->count() }} items</span></td>
-                            <td class="fw-bold text-success">${{ number_format($order->grand_total, 2) }}</td>
+                            <td class="fw-bold text-success">{{ format_currency($order->grand_total) }}</td>
                             <td>
                                 @if($order->payment_status === 'paid')
                                     <span class="badge bg-success">Paid</span>

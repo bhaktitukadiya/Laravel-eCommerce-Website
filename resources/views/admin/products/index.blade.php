@@ -119,10 +119,10 @@
                                 @endif
                             </td>
                             <td><span class="badge bg-light text-dark border">{{ $product->category->name ?? 'N/A' }}</span></td>
-                            <td class="fw-bold">${{ number_format($product->price, 2) }}</td>
+                            <td class="fw-bold">{{ format_currency($product->price) }}</td>
                             <td>
                                 @if($product->sale_price)
-                                    <span class="text-success font-weight-bold">${{ number_format($product->sale_price, 2) }}</span>
+                                    <span class="text-success font-weight-bold">{{ format_currency($product->sale_price) }}</span>
                                 @else
                                     <span class="text-muted">-</span>
                                 @endif

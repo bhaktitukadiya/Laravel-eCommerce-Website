@@ -41,7 +41,7 @@
                     <li><a class="dropdown-item py-2 px-3 small" href="{{ route('admin.profile.index') }}"><i class="fa fa-user me-2 text-muted"></i> Admin Profile</a></li>
                     <li><hr class="dropdown-divider my-1"></li>
                     <li>
-                        <form action="{{ route('logout') }}" method="POST">
+                        <form action="{{ route('admin.logout') }}" method="POST">
                             @csrf
                             <button type="submit" class="dropdown-item py-2 px-3 small text-danger"><i class="fa fa-right-from-bracket me-2"></i> Logout</button>
                         </form>

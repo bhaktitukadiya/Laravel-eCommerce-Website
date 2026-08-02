@@ -1,74 +1,147 @@
-<x-app-layout>
-    <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            {{ __('Customer Dashboard') }}
-        </h2>
-    </x-slot>
+@extends('frontend.layouts.master')
 
-    <div class="py-12">
-        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
-                <!-- Sidebar Menu -->
-                <div class="bg-white shadow rounded-lg p-4">
-                    <div class="border-b pb-4 mb-4 text-center">
-                        <div class="w-16 h-16 bg-indigo-100 text-indigo-600 rounded-full flex items-center justify-center font-bold text-2xl mx-auto mb-2">
+@section('title', 'Customer Dashboard - ' . \App\Models\SiteSetting::get('site_name', 'ecommerce'))
+
+@section('content')
+<div class="container py-5">
+    <div class="row g-4">
+        <!-- Customer Account Sidebar -->
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm rounded-3 overflow-hidden">
+                <div class="card-body text-center p-4 bg-light">
+                    @if(Auth::user()->avatar)
+                        <img src="{{ Auth::user()->avatar }}" class="rounded-circle border mb-3" style="width: 70px; height: 70px; object-fit: cover;">
+                    @else
+                        <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center mx-auto mb-3 font-weight-bold fs-3" style="width: 70px; height: 70px;">
                             {{ strtoupper(substr(Auth::user()->name, 0, 1)) }}
                         </div>
-                        <h3 class="font-semibold text-gray-800">{{ Auth::user()->name }}</h3>
-                        <p class="text-xs text-gray-500">{{ Auth::user()->email }}</p>
-                        <span class="inline-block mt-2 px-2 py-0.5 text-xs bg-indigo-50 text-indigo-700 rounded-full border border-indigo-200">Customer</span>
-                    </div>
+                    @endif
+                    <h5 class="fw-bold text-dark mb-0">{{ Auth::user()->name }}</h5>
+                    <p class="text-muted small mb-2">{{ Auth::user()->email }}</p>
+                    <span class="badge bg-primary-subtle text-primary border">Customer Account</span>
+                </div>
+                <div class="list-group list-group-flush">
+                    <a href="{{ route('customer.dashboard') }}" class="list-group-item list-group-item-action py-3 font-weight-bold active border-0">
+                        <i class="fa fa-gauge-high me-2 text-primary"></i> Dashboard Overview
+                    </a>
+                    <a href="{{ route('customer.orders') }}" class="list-group-item list-group-item-action py-3 font-weight-bold border-0">
+                        <i class="fa fa-box me-2 text-secondary"></i> My Orders & Purchases
+                    </a>
+                    <a href="{{ route('wishlist.index') }}" class="list-group-item list-group-item-action py-3 font-weight-bold border-0">
+                        <i class="fa fa-heart me-2 text-danger"></i> My Wishlist
+                    </a>
+                </div>
+            </div>
+        </div>
 
-                    <nav class="space-y-1">
-                        <a href="{{ route('customer.dashboard') }}" class="flex items-center px-4 py-2 text-sm font-medium rounded-md bg-indigo-50 text-indigo-700">
-                            <svg class="w-5 h-5 me-3 text-indigo-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 00-1-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 00-1 1m-6 0h6"/></svg>
-                            Dashboard
-                        </a>
-                        <a href="{{ route('customer.orders') }}" class="flex items-center px-4 py-2 text-sm font-medium rounded-md text-gray-600 hover:bg-gray-50 hover:text-gray-900">
-                            <svg class="w-5 h-5 me-3 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 11h14l1 12H4L5 11z"/></svg>
-                            My Orders
-                        </a>
-                        <a href="{{ route('profile.edit') }}" class="flex items-center px-4 py-2 text-sm font-medium rounded-md text-gray-600 hover:bg-gray-50 hover:text-gray-900">
-                            <svg class="w-5 h-5 me-3 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
-                            Profile Settings
-                        </a>
-                    </nav>
+        <!-- Dashboard Main Content -->
+        <div class="col-md-9">
+            <!-- Welcome Header -->
+            <div class="card border-0 shadow-sm rounded-3 mb-4">
+                <div class="card-body p-4">
+                    <h4 class="fw-extrabold text-dark mb-1">Welcome back, {{ Auth::user()->name }}!</h4>
+                    <p class="text-muted mb-0">Manage your orders, view purchase receipts, and manage your wishlist items.</p>
+                </div>
+            </div>
+
+            <!-- Stats Metric Row -->
+            <div class="row g-3 mb-4">
+                <div class="col-md-4">
+                    <div class="card border-0 shadow-sm rounded-3 p-3 border-start border-4 border-primary">
+                        <div class="d-flex align-items-center justify-content-between">
+                            <div>
+                                <small class="text-muted text-uppercase fw-bold" style="font-size: 0.75rem;">Total Orders</small>
+                                <h3 class="fw-bold text-dark mb-0">{{ $totalOrdersCount }}</h3>
+                            </div>
+                            <div class="bg-primary-subtle text-primary p-3 rounded-circle">
+                                <i class="fa fa-box fs-4"></i>
+                            </div>
+                        </div>
+                    </div>
                 </div>
 
-                <!-- Dashboard Content -->
-                <div class="md:col-span-3 space-y-6">
-                    <div class="bg-white shadow rounded-lg p-6">
-                        <h3 class="text-lg font-medium text-gray-900 mb-2">Welcome back, {{ Auth::user()->name }}!</h3>
-                        <p class="text-gray-600 text-sm">From your customer dashboard, you can view your recent orders, manage your shipping and billing addresses, and edit your password and account details.</p>
-                    </div>
-
-                    <!-- Quick Stats Cards -->
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                        <div class="bg-white p-5 shadow rounded-lg border-l-4 border-indigo-500">
-                            <div class="text-sm font-medium text-gray-500">Total Orders</div>
-                            <div class="text-2xl font-bold text-gray-900 mt-1">0</div>
-                        </div>
-                        <div class="bg-white p-5 shadow rounded-lg border-l-4 border-yellow-500">
-                            <div class="text-sm font-medium text-gray-500">Pending Orders</div>
-                            <div class="text-2xl font-bold text-gray-900 mt-1">0</div>
-                        </div>
-                        <div class="bg-white p-5 shadow rounded-lg border-l-4 border-green-500">
-                            <div class="text-sm font-medium text-gray-500">Completed Orders</div>
-                            <div class="text-2xl font-bold text-gray-900 mt-1">0</div>
+                <div class="col-md-4">
+                    <div class="card border-0 shadow-sm rounded-3 p-3 border-start border-4 border-success">
+                        <div class="d-flex align-items-center justify-content-between">
+                            <div>
+                                <small class="text-muted text-uppercase fw-bold" style="font-size: 0.75rem;">Total Spent</small>
+                                <h3 class="fw-bold text-success mb-0">{{ format_currency($totalSpent) }}</h3>
+                            </div>
+                            <div class="bg-success-subtle text-success p-3 rounded-circle">
+                                <i class="fa fa-wallet fs-4"></i>
+                            </div>
                         </div>
                     </div>
+                </div>
 
-                    <!-- Recent Activity -->
-                    <div class="bg-white shadow rounded-lg p-6">
-                        <h4 class="text-md font-semibold text-gray-800 mb-4">Recent Orders</h4>
-                        <div class="text-center py-8 text-gray-500">
-                            <svg class="w-12 h-12 mx-auto text-gray-300 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4"/></svg>
-                            <p class="text-sm">You haven't placed any orders yet.</p>
-                            <a href="{{ route('home') }}" class="inline-flex items-center mt-4 px-4 py-2 bg-indigo-600 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-indigo-700">Explore Shop</a>
+                <div class="col-md-4">
+                    <div class="card border-0 shadow-sm rounded-3 p-3 border-start border-4 border-danger">
+                        <div class="d-flex align-items-center justify-content-between">
+                            <div>
+                                <small class="text-muted text-uppercase fw-bold" style="font-size: 0.75rem;">Saved Wishlist</small>
+                                <h3 class="fw-bold text-danger mb-0">{{ \App\Models\Wishlist::where('user_id', Auth::id())->count() }}</h3>
+                            </div>
+                            <div class="bg-danger-subtle text-danger p-3 rounded-circle">
+                                <i class="fa fa-heart fs-4"></i>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
+
+            <!-- Recent Activity Orders Table -->
+            <div class="card border-0 shadow-sm rounded-3">
+                <div class="card-header bg-white py-3 border-bottom d-flex justify-content-between align-items-center">
+                    <h5 class="fw-extrabold text-dark mb-0"><i class="fa fa-clock-rotate-left me-2 text-primary"></i> Recent Purchases</h5>
+                    <a href="{{ route('customer.orders') }}" class="btn btn-sm btn-outline-primary font-weight-bold">View All Orders</a>
+                </div>
+                <div class="card-body p-0">
+                    @if($recentOrders->isEmpty())
+                        <div class="text-center py-5">
+                            <i class="fa fa-box-open fs-1 text-muted mb-2"></i>
+                            <p class="text-muted mb-0">No recent purchases found.</p>
+                        </div>
+                    @else
+                        <div class="table-responsive">
+                            <table class="table align-middle mb-0">
+                                <thead class="table-light small text-uppercase">
+                                    <tr>
+                                        <th>Order #</th>
+                                        <th>Date</th>
+                                        <th>Total</th>
+                                        <th>Payment</th>
+                                        <th>Status</th>
+                                        <th class="text-end">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach($recentOrders as $order)
+                                        <tr>
+                                            <td class="fw-bold text-dark">{{ $order->order_number }}</td>
+                                            <td class="text-secondary small">{{ $order->created_at->format('M d, Y') }}</td>
+                                            <td class="fw-bold text-success">{{ format_currency($order->grand_total) }}</td>
+                                            <td>
+                                                <span class="badge bg-{{ $order->payment_status === 'paid' ? 'success' : 'warning' }}-subtle text-{{ $order->payment_status === 'paid' ? 'success' : 'warning' }} border">
+                                                    {{ ucfirst($order->payment_status) }}
+                                                </span>
+                                            </td>
+                                            <td>
+                                                <span class="badge bg-{{ $order->order_status === 'delivered' ? 'success' : 'primary' }}">
+                                                    {{ ucfirst($order->order_status) }}
+                                                </span>
+                                            </td>
+                                            <td class="text-end">
+                                                <a href="{{ route('customer.orders') }}" class="btn btn-sm btn-light border font-weight-bold">Details</a>
+                                            </td>
+                                        </tr>
+                                    @endforeach
+                                </tbody>
+                            </table>
+                        </div>
+                    @endif
+                </div>
+            </div>
         </div>
     </div>
-</x-app-layout>
+</div>
+@endsection

@@ -87,13 +87,13 @@
                                 @if($coupon->discount_type === 'percent')
                                     {{ (float)$coupon->discount_value }}% OFF
                                 @else
-                                    ${{ number_format($coupon->discount_value, 2) }} OFF
+                                    {{ format_currency($coupon->discount_value) }} OFF
                                 @endif
                             </td>
-                            <td>${{ number_format($coupon->min_purchase, 2) }}</td>
+                            <td>{{ format_currency($coupon->min_purchase) }}</td>
                             <td>
                                 @if($coupon->max_discount)
-                                    ${{ number_format($coupon->max_discount, 2) }}
+                                    {{ format_currency($coupon->max_discount) }}
                                 @else
                                     <span class="text-muted">No Limit</span>
                                 @endif

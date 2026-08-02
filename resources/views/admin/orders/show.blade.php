@@ -74,9 +74,9 @@
                                             </div>
                                         </div>
                                     </td>
-                                    <td class="text-center">${{ number_format($item->price, 2) }}</td>
+                                    <td class="text-center">{{ format_currency($item->price) }}</td>
                                     <td class="text-center fw-bold">{{ $item->quantity }}</td>
-                                    <td class="text-end fw-bold text-dark">${{ number_format($item->total, 2) }}</td>
+                                    <td class="text-end fw-bold text-dark">{{ format_currency($item->total) }}</td>
                                 </tr>
                             @endforeach
                         </tbody>
@@ -88,22 +88,22 @@
                     <div class="col-md-6">
                         <div class="d-flex justify-content-between mb-2">
                             <span class="text-muted">Subtotal:</span>
-                            <span class="fw-semibold">${{ number_format($order->subtotal, 2) }}</span>
+                            <span class="fw-semibold">{{ format_currency($order->subtotal) }}</span>
                         </div>
                         @if($order->discount_amount > 0)
                             <div class="d-flex justify-content-between mb-2 text-success">
                                 <span>Discount ({{ $order->coupon_code }}):</span>
-                                <span class="fw-semibold">-${{ number_format($order->discount_amount, 2) }}</span>
+                                <span class="fw-semibold">-{{ format_currency($order->discount_amount) }}</span>
                             </div>
                         @endif
                         <div class="d-flex justify-content-between mb-2">
                             <span class="text-muted">Shipping Cost:</span>
-                            <span class="fw-semibold">${{ number_format($order->shipping_cost, 2) }}</span>
+                            <span class="fw-semibold">{{ format_currency($order->shipping_cost) }}</span>
                         </div>
                         <hr class="my-2">
                         <div class="d-flex justify-content-between fs-5 font-weight-bold text-dark">
                             <span>Grand Total:</span>
-                            <span class="text-success">${{ number_format($order->grand_total, 2) }}</span>
+                            <span class="text-success">{{ format_currency($order->grand_total) }}</span>
                         </div>
                     </div>
                 </div>

@@ -4,8 +4,8 @@ namespace App\Http\Controllers\Frontend;
 
 use App\Http\Controllers\Controller;
 use App\Models\Order;
-use App\Models\Product;
 use App\Models\SiteSetting;
+use App\Services\CartService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 
@@ -13,8 +13,14 @@ class CheckoutController extends Controller
 {
     public function index()
     {
+        $cart = CartService::getCart();
+        
+        if ($cart->items->isEmpty()) {
+            return redirect()->route('shop.index')->with('error', 'Your shopping cart is empty.');
+        }
+
         $upiQrEnabled = SiteSetting::get('upi_qr_enabled', '1');
-        return view('frontend.checkout.index', compact('upiQrEnabled'));
+        return view('frontend.checkout.index', compact('cart', 'upiQrEnabled'));
     }
 
     public function process(Request $request)
@@ -30,11 +36,16 @@ class CheckoutController extends Controller
             'payment_method' => 'required|in:upi_qr,cod,stripe',
         ]);
 
-        // Demo sample checkout items or cart session
-        $sampleProduct = Product::first();
-        $subtotal = $sampleProduct ? $sampleProduct->price : 100.00;
-        $shippingCost = 10.00;
-        $grandTotal = $subtotal + $shippingCost;
+        $cart = CartService::getCart();
+
+        if ($cart->items->isEmpty()) {
+            return redirect()->route('shop.index')->with('error', 'Your shopping cart is empty.');
+        }
+
+        $subtotal = $cart->subtotal;
+        $discountAmount = $cart->discount_amount;
+        $shippingCost = $subtotal > 500 ? 0.00 : 15.00;
+        $grandTotal = max(0, $subtotal - $discountAmount + $shippingCost);
 
         $orderNumber = 'ORD-' . date('Y') . '-' . strtoupper(Str::random(6));
 
@@ -42,11 +53,12 @@ class CheckoutController extends Controller
             'order_number' => $orderNumber,
             'user_id' => auth()->id(),
             'subtotal' => $subtotal,
-            'discount_amount' => 0,
+            'coupon_code' => $cart->coupon_code,
+            'discount_amount' => $discountAmount,
             'shipping_cost' => $shippingCost,
             'grand_total' => $grandTotal,
             'payment_method' => $request->payment_method,
-            'payment_status' => 'pending',
+            'payment_status' => $request->payment_method === 'cod' ? 'pending' : 'pending',
             'order_status' => 'pending',
             'shipping_name' => $request->shipping_name,
             'shipping_email' => $request->shipping_email,
@@ -59,26 +71,35 @@ class CheckoutController extends Controller
             'notes' => $request->notes,
         ]);
 
-        if ($sampleProduct) {
+        foreach ($cart->items as $cartItem) {
             $order->items()->create([
-                'product_id' => $sampleProduct->id,
-                'product_name' => $sampleProduct->name,
-                'price' => $sampleProduct->price,
-                'quantity' => 1,
-                'total' => $sampleProduct->price,
+                'product_id' => $cartItem->product_id,
+                'product_name' => $cartItem->product->name,
+                'price' => $cartItem->price,
+                'quantity' => $cartItem->quantity,
+                'total' => $cartItem->subtotal,
             ]);
+
+            // Reduce product stock quantity
+            if ($cartItem->product) {
+                $cartItem->product->decrement('quantity', $cartItem->quantity);
+            }
         }
 
-        // If customer selects UPI QR Payment, redirect directly to UPI QR payment screen
+        // Clear active cart items
+        $cart->items()->delete();
+        $cart->update(['coupon_code' => null, 'discount_amount' => 0]);
+
         if ($request->payment_method === 'upi_qr') {
             return redirect()->route('payment.upi.show', $order->id);
         }
 
-        return redirect()->route('checkout.success', $order->id)->with('success', 'Order placed successfully via Cash on Delivery!');
+        return redirect()->route('checkout.success', $order->id)->with('success', 'Order placed successfully!');
     }
 
     public function success(Order $order)
     {
+        $order->load('items');
         return view('frontend.checkout.success', compact('order'));
     }
 }
