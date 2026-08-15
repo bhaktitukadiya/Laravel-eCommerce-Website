@@ -1,55 +1,47 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Order Confirmed - #{{ $order->order_number }}</title>
-    <!-- CoreUI 5 & FontAwesome -->
-    <link href="https://cdn.jsdelivr.net/npm/@coreui/coreui@5.0.2/dist/css/coreui.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-</head>
-<body class="d-flex align-items-center justify-content-center min-vh-100 bg-light py-4">
+@extends('frontend.layouts.master')
 
-<div class="container" style="max-width: 580px;">
-    <div class="card shadow-lg border-0 text-center rounded-4 overflow-hidden">
-        <div class="card-header bg-success text-white py-4">
-            <i class="fa fa-circle-check fs-1 mb-2"></i>
-            <h4 class="fw-bold mb-1">Order Successfully Placed!</h4>
-            <p class="mb-0 small opacity-75">Thank you for your order. We are preparing it for shipment.</p>
+@section('title', 'Order Confirmed #' . $order->order_number . ' - ' . \App\Models\SiteSetting::get('site_name', 'The Hanger'))
+
+@section('content')
+<div class="container py-5" style="max-width: 680px;">
+    <div class="p-4 p-md-5 border bg-white text-center">
+        <div class="mb-4">
+            <i class="fa-solid fa-circle-check text-dark display-4 mb-3"></i>
+            <span class="text-uppercase small fw-bold text-muted d-block" style="letter-spacing: 0.15em;">Thank You</span>
+            <h2 class="th-serif display-6 fw-bold text-dark mb-2">Your Order is Confirmed</h2>
+            <p class="text-muted small mb-0">We have received your order and are preparing it for shipment.</p>
         </div>
-        <div class="card-body p-4 text-start">
-            <div class="p-3 bg-light rounded border mb-3 d-flex justify-content-between align-items-center">
-                <div>
-                    <small class="text-muted text-uppercase fw-bold d-block" style="font-size: 0.7rem;">Order Reference</small>
-                    <span class="fw-bold font-monospace text-dark fs-5">#{{ $order->order_number }}</span>
-                </div>
-                <div class="text-end">
-                    <small class="text-muted text-uppercase fw-bold d-block" style="font-size: 0.7rem;">Grand Total</small>
-                    <span class="fw-bold text-success fs-5">{{ format_currency($order->grand_total) }}</span>
-                </div>
-            </div>
 
-            @if($order->payment_method === 'upi_qr' && $order->upi_utr)
-                <div class="alert alert-info border mb-3">
-                    <i class="fa fa-info-circle me-1"></i> UPI Payment UTR Ref: <strong>{{ $order->upi_utr }}</strong> (Status: <code>{{ ucfirst($order->payment_status) }}</code>)
-                </div>
-            @endif
-
-            <div class="mb-3">
-                <small class="text-muted text-uppercase fw-bold d-block" style="font-size: 0.7rem;">Shipping Address</small>
-                <div class="text-dark small">
-                    <strong>{{ $order->shipping_name }}</strong><br>
-                    {{ $order->shipping_address }}, {{ $order->shipping_city }}, {{ $order->shipping_state }} {{ $order->shipping_zip }}<br>
-                    <i class="fa fa-phone text-muted me-1"></i>{{ $order->shipping_phone }}
-                </div>
+        <div class="p-3 bg-light border text-start mb-4 d-flex justify-content-between align-items-center">
+            <div>
+                <small class="text-muted text-uppercase fw-bold d-block" style="font-size: 0.7rem; letter-spacing: 0.05em;">Order Reference</small>
+                <span class="fw-bold font-monospace text-dark fs-5">#{{ $order->order_number }}</span>
             </div>
-
-            <div class="d-grid gap-2 mt-4">
-                <a href="/" class="btn btn-primary font-weight-bold py-2"><i class="fa fa-shop me-1"></i> Continue Shopping</a>
+            <div class="text-end">
+                <small class="text-muted text-uppercase fw-bold d-block" style="font-size: 0.7rem; letter-spacing: 0.05em;">Total Paid</small>
+                <span class="fw-bold text-dark th-serif fs-4">{{ format_currency($order->grand_total) }}</span>
             </div>
+        </div>
+
+        @if($order->payment_method === 'upi_qr' && $order->upi_utr)
+            <div class="alert alert-dark text-start rounded-0 mb-4 small">
+                <i class="fa-solid fa-qrcode me-2"></i> UPI Payment UTR Reference: <strong>{{ $order->upi_utr }}</strong> (Status: <code>{{ ucfirst($order->payment_status) }}</code>)
+            </div>
+        @endif
+
+        <div class="text-start border-top pt-3 mb-4">
+            <h6 class="th-serif mb-2">Shipping Information</h6>
+            <div class="text-muted small">
+                <strong class="text-dark">{{ $order->shipping_name }}</strong><br>
+                {{ $order->shipping_address }}, {{ $order->shipping_city }} {{ $order->shipping_zip }}<br>
+                <i class="fa fa-phone me-1"></i> {{ $order->shipping_phone }}
+            </div>
+        </div>
+
+        <div class="d-flex flex-column flex-sm-row gap-3 justify-content-center">
+            <a href="{{ route('customer.orders') }}" class="btn-th-outline text-decoration-none">Track My Order</a>
+            <a href="{{ route('shop.index') }}" class="btn-th-solid text-decoration-none">Continue Shopping</a>
         </div>
     </div>
 </div>
-
-</body>
-</html>
+@endsection

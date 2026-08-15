@@ -219,5 +219,19 @@ class EcommerceSeeder extends Seeder
                 'unsubscribed_at' => $s % 4 === 0 ? now() : null,
             ]);
         }
+
+        // Seed Site Settings
+        \App\Models\SiteSetting::set('site_name', 'YourWish');
+        \App\Models\SiteSetting::set('site_email', 'info@YourWish.com');
+        \App\Models\SiteSetting::set('site_phone', '+1 800 555-1234');
+        \App\Models\SiteSetting::set('site_address', '100 YourWish Way, Fashion District');
+        \App\Models\SiteSetting::set('currency_symbol', '$');
+        \App\Models\SiteSetting::set('maintenance_mode', '0');
+        \App\Models\SiteSetting::set('footer_text', '© ' . date('Y') . ' YourWish. All rights reserved.');
+        \App\Models\SiteSetting::set('facebook_url', 'https://facebook.com/YourWish');
+        \App\Models\SiteSetting::set('twitter_url', 'https://twitter.com/YourWish');
+        \App\Models\SiteSetting::set('instagram_url', 'https://instagram.com/YourWish');
+        \App\Models\SiteSetting::set('linkedin_url', 'https://linkedin.com/company/YourWish');
+        \App\Models\SiteSetting::set('youtube_url', 'https://youtube.com/YourWish');
     }
 }

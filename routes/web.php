@@ -33,6 +33,7 @@ use App\Http\Controllers\Frontend\CustomerAuthController;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/shop', [ShopController::class, 'index'])->name('shop.index');
+Route::get('/search-suggestions', [ShopController::class, 'suggestions'])->name('shop.suggestions');
 Route::get('/products/{product}', [ShopController::class, 'show'])->name('shop.show');
 
 // Shopping Bag / Cart Routes

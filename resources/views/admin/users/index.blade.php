@@ -137,7 +137,7 @@
                                     @endcan
 
                                     @can('user.delete')
-                                        @if(auth()->id() !== $user->id && $user->email !== 'rrtukadiya@gmail.com')
+                                        @if(auth()->id() !== $user->id && $user->email !== 'tukadiyabhakti233@gmail.com')
                                             <form action="{{ route('users.destroy', $user->id) }}" method="POST" class="d-inline" onsubmit="return confirm('Delete this system user?');">
                                                 @csrf
                                                 @method('DELETE')

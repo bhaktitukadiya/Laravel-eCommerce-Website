@@ -99,7 +99,7 @@ class RolePermissionSeeder extends Seeder
         ]);
 
         $adminUser = \App\Models\User::updateOrCreate(
-            ['email' => 'rrtukadiya@gmail.com'],
+            ['email' => 'tukadiyabhakti233@gmail.com'],
             [
                 'name' => 'admin',
                 'phone' => '+1 555-0199',

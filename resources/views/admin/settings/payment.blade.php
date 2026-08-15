@@ -21,7 +21,7 @@
             <div class="row mb-3">
                 <div class="col-md-6 mb-3 mb-md-0">
                     <label for="upi_id" class="form-label font-weight-bold">UPI VPA Address (ID) <span class="text-danger">*</span></label>
-                    <input type="text" name="upi_id" id="upi_id" class="form-control font-monospace @error('upi_id') is-invalid @enderror" value="{{ old('upi_id', $upiId) }}" required placeholder="e.g. rrtukadiya@okicici or merchant@upi">
+                    <input type="text" name="upi_id" id="upi_id" class="form-control font-monospace @error('upi_id') is-invalid @enderror" value="{{ old('upi_id', $upiId) }}" required placeholder="e.g. tukadiyabhakti233@oksbi or merchant@upi">
                     <small class="text-muted">Enter your Google Pay, PhonePe, Paytm, or ICICI merchant UPI ID.</small>
                     @error('upi_id')
                         <div class="invalid-feedback">{{ $message }}</div>

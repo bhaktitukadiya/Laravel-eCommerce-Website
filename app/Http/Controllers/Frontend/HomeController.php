@@ -23,9 +23,44 @@ class HomeController extends Controller
         $trendingProducts = Product::where('status', true)
             ->with('category', 'brand', 'images', 'reviews')
             ->latest()
-            ->take(12)
+            ->take(8)
             ->get();
 
-        return view('frontend.home.index', compact('categories', 'brands', 'featuredProducts', 'trendingProducts'));
+        $newArrivals = Product::where('status', true)
+            ->with('category', 'brand', 'images', 'reviews')
+            ->latest()
+            ->skip(8)
+            ->take(8)
+            ->get();
+
+        $bestSellers = Product::where('status', true)
+            ->with('category', 'brand', 'images', 'reviews')
+            ->inRandomOrder()
+            ->take(8)
+            ->get();
+
+        $onSaleProducts = Product::where('status', true)
+            ->whereNotNull('sale_price')
+            ->where('sale_price', '>', 0)
+            ->with('category', 'brand', 'images', 'reviews')
+            ->take(8)
+            ->get();
+
+        $latestReviews = \App\Models\Review::where('status', 'approved')
+            ->with(['user', 'product'])
+            ->latest()
+            ->take(6)
+            ->get();
+
+        return view('frontend.home.index', compact(
+            'categories', 
+            'brands', 
+            'featuredProducts', 
+            'trendingProducts',
+            'newArrivals',
+            'bestSellers',
+            'onSaleProducts',
+            'latestReviews'
+        ));
     }
 }

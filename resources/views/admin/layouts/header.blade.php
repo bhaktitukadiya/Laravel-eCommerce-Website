@@ -1,4 +1,4 @@
-<header class="header header-sticky p-0 mb-4 border-bottom">
+<header class="header  p-0 mb-4 border-bottom">
     <div class="container-fluid px-4 py-2 d-flex align-items-center justify-content-between">
         <!-- Sidebar Toggle Button -->
         <div class="d-flex align-items-center gap-3">

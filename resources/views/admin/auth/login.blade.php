@@ -53,7 +53,7 @@
                             
                             <div class="mt-4 p-3 bg-white bg-opacity-10 rounded-3 text-start small border border-white border-opacity-10">
                                 <div class="fw-bold mb-1"><i class="fa fa-key me-1"></i> Demo Admin Login:</div>
-                                <div>Email: <code>rrtukadiya@gmail.com</code></div>
+                                <div>Email: <code>tukadiyabhakti233@gmail.com</code></div>
                                 <div>Password: <code>password</code></div>
                             </div>
                         </div>
@@ -87,7 +87,7 @@
                                     <label for="email" class="form-label font-weight-bold small text-muted">Email Address</label>
                                     <div class="input-group">
                                         <span class="input-group-text bg-light text-muted"><i class="fa fa-envelope"></i></span>
-                                        <input type="email" name="email" id="email" class="form-control @error('email') is-invalid @enderror" value="{{ old('email', 'rrtukadiya@gmail.com') }}" placeholder="admin@example.com" required autofocus>
+                                        <input type="email" name="email" id="email" class="form-control @error('email') is-invalid @enderror" value="{{ old('email', 'tukadiyabhakti233@gmail.com') }}" placeholder="admin@example.com" required autofocus>
                                     </div>
                                 </div>
 

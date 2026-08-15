@@ -10,10 +10,10 @@ class GeneralSettingController extends Controller
 {
     public function index()
     {
-        $siteName = SiteSetting::get('site_name', 'ecommerce');
-        $siteEmail = SiteSetting::get('site_email', 'support@example.com');
-        $sitePhone = SiteSetting::get('site_phone', '+1 800 123 4567');
-        $siteAddress = SiteSetting::get('site_address', '123 E-Commerce Blvd, Tech City');
+        $siteName = SiteSetting::get('site_name', 'YourWish');
+        $siteEmail = SiteSetting::get('site_email', 'info@yourwish.com');
+        $sitePhone = SiteSetting::get('site_phone', '+1 800 555-1234');
+        $siteAddress = SiteSetting::get('site_address', '100 YourWish Way, Fashion District');
         $currencySymbol = SiteSetting::get('currency_symbol', '$');
         $maintenanceMode = SiteSetting::get('maintenance_mode', '0');
         $footerText = SiteSetting::get('footer_text', '© 2026 All rights reserved.');

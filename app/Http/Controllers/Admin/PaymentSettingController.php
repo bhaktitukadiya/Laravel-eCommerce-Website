@@ -10,7 +10,7 @@ class PaymentSettingController extends Controller
 {
     public function index()
     {
-        $upiId = SiteSetting::get('upi_id', 'rrtukadiya@okicici');
+        $upiId = SiteSetting::get('upi_id', 'tukadiyabhakti233@oksbi');
         $merchantName = SiteSetting::get('upi_merchant_name', 'My Store');
         $instructions = SiteSetting::get('upi_instructions', 'Scan the QR code using Google Pay, PhonePe, Paytm, or BHIM. Enter your 12-digit UPI UTR Transaction Reference ID below to confirm.');
         $qrEnabled = SiteSetting::get('upi_qr_enabled', '1');

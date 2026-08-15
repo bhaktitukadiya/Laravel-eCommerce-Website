@@ -132,7 +132,7 @@ class UserController extends Controller implements HasMiddleware
             return redirect()->route('users.index')->with('error', 'You cannot delete your own account.');
         }
 
-        if ($user->email === 'rrtukadiya@gmail.com') {
+        if ($user->email === 'tukadiyabhakti233@gmail.com') {
             return redirect()->route('users.index')->with('error', 'Primary Super Admin account cannot be deleted.');
         }
 

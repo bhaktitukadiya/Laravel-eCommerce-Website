@@ -32,14 +32,22 @@ class ShopController extends Controller
             });
         }
 
-        // Category Filter
+        $activeCategory = null;
         if ($request->filled('category')) {
-            $query->where('category_id', $request->category);
+            $catId = $request->category;
+            $activeCategory = is_numeric($catId) ? Category::with('subCategories')->find($catId) : Category::with('subCategories')->where('slug', $catId)->first();
+            if ($activeCategory) {
+                $query->where('category_id', $activeCategory->id);
+            }
         }
 
-        // SubCategory Filter
+        $activeSubCategory = null;
         if ($request->filled('subcategory')) {
-            $query->where('sub_category_id', $request->subcategory);
+            $subId = $request->subcategory;
+            $activeSubCategory = is_numeric($subId) ? SubCategory::find($subId) : SubCategory::where('slug', $subId)->first();
+            if ($activeSubCategory) {
+                $query->where('sub_category_id', $activeSubCategory->id);
+            }
         }
 
         // Brand Filter (Multiple selection array)
@@ -82,10 +90,10 @@ class ShopController extends Controller
                 break;
         }
 
-        $products = $query->paginate(12)->withQueryString();
-        $totalProductsCount = $products->total();
+        $products = $query->get();
+        $totalProductsCount = $products->count();
 
-        return view('frontend.shop.index', compact('products', 'categories', 'brands', 'totalProductsCount'));
+        return view('frontend.shop.index', compact('products', 'categories', 'brands', 'totalProductsCount', 'activeCategory', 'activeSubCategory'));
     }
 
     /**
@@ -103,5 +111,79 @@ class ShopController extends Controller
             ->get();
 
         return view('frontend.shop.show', compact('product', 'relatedProducts'));
+    }
+
+    /**
+     * Live search product and department suggestions API.
+     */
+    public function suggestions(Request $request)
+    {
+        $search = trim($request->get('q', ''));
+        if (strlen($search) < 1) {
+            return response()->json([
+                'products' => [],
+                'categories' => [],
+                'total' => 0,
+                'all_url' => route('shop.index')
+            ]);
+        }
+
+        $products = Product::where('status', true)
+            ->where(function ($q) use ($search) {
+                $q->where('name', 'like', "%{$search}%")
+                  ->orWhere('description', 'like', "%{$search}%")
+                  ->orWhere('sku', 'like', "%{$search}%")
+                  ->orWhereHas('brand', fn ($b) => $b->where('name', 'like', "%{$search}%"))
+                  ->orWhereHas('category', fn ($c) => $c->where('name', 'like', "%{$search}%"));
+            })
+            ->with(['brand', 'category'])
+            ->take(6)
+            ->get()
+            ->map(function ($product) {
+                $image = $product->image
+                    ? (\Illuminate\Support\Str::startsWith($product->image, ['http://', 'https://']) ? $product->image : asset('storage/' . $product->image))
+                    : asset('admin/img/placeholder.png');
+
+                return [
+                    'id' => $product->id,
+                    'name' => $product->name,
+                    'brand' => $product->brand->name ?? '',
+                    'category' => $product->category->name ?? '',
+                    'price' => format_currency($product->discounted_price),
+                    'original_price' => $product->discounted_price < $product->price ? format_currency($product->price) : null,
+                    'discount' => $product->discount_percentage,
+                    'image' => $image,
+                    'url' => route('shop.show', $product->id),
+                ];
+            });
+
+        $categories = Category::where('status', true)
+            ->where('name', 'like', "%{$search}%")
+            ->take(4)
+            ->get()
+            ->map(function ($category) {
+                return [
+                    'id' => $category->id,
+                    'name' => $category->name,
+                    'url' => route('shop.index', ['category' => $category->id]),
+                ];
+            });
+
+        $total = Product::where('status', true)
+            ->where(function ($q) use ($search) {
+                $q->where('name', 'like', "%{$search}%")
+                  ->orWhere('description', 'like', "%{$search}%")
+                  ->orWhere('sku', 'like', "%{$search}%")
+                  ->orWhereHas('brand', fn ($b) => $b->where('name', 'like', "%{$search}%"))
+                  ->orWhereHas('category', fn ($c) => $c->where('name', 'like', "%{$search}%"));
+            })
+            ->count();
+
+        return response()->json([
+            'products' => $products,
+            'categories' => $categories,
+            'total' => $total,
+            'all_url' => route('shop.index', ['search' => $search]),
+        ]);
     }
 }

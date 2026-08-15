@@ -8,7 +8,7 @@ test('guest can view dedicated admin login page', function () {
 
     $response->assertStatus(200);
     $response->assertSee('Admin Login');
-    $response->assertSee('rrtukadiya@gmail.com');
+    $response->assertSee('tukadiyabhakti233@gmail.com');
 });
 
 test('admin user can authenticate via admin login', function () {
