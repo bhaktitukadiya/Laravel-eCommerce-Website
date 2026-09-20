@@ -6,20 +6,23 @@
 <!-- 1. Category Hero Subheader (Matching The Hanger Category Banner) -->
 <section class="th-category-hero">
     <div class="container">
-        <!-- Breadcrumbs -->
-        <div class="th-breadcrumbs">
-            <a href="{{ route('home') }}">Home</a>
-            <span class="mx-2">/</span>
-            <a href="{{ route('shop.index') }}">Shop</a>
-            @if(isset($activeCategory) && $activeCategory)
-                <span class="mx-2">/</span>
-                <span class="text-dark">{{ $activeCategory->name }}</span>
-            @endif
-            @if(isset($activeSubCategory) && $activeSubCategory)
-                <span class="mx-2">/</span>
-                <span class="text-dark">{{ $activeSubCategory->name }}</span>
-            @endif
-        </div>
+        @php
+            $searchTerm = trim((string)request('search', request('q', request('keyword', ''))));
+            $shopBreadcrumbs = ['Shop' => route('shop.index')];
+            if (isset($activeCategory) && $activeCategory) {
+                if (isset($activeSubCategory) && $activeSubCategory) {
+                    $shopBreadcrumbs[$activeCategory->name] = route('shop.index', ['category' => $activeCategory->id]);
+                    $shopBreadcrumbs[$activeSubCategory->name] = null;
+                } else {
+                    $shopBreadcrumbs[$activeCategory->name] = null;
+                }
+            } elseif ($searchTerm !== '') {
+                $shopBreadcrumbs['Search: "' . $searchTerm . '"'] = null;
+            } elseif (request('on_sale')) {
+                $shopBreadcrumbs['Sale & Offers'] = null;
+            }
+        @endphp
+        @include('frontend.layouts.breadcrumbs', ['items' => $shopBreadcrumbs])
 
         <!-- Large Category Title -->
         <h1 class="th-category-title">
@@ -29,8 +32,8 @@
                 {{ $activeCategory->name }}
             @elseif(request('on_sale'))
                 Sale & Special Offers
-            @elseif(request('search'))
-                Search: "{{ request('search') }}"
+            @elseif($searchTerm !== '')
+                Search: "{{ $searchTerm }}"
             @else
                 Shop All Collections
             @endif
@@ -40,6 +43,11 @@
         <p class="th-category-desc">
             @if(isset($activeCategory) && $activeCategory)
                 Discover our curated collection of high-quality {{ strtolower($activeCategory->name) }}, crafted with precision, minimalist aesthetics, and timeless functionality.
+            @elseif($searchTerm !== '')
+                Showing results matching "<strong>{{ $searchTerm }}</strong>" ({{ $totalProductsCount }} {{ \Illuminate\Support\Str::plural('product', $totalProductsCount) }} found).
+                <span class="d-block mt-2">
+                    <a href="{{ route('shop.index') }}" class="btn btn-sm btn-outline-dark rounded-0 px-3"><i class="fa fa-xmark me-1"></i> Clear Search</a>
+                </span>
             @else
                 Elevate your everyday wardrobe with our thoughtfully designed modern apparel, footwear, and lifestyle goods.
             @endif
@@ -67,6 +75,13 @@
                 @endforeach
             @endif
         </div>
+
+        <!-- Category Visual Promo Banner -->
+        @if(isset($activeCategory) && ($activeCategory->banner_image_url || $activeCategory->image_url))
+            <div class="th-category-banner">
+                <img src="{{ $activeCategory->banner_image_url ?: $activeCategory->image_url }}" alt="{{ $activeCategory->name }}">
+            </div>
+        @endif
     </div>
 </section>
 
@@ -137,16 +152,39 @@
 
         <!-- Center: Results Counter -->
         <div class="text-muted small text-uppercase" style="font-size: 0.75rem; letter-spacing: 0.05em;">
-            Showing {{ $products->firstItem() ?? 0 }}–{{ $products->lastItem() ?? 0 }} of {{ $totalProductsCount }} items
+            Showing <span id="thFirstCount">{{ $products->firstItem() ?? 0 }}</span>–<span id="thLastCount">{{ $products->lastItem() ?? 0 }}</span> of <span id="thTotalCount">{{ $totalProductsCount }}</span> items
         </div>
 
         <!-- Right: Layout Switcher & Sorting Selector -->
         <div class="d-flex align-items-center gap-3">
             <!-- Grid Column Switchers -->
-            <div class="th-grid-switcher d-none d-md-flex">
-                <button type="button" class="th-grid-btn" onclick="setGridColumns(2)" title="2 Columns"><i class="fa-solid fa-table-cells-large"></i></button>
-                <button type="button" class="th-grid-btn" onclick="setGridColumns(3)" title="3 Columns"><i class="fa-solid fa-grip"></i></button>
-                <button type="button" class="th-grid-btn active" onclick="setGridColumns(4)" title="4 Columns"><i class="fa-solid fa-border-all"></i></button>
+            <div class="th-grid-switcher d-none d-md-flex" role="group" aria-label="Product Grid Columns">
+                <!-- 1st Icon: 2 Columns (2 Products per Row) -->
+                <button type="button" class="th-grid-btn" data-cols="2" onclick="setGridColumns(2, this)" title="2 Products Per Row">
+                    <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor">
+                        <rect x="1" y="1" width="6" height="14" rx="1"/>
+                        <rect x="9" y="1" width="6" height="14" rx="1"/>
+                    </svg>
+                </button>
+
+                <!-- 2nd Icon: 3 Columns (3 Products per Row) -->
+                <button type="button" class="th-grid-btn" data-cols="3" onclick="setGridColumns(3, this)" title="3 Products Per Row">
+                    <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor">
+                        <rect x="1" y="1" width="3.6" height="14" rx="0.8"/>
+                        <rect x="6.2" y="1" width="3.6" height="14" rx="0.8"/>
+                        <rect x="11.4" y="1" width="3.6" height="14" rx="0.8"/>
+                    </svg>
+                </button>
+
+                <!-- 3rd Icon: 4 Columns (4 Products per Row) -->
+                <button type="button" class="th-grid-btn active" data-cols="4" onclick="setGridColumns(4, this)" title="4 Products Per Row">
+                    <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor">
+                        <rect x="0.5" y="1" width="2.6" height="14" rx="0.5"/>
+                        <rect x="4.5" y="1" width="2.6" height="14" rx="0.5"/>
+                        <rect x="8.5" y="1" width="2.6" height="14" rx="0.5"/>
+                        <rect x="12.5" y="1" width="2.6" height="14" rx="0.5"/>
+                    </svg>
+                </button>
             </div>
 
             <!-- Sorting Dropdown -->
@@ -172,102 +210,49 @@
     </div>
 
     <!-- 3. The Hanger Product Grid -->
-    <div id="productGrid" class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-4 mb-5">
+    <div id="productGrid" class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-4 mb-4">
         @forelse($products as $product)
-            <div class="col">
-                <div class="th-product-card">
-                    <!-- Image Wrapper with Secondary Hover Flip -->
-                    <div class="th-card-image-wrapper">
-                        <!-- Badges -->
-                        @if($product->discount_percentage > 0)
-                            <span class="th-badge th-badge-discount">-{{ $product->discount_percentage }}% OFF</span>
-                        @elseif($product->quantity <= 0)
-                            <span class="th-badge bg-secondary text-white">Sold Out</span>
-                        @endif
-
-                        <!-- Floating Wishlist Heart Button -->
-                        <form action="{{ route('wishlist.toggle', $product->id) }}" method="POST">
-                            @csrf
-                            <button type="submit" class="th-wishlist-btn" title="Save to Wishlist">
-                                <i class="fa-regular fa-heart"></i>
-                            </button>
-                        </form>
-
-                        <!-- Product Main & Secondary Flip Images -->
-                        <a href="{{ route('shop.show', $product->id) }}">
-                            @php
-                                $mainImg = $product->image ? (\Illuminate\Support\Str::startsWith($product->image, ['http://', 'https://']) ? $product->image : asset('storage/' . $product->image)) : asset('admin/img/placeholder.png');
-                                $secImg = ($product->images && $product->images->first()) ? asset('storage/' . $product->images->first()->image_path) : $mainImg;
-                            @endphp
-                            <img src="{{ $mainImg }}" class="img-primary" alt="{{ $product->name }}">
-                            <img src="{{ $secImg }}" class="img-hover-reveal" alt="{{ $product->name }}">
-                        </a>
-
-                        <!-- Hover Action Bar (Quick View + Add To Bag) -->
-                        <div class="th-card-actions">
-                            <button type="button" class="th-action-btn" onclick='openQuickView({
-                                id: {{ $product->id }},
-                                name: @json($product->name),
-                                brand: @json($product->brand->name ?? "Brand"),
-                                priceFormatted: @json(format_currency($product->discounted_price)),
-                                originalPriceFormatted: @json($product->discounted_price < $product->price ? format_currency($product->price) : null),
-                                discountPercentage: {{ $product->discount_percentage ?? 0 }},
-                                image: @json($mainImg),
-                                description: @json($product->description ? \Illuminate\Support\Str::limit($product->description, 140) : "Crafted with premium materials for timeless everyday style.")
-                            })'>
-                                <i class="fa-regular fa-eye"></i> Quick View
-                            </button>
-
-                            <form action="{{ route('cart.add', $product->id) }}" method="POST" class="m-0 flex-grow-1">
-                                @csrf
-                                <button type="submit" class="th-action-btn w-100" {{ $product->quantity <= 0 ? 'disabled' : '' }}>
-                                    <i class="fa-solid fa-cart-plus"></i> Add To Bag
-                                </button>
-                            </form>
-                        </div>
-                    </div>
-
-                    <!-- Product Meta -->
-                    <div>
-                        <small class="th-card-brand">{{ $product->brand->name ?? 'Apparel' }}</small>
-                        <h6 class="th-card-title mb-1">
-                            <a href="{{ route('shop.show', $product->id) }}" class="text-dark">{{ $product->name }}</a>
-                        </h6>
-
-                        <!-- Rating Stars -->
-                        <div class="d-flex align-items-center gap-1 mb-1 text-warning" style="font-size: 0.7rem;">
-                            @for($s = 1; $s <= 5; $s++)
-                                <i class="fa {{ $s <= round($product->reviews->avg('rating') ?: 5) ? 'fa-star' : 'fa-star text-muted text-opacity-25' }}"></i>
-                            @endfor
-                            <span class="text-muted ms-1">({{ $product->reviews->count() }})</span>
-                        </div>
-
-                        <!-- Price Breakdown -->
-                        <div class="th-card-price">
-                            <span>{{ format_currency($product->discounted_price) }}</span>
-                            @if($product->discounted_price < $product->price)
-                                <span class="original-price">{{ format_currency($product->price) }}</span>
-                            @endif
-                        </div>
-                    </div>
-                </div>
-            </div>
+            @include('frontend.shop.partials.product_card', ['product' => $product])
         @empty
             <div class="col-12 text-center py-5">
                 <i class="fa-solid fa-boxes-stacked fs-1 text-muted mb-3 d-block"></i>
-                <h4 class="th-serif">No Products Found</h4>
-                <p class="text-muted small">We couldn't find any products matching your current filters.</p>
-                <a href="{{ route('shop.index') }}" class="btn-th-solid mt-2" style="width: auto;">Reset All Filters</a>
+                <h4 class="th-serif">{{ $searchTerm !== '' ? 'No Products Found for "' . $searchTerm . '"' : 'No Products Found' }}</h4>
+                <p class="text-muted small">
+                    @if($searchTerm !== '')
+                        We couldn't find any products matching your search term. Try searching with different keywords, brand name, or browsing departments below.
+                    @else
+                        We couldn't find any products matching your current filters.
+                    @endif
+                </p>
+                <a href="{{ route('shop.index') }}" class="btn-th-solid mt-2" style="width: auto;">View All Products</a>
             </div>
         @endforelse
     </div>
 
-    <!-- 4. The Hanger Pagination -->
-    @if($products->hasPages())
-        <div class="d-flex justify-content-center pt-4 border-top">
-            {{ $products->links() }}
+    <!-- 4. Infinite Scroll Sentinel & Status Indicators -->
+    <div id="infiniteScrollContainer" class="py-3 text-center">
+        <!-- Loading Spinner -->
+        <div id="infiniteScrollLoader" class="d-none align-items-center justify-content-center gap-2 py-3">
+            <div class="spinner-border spinner-border-sm text-dark" role="status">
+                <span class="visually-hidden">Loading...</span>
+            </div>
+            <span class="small text-uppercase fw-semibold text-muted" style="letter-spacing: 0.05em; font-size: 0.75rem;">Loading more products...</span>
         </div>
-    @endif
+
+        <!-- End of Catalog Message -->
+        <div id="infiniteScrollEnd" class="{{ $products->hasMorePages() || $products->isEmpty() ? 'd-none' : '' }} py-3 text-muted small text-uppercase" style="letter-spacing: 0.05em; font-size: 0.75rem;">
+            <i class="fa-solid fa-check me-1"></i> You have viewed all {{ $totalProductsCount }} products
+        </div>
+
+        <!-- Error & Retry Notice -->
+        <div id="infiniteScrollError" class="d-none py-3">
+            <p class="text-danger small mb-2">Could not load more items.</p>
+            <button type="button" id="infiniteScrollRetryBtn" class="btn btn-sm btn-outline-dark rounded-0 px-3">Try Again</button>
+        </div>
+
+        <!-- Sentinel for Intersection Observer -->
+        <div id="infiniteScrollSentinel" style="height: 20px;"></div>
+    </div>
 </div>
 
 <!-- 5. The Hanger Left Slide-Out Offcanvas Filter Drawer -->
@@ -280,6 +265,9 @@
         <form action="{{ route('shop.index') }}" method="GET" class="flex-grow-1 overflow-y-auto pe-1">
             @if(request('sort'))
                 <input type="hidden" name="sort" value="{{ request('sort') }}">
+            @endif
+            @if($searchTerm !== '')
+                <input type="hidden" name="search" value="{{ $searchTerm }}">
             @endif
 
             <!-- Filter: Department Categories -->
@@ -350,22 +338,156 @@
 </div>
 
 <script>
-    // Grid Column Switcher Handler
-    function setGridColumns(cols) {
+    // Grid Column Switcher Handler (2, 3, or 4 products per row)
+    function setGridColumns(cols, el) {
         const grid = document.getElementById('productGrid');
-        const buttons = document.querySelectorAll('.th-grid-btn');
-        
-        buttons.forEach(btn => btn.classList.remove('active'));
-        event.currentTarget.classList.add('active');
+        if (!grid) return;
 
-        grid.className = 'row g-4 mb-5';
-        if (cols === 2) {
-            grid.classList.add('row-cols-2');
-        } else if (cols === 3) {
-            grid.classList.add('row-cols-2', 'row-cols-md-3');
+        const buttons = document.querySelectorAll('.th-grid-btn');
+        buttons.forEach(btn => btn.classList.remove('active'));
+
+        if (el) {
+            el.classList.add('active');
         } else {
-            grid.classList.add('row-cols-2', 'row-cols-md-3', 'row-cols-lg-4');
+            const targetBtn = document.querySelector(`.th-grid-btn[data-cols="${cols}"]`);
+            if (targetBtn) targetBtn.classList.add('active');
         }
+
+        if (cols === 2) {
+            grid.className = 'row row-cols-1 row-cols-sm-2 g-4 mb-4';
+        } else if (cols === 3) {
+            grid.className = 'row row-cols-1 row-cols-sm-2 row-cols-md-3 g-4 mb-4';
+        } else {
+            grid.className = 'row row-cols-2 row-cols-md-3 row-cols-lg-4 g-4 mb-4';
+        }
+
+        try {
+            localStorage.setItem('th_shop_grid_cols', cols);
+        } catch(e) {}
     }
+
+    document.addEventListener('DOMContentLoaded', function() {
+        try {
+            const savedCols = localStorage.getItem('th_shop_grid_cols');
+            if (savedCols) {
+                setGridColumns(parseInt(savedCols, 10));
+            }
+        } catch(e) {}
+    });
+
+    // ─── Infinite Scroll & Dynamic Data Append ─────────────────────────────
+    (function () {
+        let nextPageUrl = @json($products->nextPageUrl());
+        let hasMorePages = @json($products->hasMorePages());
+        let isLoading = false;
+
+        const gridEl = document.getElementById('productGrid');
+        const loaderEl = document.getElementById('infiniteScrollLoader');
+        const endEl = document.getElementById('infiniteScrollEnd');
+        const errorEl = document.getElementById('infiniteScrollError');
+        const retryBtn = document.getElementById('infiniteScrollRetryBtn');
+        const sentinelEl = document.getElementById('infiniteScrollSentinel');
+        const lastCountEl = document.getElementById('thLastCount');
+        const totalCountEl = document.getElementById('thTotalCount');
+
+        async function loadMoreProducts() {
+            if (!hasMorePages || !nextPageUrl || isLoading) return;
+
+            isLoading = true;
+            if (loaderEl) {
+                loaderEl.classList.remove('d-none');
+                loaderEl.classList.add('d-flex');
+            }
+            if (errorEl) {
+                errorEl.classList.add('d-none');
+            }
+
+            try {
+                const response = await fetch(nextPageUrl, {
+                    headers: {
+                        'X-Requested-With': 'XMLHttpRequest',
+                        'Accept': 'application/json'
+                    }
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+
+                const data = await response.json();
+
+                if (data.html && gridEl) {
+                    const tempDiv = document.createElement('div');
+                    tempDiv.innerHTML = data.html;
+                    while (tempDiv.firstChild) {
+                        gridEl.appendChild(tempDiv.firstChild);
+                    }
+                }
+
+                nextPageUrl = data.next_page_url;
+                hasMorePages = data.has_more;
+
+                if (lastCountEl && data.last_item !== undefined) {
+                    lastCountEl.innerText = data.last_item;
+                }
+                if (totalCountEl && data.total !== undefined) {
+                    totalCountEl.innerText = data.total;
+                }
+
+                if (!hasMorePages) {
+                    if (observer && sentinelEl) {
+                        observer.unobserve(sentinelEl);
+                    }
+                    if (endEl) {
+                        endEl.classList.remove('d-none');
+                    }
+                }
+            } catch (err) {
+                console.error('Failed to load more products:', err);
+                if (errorEl) {
+                    errorEl.classList.remove('d-none');
+                }
+            } finally {
+                isLoading = false;
+                if (loaderEl) {
+                    loaderEl.classList.add('d-none');
+                    loaderEl.classList.remove('d-flex');
+                }
+            }
+        }
+
+        if (retryBtn) {
+            retryBtn.addEventListener('click', () => {
+                loadMoreProducts();
+            });
+        }
+
+        let observer = null;
+        if ('IntersectionObserver' in window && sentinelEl) {
+            observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting && hasMorePages && !isLoading) {
+                        loadMoreProducts();
+                    }
+                });
+            }, {
+                rootMargin: '300px' // Load 300px before reaching the bottom
+            });
+
+            if (hasMorePages) {
+                observer.observe(sentinelEl);
+            }
+        } else {
+            // Scroll fallback
+            window.addEventListener('scroll', () => {
+                if (!hasMorePages || isLoading) return;
+                const scrollPosition = window.innerHeight + window.scrollY;
+                const threshold = document.documentElement.offsetHeight - 400;
+                if (scrollPosition >= threshold) {
+                    loadMoreProducts();
+                }
+            }, { passive: true });
+        }
+    })();
 </script>
 @endsection

@@ -3,69 +3,542 @@
 @section('title', 'Modern Classic Luxury Apparel - ' . \App\Models\SiteSetting::get('site_name', 'The Hanger'))
 
 @section('content')
-<!-- 1. The Hanger Editorial Hero Carousel Slider -->
-<div id="heroCarousel" class="carousel slide" data-bs-ride="carousel" style="background-color: var(--th-gray-bg); border-bottom: 1px solid var(--th-gray-border);">
-    <div class="carousel-indicators">
-        <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active" aria-current="true" style="background-color: var(--th-black); width: 28px; height: 2px;"></button>
-        <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1" style="background-color: var(--th-black); width: 28px; height: 2px;"></button>
-    </div>
-    <div class="carousel-inner">
-        <!-- Slide 1: Summer / Autumn Editorial -->
-        <div class="carousel-item active" style="padding: 100px 0 110px 0;">
-            <div class="container">
-                <div class="row align-items-center g-5">
-                    <div class="col-lg-6 col-md-7 text-center text-md-start">
-                        <span class="text-uppercase small fw-bold text-muted d-block mb-3" style="letter-spacing: 0.2em; font-size: 0.75rem;">New Season 2026 Collection</span>
-                        <h1 class="display-3 fw-bold th-serif mb-4" style="line-height: 1.08;">The Art Of<br>Modern Luxury.</h1>
-                        <p class="lead text-secondary mb-5" style="font-size: 1.1rem; max-width: 520px; line-height: 1.7;">
-                            Understated silhouettes, tactile natural fabrics, and uncompromising attention to tailoring. Designed for conscious living.
-                        </p>
-                        <div class="d-flex flex-column flex-sm-row gap-3 justify-content-center justify-content-md-start">
-                            <a href="{{ route('shop.index') }}" class="btn-th-solid px-5 py-3">Shop Collection</a>
-                            <a href="{{ route('shop.index', ['on_sale' => 1]) }}" class="btn-th-outline px-4 py-3">Explore Deals</a>
-                        </div>
-                    </div>
-                    <div class="col-lg-6 col-md-5 d-none d-md-block text-center">
-                        <div class="d-inline-block p-4 border border-dark" style="border-width: 1px !important; width: 340px; height: 440px; background-color: var(--th-white); box-shadow: 20px 20px 0px rgba(0,0,0,0.05);">
-                            <div class="w-100 h-100 bg-dark text-white d-flex flex-column align-items-center justify-content-center p-4 text-center">
-                                <span class="text-uppercase small fw-bold text-white-50 mb-2" style="letter-spacing: 0.2em;">Editorial</span>
-                                <h3 class="th-serif text-white mb-3">Minimal Form</h3>
-                                <p class="small text-white-50 mb-0">Crafted with certified organic linen & structured cotton.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+<!-- 1. AJIO-Style Dynamic Hero Carousel Slider -->
+<style>
+    .ajio-slider-container {
+        position: relative;
+        width: 100%;
+        overflow: hidden;
+        background-color: #111827;
+        user-select: none;
+    }
+    .ajio-slider-track {
+        display: flex;
+        flex-wrap: nowrap;
+        transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        width: 100%;
+        will-change: transform;
+    }
+    .ajio-slide-item {
+        flex: 0 0 100%;
+        width: 100%;
+        min-width: 100%;
+        max-width: 100%;
+        min-height: 540px;
+        position: relative;
+        display: flex;
+        align-items: center;
+        overflow: hidden;
+    }
+    .ajio-slide-bg {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 1;
+    }
+    .ajio-slide-bg img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+    }
+    .ajio-slide-overlay-dark {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, rgba(17, 24, 39, 0.94) 0%, rgba(17, 24, 39, 0.75) 40%, rgba(17, 24, 39, 0.2) 75%, rgba(17, 24, 39, 0) 100%);
+    }
+    .ajio-slide-overlay-light {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, rgba(255, 255, 255, 0.98) 0%, rgba(255, 255, 255, 0.9) 35%, rgba(255, 255, 255, 0.4) 65%, rgba(255, 255, 255, 0) 100%);
+    }
+    .ajio-slide-content {
+        position: relative;
+        z-index: 5;
+        padding-top: 80px;
+        padding-bottom: 80px;
+    }
+    .ajio-badge-pill {
+        background-color: rgba(17, 24, 39, 0.85);
+        color: #ffffff;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        backdrop-filter: blur(8px);
+        font-weight: 700;
+        font-size: 0.72rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        padding: 6px 16px;
+        border-radius: 2px;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    }
+    .ajio-badge-pill-dark {
+        background-color: #111827;
+        color: #ffffff;
+        border: 1px solid #111827;
+        font-weight: 700;
+        font-size: 0.72rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        padding: 6px 16px;
+        border-radius: 2px;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    }
+    .ajio-slide-title {
+        font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+        font-weight: 700;
+        font-size: clamp(2.4rem, 5.5vw, 4.2rem);
+        text-transform: uppercase;
+        color: #ffffff;
+        letter-spacing: -0.01em;
+        line-height: 1.06;
+        text-shadow: 0 4px 24px rgba(0,0,0,0.5);
+    }
+    .ajio-slide-subtitle {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        font-weight: 600;
+        font-size: clamp(0.95rem, 1.8vw, 1.2rem);
+        color: #f8fafc;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        text-shadow: 0 2px 10px rgba(0,0,0,0.4);
+    }
+    .ajio-slide-desc-dark {
+        color: #1f2937 !important;
+        font-weight: 500;
+        font-size: 0.95rem;
+        line-height: 1.6;
+        text-shadow: none;
+    }
+    .ajio-btn-primary {
+        background: #111827;
+        color: #ffffff !important;
+        border: 1.5px solid #111827;
+        font-weight: 700;
+        font-size: 0.82rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        padding: 14px 34px;
+        border-radius: 0;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        transition: all 0.25s ease;
+        text-decoration: none;
+    }
+    .ajio-btn-primary:hover {
+        background: #000000;
+        border-color: #000000;
+        color: #ffffff !important;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+    }
+    .ajio-btn-secondary-dark {
+        background: transparent !important;
+        color: #111827 !important;
+        border: 1.5px solid #111827 !important;
+        font-weight: 700;
+        font-size: 0.82rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        padding: 14px 28px;
+        border-radius: 0;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        transition: all 0.25s ease;
+        text-decoration: none;
+    }
+    .ajio-btn-secondary-dark:hover {
+        background: #111827 !important;
+        color: #ffffff !important;
+        transform: translateY(-2px);
+    }
+    .ajio-btn-secondary-light {
+        background: rgba(255, 255, 255, 0.12) !important;
+        backdrop-filter: blur(10px);
+        color: #ffffff !important;
+        border: 1.5px solid rgba(255, 255, 255, 0.5) !important;
+        font-weight: 700;
+        font-size: 0.82rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        padding: 14px 28px;
+        border-radius: 0;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        transition: all 0.25s ease;
+        text-decoration: none;
+    }
+    .ajio-btn-secondary-light:hover {
+        background: rgba(255, 255, 255, 0.3) !important;
+        border-color: #ffffff !important;
+        transform: translateY(-2px);
+    }
+    .ajio-nav-btn {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 10;
+        width: 46px;
+        height: 46px;
+        border-radius: 50%;
+        background-color: rgba(0, 0, 0, 0.42);
+        backdrop-filter: blur(6px);
+        border: 1px solid rgba(255,255,255,0.22);
+        box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.25s ease;
+        color: #ffffff;
+        font-size: 0.95rem;
+    }
+    .ajio-nav-btn:hover {
+        background-color: rgba(0, 0, 0, 0.78);
+        color: #ffffff;
+        transform: translateY(-50%) scale(1.1);
+    }
+    .ajio-nav-prev { left: 24px; }
+    .ajio-nav-next { right: 24px; }
+    .ajio-dots-wrapper {
+        position: absolute;
+        bottom: 22px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 10;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+    .ajio-dot-pill {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background-color: rgba(148, 163, 184, 0.7);
+        box-shadow: 0 1px 3px rgba(0,0,0,0.25);
+        border: none;
+        cursor: pointer;
+        padding: 0;
+        transition: all 0.3s ease;
+    }
+    .ajio-dot-pill.active {
+        background-color: #111827;
+        width: 28px;
+        border-radius: 4px;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+    }
 
-        <!-- Slide 2: Free Shipping & Payments Promo -->
-        <div class="carousel-item" style="padding: 100px 0 110px 0;">
-            <div class="container">
-                <div class="row align-items-center g-5">
-                    <div class="col-lg-6 col-md-7 text-center text-md-start">
-                        <span class="text-uppercase small fw-bold text-muted d-block mb-3" style="letter-spacing: 0.2em; font-size: 0.75rem;">Worldwide Seamless Shopping</span>
-                        <h1 class="display-3 fw-bold th-serif mb-4" style="line-height: 1.08;">Seamless &<br>Zero-Fee Checkout.</h1>
-                        <p class="lead text-secondary mb-5" style="font-size: 1.1rem; max-width: 520px; line-height: 1.7;">
-                            Pay directly with zero fees using our instant UPI QR gateway, Stripe credit cards, or Cash on Delivery. Enjoy 14-day hassle-free returns.
-                        </p>
-                        <div class="d-flex flex-column flex-sm-row gap-3 justify-content-center justify-content-md-start">
-                            <a href="{{ route('shop.index') }}" class="btn-th-solid px-5 py-3">Explore All Items</a>
-                        </div>
-                    </div>
-                    <div class="col-lg-6 col-md-5 d-none d-md-block text-center">
-                        <div class="d-inline-block p-4 border border-dark" style="border-width: 1px !important; width: 340px; height: 440px; background-color: var(--th-white); box-shadow: 20px 20px 0px rgba(0,0,0,0.05);">
-                            <div class="w-100 h-100 border border-dark d-flex flex-column align-items-center justify-content-center p-4 text-center">
-                                <i class="fa-solid fa-qrcode text-dark mb-3" style="font-size: 5rem;"></i>
-                                <span class="th-serif fw-bold fs-5 text-dark">Scan & Pay Gateway</span>
-                                <small class="text-muted mt-1">Instant confirmation</small>
+    /* Bank Offer & Coupon Strip */
+    .ajio-bank-offer-strip {
+        background: linear-gradient(90deg, #fffbeb 0%, #fef3c7 100%);
+        border-top: 1px solid #fef3c7;
+        border-bottom: 1px solid #fde68a;
+        padding: 14px 0;
+        font-size: 0.88rem;
+    }
+    .ajio-offer-tag {
+        background-color: #92400e;
+        color: #ffffff;
+        font-weight: 800;
+        font-size: 0.72rem;
+        padding: 5px 12px;
+        border-radius: 4px;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+    }
+    .ajio-offer-text {
+        color: #78350f;
+        font-weight: 500;
+    }
+    .ajio-coupon-btn {
+        background-color: #ffffff;
+        border: 1px dashed #d97706;
+        color: #b45309;
+        font-weight: 700;
+        font-size: 0.82rem;
+        letter-spacing: 0.05em;
+        padding: 5px 12px;
+        border-radius: 4px;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        transition: all 0.2s ease;
+    }
+    .ajio-coupon-btn:hover {
+        background-color: #fef3c7;
+        border-color: #b45309;
+    }
+
+    @media (max-width: 767.98px) {
+        .ajio-slide-item { min-height: 440px; }
+        .ajio-nav-btn { width: 38px; height: 38px; font-size: 0.85rem; }
+        .ajio-nav-prev { left: 10px; }
+        .ajio-nav-next { right: 10px; }
+        .ajio-slide-content { padding-top: 40px; padding-bottom: 60px; }
+    }
+</style>
+
+<div class="ajio-slider-container" id="ajioHeroSlider">
+    <div class="ajio-slider-track" id="ajioSliderTrack">
+        @forelse($sliders ?? [] as $idx => $slide)
+            @php
+                $isDarkText = ($slide->text_color === 'dark');
+                $textAlign = $slide->text_position ?? 'left';
+                $colClass = match($textAlign) {
+                    'center' => 'col-lg-10 mx-auto text-center',
+                    'right' => 'col-lg-8 ms-auto text-end',
+                    default => 'col-lg-8 text-start',
+                };
+            @endphp
+            <div class="ajio-slide-item" data-slide-index="{{ $idx }}">
+                <!-- Background Image & Gradient Overlay -->
+                <div class="ajio-slide-bg">
+                    <picture>
+                        @if($slide->mobile_image_url)
+                            <source media="(max-width: 767.98px)" srcset="{{ $slide->mobile_image_url }}">
+                        @endif
+                        <img src="{{ $slide->image_url }}" alt="{{ $slide->title }}">
+                    </picture>
+                    <div class="{{ $isDarkText ? 'ajio-slide-overlay-light' : 'ajio-slide-overlay-dark' }}" style="pointer-events: none;"></div>
+                </div>
+
+                <!-- Slide Content Typography -->
+                <div class="container ajio-slide-content">
+                    <div class="row align-items-center">
+                        <div class="{{ $colClass }}">
+                            @if($slide->badge)
+                                <div class="mb-3">
+                                    <span class="{{ $isDarkText ? 'ajio-badge-pill-dark' : 'ajio-badge-pill' }}">
+                                        <i class="fa-solid fa-bolt"></i> {{ $slide->badge }}
+                                    </span>
+                                </div>
+                            @endif
+
+                            <h1 class="ajio-slide-title mb-3 {{ $isDarkText ? 'text-dark' : 'text-white' }}" style="{{ $isDarkText ? 'color: #111827 !important; text-shadow: none;' : '' }}">
+                                {!! nl2br(e($slide->title)) !!}
+                            </h1>
+
+                            @if($slide->subtitle)
+                                <p class="ajio-slide-subtitle mb-3 {{ $isDarkText ? 'text-dark' : 'text-light' }}" style="{{ $isDarkText ? 'color: #1f2937 !important; text-shadow: none;' : '' }}">
+                                    {{ $slide->subtitle }}
+                                </p>
+                            @endif
+
+                            @if($slide->description)
+                                <p class="mb-4 {{ $isDarkText ? 'ajio-slide-desc-dark' : 'text-white-50' }}" style="max-width: 540px; line-height: 1.6; {{ $textAlign === 'center' ? 'margin-left: auto; margin-right: auto;' : ($textAlign === 'right' ? 'margin-left: auto;' : '') }}">
+                                    {{ $slide->description }}
+                                </p>
+                            @endif
+
+                            <div class="d-flex flex-wrap gap-3 mt-4 {{ $textAlign === 'center' ? 'justify-content-center' : ($textAlign === 'right' ? 'justify-content-end' : '') }}">
+                                @if($slide->btn_text)
+                                    <a href="{{ $slide->primary_button_url }}" class="ajio-btn-primary">
+                                        <span>{{ $slide->btn_text }}</span>
+                                        <i class="fa-solid fa-arrow-right"></i>
+                                    </a>
+                                @endif
+
+                                @if($slide->btn_text_2)
+                                    <a href="{{ $slide->secondary_button_url }}" class="{{ $isDarkText ? 'ajio-btn-secondary-dark' : 'ajio-btn-secondary-light' }}">
+                                        <span>{{ $slide->btn_text_2 }}</span>
+                                    </a>
+                                @endif
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
-        </div>
+        @empty
+            <div class="ajio-slide-item">
+                <div class="container ajio-slide-content py-5">
+                    <div class="row align-items-center g-5">
+                        <div class="col-lg-8 text-start">
+                            <span class="ajio-badge-pill mb-3">
+                                <i class="fa-solid fa-bolt"></i> FOOTWEAR FEST
+                            </span>
+                            <h1 class="ajio-slide-title mb-4">AJIO SNEAKERS & FOOTWEAR EDIT</h1>
+                            <p class="ajio-slide-subtitle mb-4">NIKE, ADIDAS, PUMA, SKECHERS | MIN. 40% OFF</p>
+                            <div class="d-flex flex-wrap gap-3 mt-4">
+                                <a href="{{ route('shop.index') }}" class="ajio-btn-primary">
+                                    <span>SHOP FOOTWEAR</span>
+                                    <i class="fa-solid fa-arrow-right"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        @endforelse
     </div>
+
+    @if(isset($sliders) && $sliders->count() > 1)
+        <!-- Previous / Next Navigation Arrows -->
+        <button class="ajio-nav-btn ajio-nav-prev" id="ajioPrevBtn" onclick="window.ajioPrev && window.ajioPrev()" type="button" aria-label="Previous Slide">
+            <i class="fa-solid fa-chevron-left"></i>
+        </button>
+        <button class="ajio-nav-btn ajio-nav-next" id="ajioNextBtn" onclick="window.ajioNext && window.ajioNext()" type="button" aria-label="Next Slide">
+            <i class="fa-solid fa-chevron-right"></i>
+        </button>
+
+        <!-- Indicators -->
+        <div class="ajio-dots-wrapper" id="ajioDotsWrapper">
+            @foreach($sliders as $idx => $slide)
+                <button type="button" class="ajio-dot-pill {{ $idx === 0 ? 'active' : '' }}" onclick="window.ajioGoTo && window.ajioGoTo({{ $idx }})" data-slide-index="{{ $idx }}" aria-label="Go to Slide {{ $idx + 1 }}"></button>
+            @endforeach
+        </div>
+    @endif
 </div>
+
+
+<script>
+    function copyCouponCode(code, btn) {
+        try {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(code).catch(() => fallbackCopy(code));
+            } else {
+                fallbackCopy(code);
+            }
+        } catch (e) {
+            fallbackCopy(code);
+        }
+
+        function fallbackCopy(val) {
+            const temp = document.createElement('input');
+            temp.value = val;
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+        }
+
+        const icon = btn.querySelector('#couponCopyIcon');
+        const display = btn.querySelector('#couponCodeDisplay');
+        if (display) {
+            const originalText = display.innerText;
+            display.innerText = 'COPIED!';
+            if (icon) icon.className = 'fa-solid fa-check ms-1 text-success';
+            setTimeout(() => {
+                display.innerText = originalText;
+                if (icon) icon.className = 'fa-regular fa-copy ms-1 text-muted';
+            }, 2000);
+        }
+    }
+
+    (function () {
+        let currentIndex = 0;
+        let timer = null;
+        const slideInterval = 5000;
+
+        function getElements() {
+            const slider = document.getElementById('ajioHeroSlider');
+            const track = document.getElementById('ajioSliderTrack');
+            const slides = track ? track.querySelectorAll('.ajio-slide-item') : [];
+            const dots = document.querySelectorAll('.ajio-dot-pill');
+            return { slider, track, slides, dots, total: slides.length };
+        }
+
+        function updateSlide(index) {
+            const { track, dots, total } = getElements();
+            if (!track || total <= 1) return;
+
+            if (index < 0) index = total - 1;
+            if (index >= total) index = 0;
+            currentIndex = index;
+
+            // Shift exactly 100% per slide index (0%, -100%, -200%, ...)
+            track.style.transform = 'translateX(-' + (currentIndex * 100) + '%)';
+
+            dots.forEach((dot, i) => {
+                dot.classList.toggle('active', i === currentIndex);
+            });
+        }
+
+        function startAutoplay() {
+            stopAutoplay();
+            timer = setInterval(() => {
+                updateSlide(currentIndex + 1);
+            }, slideInterval);
+        }
+
+        function stopAutoplay() {
+            if (timer) clearInterval(timer);
+        }
+
+        // Global functions for buttons
+        window.ajioNext = function() {
+            updateSlide(currentIndex + 1);
+            startAutoplay();
+        };
+
+        window.ajioPrev = function() {
+            updateSlide(currentIndex - 1);
+            startAutoplay();
+        };
+
+        window.ajioGoTo = function(idx) {
+            updateSlide(idx);
+            startAutoplay();
+        };
+
+        function initSlider() {
+            const { slider, total } = getElements();
+            if (!slider || total <= 1) return;
+
+            slider.addEventListener('mouseenter', stopAutoplay);
+            slider.addEventListener('mouseleave', startAutoplay);
+
+            // Touch Swipe Handling
+            let startX = 0;
+            let currentX = 0;
+
+            slider.addEventListener('touchstart', function(e) {
+                stopAutoplay();
+                startX = e.touches[0].clientX;
+                currentX = startX;
+            }, { passive: true });
+
+            slider.addEventListener('touchmove', function(e) {
+                currentX = e.touches[0].clientX;
+            }, { passive: true });
+
+            slider.addEventListener('touchend', function() {
+                const diff = startX - currentX;
+                if (Math.abs(diff) > 40) {
+                    if (diff > 0) window.ajioNext();
+                    else window.ajioPrev();
+                }
+                startAutoplay();
+            });
+
+            updateSlide(0);
+            startAutoplay();
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initSlider);
+        } else {
+            initSlider();
+        }
+    })();
+</script>
 
 <!-- 2. Shop By Department Visual Cards Strip -->
 <div class="container py-5">
@@ -82,8 +555,8 @@
             <div class="col">
                 <a href="{{ route('shop.index', ['category' => $cat->id]) }}" class="d-block text-center text-dark text-decoration-none group">
                     <div class="th-card-image-wrapper mb-2" style="padding-top: 100%; border: 1px solid var(--th-gray-border);">
-                        @if($cat->image)
-                            <img src="{{ \Illuminate\Support\Str::startsWith($cat->image, ['http://', 'https://']) ? $cat->image : asset('storage/' . $cat->image) }}" class="img-primary" alt="{{ $cat->name }}">
+                        @if($cat->image_url)
+                            <img src="{{ $cat->image_url }}" class="img-primary" alt="{{ $cat->name }}">
                         @else
                             <div class="d-flex align-items-center justify-content-center h-100 bg-light text-muted"><i class="fa fa-shirt fs-3"></i></div>
                         @endif

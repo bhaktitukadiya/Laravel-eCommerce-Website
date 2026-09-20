@@ -5,52 +5,51 @@
 @section('content')
 <div class="container py-4">
     <!-- Breadcrumbs -->
-    <div class="th-breadcrumbs mb-4">
-        <a href="{{ route('home') }}">Home</a>
-        <span class="mx-2">/</span>
-        <a href="{{ route('shop.index') }}">Shop</a>
-        @if($product->category)
-            <span class="mx-2">/</span>
-            <a href="{{ route('shop.index', ['category' => $product->category->id]) }}">{{ $product->category->name }}</a>
-        @endif
-        <span class="mx-2">/</span>
-        <span class="text-dark">{{ $product->name }}</span>
-    </div>
+    @include('frontend.layouts.breadcrumbs', [
+        'items' => [
+            'Shop' => route('shop.index'),
+            $product->category->name ?? 'Collection' => $product->category ? route('shop.index', ['category' => $product->category->id]) : null,
+            $product->name => null,
+        ]
+    ])
 
+    <!-- Flash Messages -->
     @if(session('success'))
-        <div class="alert alert-dark alert-dismissible fade show mb-4 rounded-0" role="alert">
-            <i class="fa fa-circle-check me-2"></i> {{ session('success') }}
+        <div class="alert alert-dark alert-dismissible fade show rounded-0 mb-4" role="alert">
+            <i class="fa-solid fa-circle-check me-2 text-success"></i> {{ session('success') }}
             <button type="button" class="btn-close btn-close-white" data-bs-dismiss="alert" aria-label="Close"></button>
         </div>
     @endif
 
     @if(session('error'))
-        <div class="alert alert-danger alert-dismissible fade show mb-4 rounded-0" role="alert">
-            <i class="fa fa-circle-xmark me-2"></i> {{ session('error') }}
+        <div class="alert alert-danger alert-dismissible fade show rounded-0 mb-4" role="alert">
+            <i class="fa-solid fa-circle-exclamation me-2"></i> {{ session('error') }}
             <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
         </div>
     @endif
 
-    <!-- Product Top Section: Gallery + Purchase Column -->
+    <!-- Product Showcase (Image Gallery + Details) -->
     <div class="row g-5 mb-5 pb-4 border-bottom">
-        <!-- 1. Interactive High-Res Gallery Column -->
+        <!-- 1. Product Image & Gallery Column -->
         <div class="col-lg-6">
-            <div class="position-sticky" style="top: 100px;">
-                <!-- Main Product Image Frame -->
-                <div class="th-card-image-wrapper mb-3" style="padding-top: 115%;">
-                    @if($product->discount_percentage > 0)
-                        <span class="th-badge th-badge-discount">-{{ $product->discount_percentage }}% OFF</span>
-                    @endif
+            <div class="sticky-top" style="top: 100px;">
+                <!-- Main Image Preview -->
+                <div class="position-relative mb-3 bg-light border overflow-hidden text-center" style="min-height: 480px; display: flex; align-items: center; justify-content: center;">
+                    @php
+                        $mainSrc = $product->image ? (\Illuminate\Support\Str::startsWith($product->image, ['http://', 'https://']) ? $product->image : asset('storage/' . $product->image)) : asset('admin/img/placeholder.png');
+                    @endphp
+                    <img id="mainProductImage" src="{{ $mainSrc }}" class="img-fluid w-100" style="max-height: 580px; object-fit: cover;" alt="{{ $product->name }}">
 
-                    <img id="mainProductImage" src="{{ $product->image ? (\Illuminate\Support\Str::startsWith($product->image, ['http://', 'https://']) ? $product->image : asset('storage/' . $product->image)) : asset('admin/img/placeholder.png') }}" class="img-primary" alt="{{ $product->name }}">
+                    @if($product->discount_percentage > 0)
+                        <span class="position-absolute top-0 start-0 bg-black text-white px-3 py-2 small fw-bold text-uppercase" style="letter-spacing: 0.08em; font-size: 0.75rem;">
+                            -{{ $product->discount_percentage }}% OFF
+                        </span>
+                    @endif
                 </div>
 
                 <!-- Gallery Thumbnails Strip -->
                 @if($product->images && $product->images->count() > 0)
-                    <div class="d-flex gap-2 overflow-x-auto justify-content-start pt-1">
-                        @php
-                            $mainSrc = $product->image ? (\Illuminate\Support\Str::startsWith($product->image, ['http://', 'https://']) ? $product->image : asset('storage/' . $product->image)) : asset('admin/img/placeholder.png');
-                        @endphp
+                    <div class="d-flex gap-2 overflow-x-auto pb-2">
                         <img src="{{ $mainSrc }}" class="border p-1 thumbnail-item active cursor-pointer" style="width: 70px; height: 85px; object-fit: cover; border-color: var(--th-black) !important;" onclick="switchMainImage(this)">
                         @foreach($product->images as $gImg)
                             <img src="{{ asset('storage/' . $gImg->image_path) }}" class="border p-1 thumbnail-item cursor-pointer" style="width: 70px; height: 85px; object-fit: cover;" onclick="switchMainImage(this)">
@@ -67,14 +66,21 @@
                 <h1 class="th-serif display-6 fw-bold text-dark mb-2">{{ $product->name }}</h1>
 
                 <!-- Ratings Summary & Review Jump Link -->
+                @php
+                    $approvedReviews = $product->reviews->where('status', 'approved');
+                    $avgRating = $approvedReviews->avg('rating') ?: 5.0;
+                    $reviewCount = $approvedReviews->count();
+                @endphp
                 <div class="d-flex align-items-center gap-2 mb-3">
                     <div class="text-warning" style="font-size: 0.85rem;">
                         @for($s = 1; $s <= 5; $s++)
-                            <i class="fa {{ $s <= round($product->reviews->avg('rating') ?: 5) ? 'fa-star' : 'fa-star text-muted text-opacity-25' }}"></i>
+                            <i class="fa {{ $s <= round($avgRating) ? 'fa-solid fa-star' : 'fa-regular fa-star text-muted text-opacity-25' }}"></i>
                         @endfor
                     </div>
-                    <span class="small fw-bold text-dark">{{ number_format($product->reviews->avg('rating') ?: 5.0, 1) }}</span>
-                    <a href="#reviewsSection" class="text-muted small text-decoration-underline ms-1">({{ $product->reviews->count() }} customer reviews)</a>
+                    <span class="small fw-bold text-dark">{{ number_format($avgRating, 1) }}</span>
+                    <a href="#reviewsSection" onclick="openReviewsTab(event)" class="text-muted small text-decoration-underline ms-1">
+                        ({{ $reviewCount }} customer {{ \Illuminate\Support\Str::plural('review', $reviewCount) }})
+                    </a>
                 </div>
 
                 <!-- Price Breakdown -->
@@ -94,44 +100,46 @@
                         </span>
                     @else
                         <span class="badge bg-danger-subtle text-danger border border-danger-subtle rounded-0 px-2 py-1 small fw-semibold">
-                            <i class="fa fa-circle-xmark me-1"></i> Currently Out of Stock
+                            <i class="fa fa-circle-xmark me-1"></i> Out of Stock
                         </span>
                     @endif
                 </div>
 
-                <p class="text-secondary mb-4" style="line-height: 1.8; font-size: 0.95rem;">
-                    {{ $product->description ?: 'Designed with functional elegance, refined silhouette, and top-tier materials for lasting wear.' }}
-                </p>
-
-                <!-- Purchase Action Form -->
+                <!-- Add to Bag Form -->
                 <form action="{{ route('cart.add', $product->id) }}" method="POST" class="mb-4">
                     @csrf
-                    <div class="d-flex align-items-center gap-3 mb-4">
-                        <div class="d-flex border border-dark align-items-center" style="width: 120px;">
-                            <button type="button" class="btn btn-sm btn-link text-dark text-decoration-none px-2" onclick="adjustQty(-1)"><i class="fa fa-minus"></i></button>
-                            <input type="number" name="quantity" id="productQty" class="form-control form-control-sm text-center border-0 fw-bold" value="1" min="1" max="{{ $product->quantity ?? 99 }}">
-                            <button type="button" class="btn btn-sm btn-link text-dark text-decoration-none px-2" onclick="adjustQty(1)"><i class="fa fa-plus"></i></button>
+                    <div class="row g-3 align-items-center mb-3">
+                        <div class="col-4 col-sm-3">
+                            <div class="input-group border">
+                                <button type="button" class="btn btn-light rounded-0 px-2" onclick="adjustQty(-1)">-</button>
+                                <input type="number" name="quantity" id="productQty" class="form-control text-center border-0 p-1 bg-transparent" value="1" min="1" max="{{ $product->quantity }}" readonly>
+                                <button type="button" class="btn btn-light rounded-0 px-2" onclick="adjustQty(1)">+</button>
+                            </div>
                         </div>
-
-                        <button type="submit" class="btn-th-solid flex-grow-1 py-3" {{ $product->quantity <= 0 ? 'disabled' : '' }}>
-                            <i class="fa fa-cart-plus me-2"></i> Add To Shopping Bag
-                        </button>
+                        <div class="col-8 col-sm-9">
+                            <button type="submit" class="btn-th-solid w-100 py-2 d-flex align-items-center justify-content-center gap-2" {{ $product->quantity <= 0 ? 'disabled' : '' }}>
+                                <i class="fa fa-bag-shopping"></i>
+                                <span>{{ $product->quantity > 0 ? 'Add to Bag' : 'Sold Out' }}</span>
+                            </button>
+                        </div>
                     </div>
                 </form>
 
-                <!-- Secondary Actions: Wishlist + SKU Meta -->
-                <div class="d-flex align-items-center justify-content-between pt-3 border-top mb-4">
-                    <form action="{{ route('wishlist.toggle', $product->id) }}" method="POST">
+                <!-- Wishlist Toggle & SKU -->
+                <div class="d-flex justify-content-between align-items-center py-3 border-top border-bottom mb-4">
+                    <form action="{{ route('wishlist.toggle', $product->id) }}" method="POST" class="th-wishlist-form" data-product-id="{{ $product->id }}">
                         @csrf
-                        <button type="submit" class="btn btn-link text-dark text-decoration-none p-0 small fw-bold text-uppercase" style="letter-spacing: 0.08em;">
-                            <i class="fa-regular fa-heart me-1"></i> Save to Wishlist
+                        @php $isWish = $product->is_wishlisted; @endphp
+                        <button type="submit" class="btn btn-link text-decoration-none p-0 small fw-bold text-uppercase {{ $isWish ? 'text-danger' : 'text-dark' }}" style="letter-spacing: 0.08em;">
+                            <i class="{{ $isWish ? 'fa-solid fa-heart text-danger' : 'fa-regular fa-heart' }} me-1"></i>
+                            <span class="wishlist-btn-text">{{ $isWish ? 'In Wishlist (Saved)' : 'Save to Wishlist' }}</span>
                         </button>
                     </form>
 
                     <div class="text-muted small font-monospace">SKU: {{ $product->sku ?? 'TH-' . $product->id }}</div>
                 </div>
 
-                <!-- Store Guarantees Box (The Hanger Signature) -->
+                <!-- Store Guarantees Box -->
                 <div class="bg-light p-3 border">
                     <div class="row g-2 text-muted small">
                         <div class="col-6"><i class="fa fa-truck text-dark me-2"></i> Free Express Shipping &gt; $500</div>
@@ -145,16 +153,53 @@
     </div>
 
     <!-- Product Information Tabs & Verified Reviews -->
+    <style>
+        .th-product-tabs {
+            border-bottom: 2px solid #e5e7eb;
+            display: flex;
+            gap: 0.5rem;
+            list-style: none;
+            padding-left: 0;
+            margin-bottom: 1.5rem;
+        }
+        .th-product-tabs .nav-item {
+            margin-bottom: 0;
+        }
+        .th-product-tabs .nav-link {
+            border: none !important;
+            border-bottom: 2px solid transparent !important;
+            margin-bottom: -2px;
+            color: #6b7280 !important;
+            font-weight: 600;
+            font-size: 0.82rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            padding: 0.85rem 1.5rem;
+            background: transparent !important;
+            border-radius: 0 !important;
+            transition: all 0.2s ease-in-out;
+        }
+        .th-product-tabs .nav-link:hover {
+            color: #111827 !important;
+            border-bottom-color: #9ca3af !important;
+        }
+        .th-product-tabs .nav-link.active {
+            color: #111827 !important;
+            border-bottom: 2px solid #111827 !important;
+            font-weight: 700 !important;
+        }
+    </style>
+
     <div id="reviewsSection" class="mb-5">
-        <ul class="nav nav-tabs border-dark mb-4" id="productTabs" role="tablist">
+        <ul class="nav th-product-tabs" id="productTabs" role="tablist">
             <li class="nav-item" role="presentation">
-                <button class="nav-link active text-uppercase fw-bold text-dark rounded-0 border-dark border-bottom-0 py-3 px-4" id="desc-tab" data-bs-toggle="tab" data-bs-target="#desc-pane" type="button" role="tab" style="letter-spacing: 0.08em; font-size: 0.8rem;">Description</button>
+                <button class="nav-link active" id="desc-tab" data-bs-toggle="tab" data-bs-target="#desc-pane" type="button" role="tab">Description</button>
             </li>
             <li class="nav-item" role="presentation">
-                <button class="nav-link text-uppercase fw-bold text-muted rounded-0 py-3 px-4" id="spec-tab" data-bs-toggle="tab" data-bs-target="#spec-pane" type="button" role="tab" style="letter-spacing: 0.08em; font-size: 0.8rem;">Specifications</button>
+                <button class="nav-link" id="spec-tab" data-bs-toggle="tab" data-bs-target="#spec-pane" type="button" role="tab">Specifications</button>
             </li>
             <li class="nav-item" role="presentation">
-                <button class="nav-link text-uppercase fw-bold text-muted rounded-0 py-3 px-4" id="reviews-tab" data-bs-toggle="tab" data-bs-target="#reviews-pane" type="button" role="tab" style="letter-spacing: 0.08em; font-size: 0.8rem;">Customer Reviews ({{ $product->reviews->count() }})</button>
+                <button class="nav-link" id="reviews-tab" data-bs-toggle="tab" data-bs-target="#reviews-pane" type="button" role="tab">Customer Reviews ({{ $reviewCount }})</button>
             </li>
         </ul>
 
@@ -191,63 +236,65 @@
                 </table>
             </div>
 
-            <!-- Tab 3: Reviews -->
+            <!-- Tab 3: Reviews (Verified Customer Reviews Only) -->
             <div class="tab-pane fade p-3" id="reviews-pane" role="tabpanel">
-                <div class="row g-5">
-                    <!-- Reviews List -->
-                    <div class="col-lg-7">
-                        <h5 class="th-serif mb-4">Customer Reviews ({{ $product->reviews->count() }})</h5>
-
-                        @forelse($product->reviews->where('status', 'approved') as $rev)
-                            <div class="border-bottom pb-3 mb-3">
-                                <div class="d-flex justify-content-between align-items-center mb-1">
-                                    <span class="fw-bold text-dark">{{ $rev->user->name ?? 'Verified Customer' }}</span>
-                                    <small class="text-muted">{{ $rev->created_at->format('M d, Y') }}</small>
-                                </div>
-                                <div class="text-warning small mb-2">
-                                    @for($s = 1; $s <= 5; $s++)
-                                        <i class="fa {{ $s <= $rev->rating ? 'fa-star' : 'fa-star text-muted text-opacity-25' }}"></i>
-                                    @endfor
-                                </div>
-                                <p class="text-secondary small mb-0">"{{ $rev->review }}"</p>
-                            </div>
-                        @empty
-                            <div class="text-muted py-4 text-center">
-                                <i class="fa-regular fa-comment-dots fs-2 text-muted mb-2 d-block"></i>
-                                No reviews yet. Be the first to review this product!
-                            </div>
-                        @endforelse
+                <!-- Overall Review Rating Summary Banner -->
+                <div class="row g-4 mb-4 pb-4 border-bottom align-items-center">
+                    <div class="col-md-4 text-center text-md-start">
+                        <div class="display-5 fw-bold th-serif text-dark mb-1">{{ number_format($avgRating, 1) }}</div>
+                        <div class="text-warning mb-1" style="font-size: 1.15rem;">
+                            @for($s = 1; $s <= 5; $s++)
+                                <i class="fa {{ $s <= round($avgRating) ? 'fa-solid fa-star' : 'fa-regular fa-star text-muted text-opacity-25' }}"></i>
+                            @endfor
+                        </div>
+                        <div class="small text-muted">Based on {{ $reviewCount }} verified {{ \Illuminate\Support\Str::plural('review', $reviewCount) }}</div>
                     </div>
-
-                    <!-- Review Submission Box -->
-                    <div class="col-lg-5">
-                        <div class="bg-light p-4 border">
-                            <h6 class="th-serif mb-3">Write a Customer Review</h6>
-                            @auth
-                                <form action="{{ route('products.reviews.store', $product->id) }}" method="POST">
-                                    @csrf
-                                    <div class="mb-3">
-                                        <label class="form-label small fw-bold">Overall Rating <span class="text-danger">*</span></label>
-                                        <select name="rating" class="form-select form-select-sm rounded-0" required>
-                                            <option value="5">5 Stars - Outstanding</option>
-                                            <option value="4">4 Stars - Very Good</option>
-                                            <option value="3">3 Stars - Average</option>
-                                            <option value="2">2 Stars - Below Average</option>
-                                            <option value="1">1 Star - Poor</option>
-                                        </select>
-                                    </div>
-                                    <div class="mb-3">
-                                        <label class="form-label small fw-bold">Your Comments <span class="text-danger">*</span></label>
-                                        <textarea name="review" rows="3" class="form-control rounded-0" placeholder="Share your experience..." required></textarea>
-                                    </div>
-                                    <button type="submit" class="btn-th-solid btn-th-sm w-100">Submit Review</button>
-                                </form>
-                            @else
-                                <p class="small text-muted mb-3">Please sign in to your account to leave a verified product review.</p>
-                                <a href="{{ route('login') }}" class="btn-th-solid btn-th-sm w-100 text-center">Sign In &rarr;</a>
-                            @endauth
+                    <div class="col-md-8">
+                        <div class="d-flex align-items-center gap-3 p-3 bg-light rounded-2 border">
+                            <i class="fa-solid fa-shield-check text-success fs-3"></i>
+                            <div>
+                                <div class="fw-bold text-dark small">Verified Delivered Purchases Only</div>
+                                <div class="text-muted small">Reviews and ratings are exclusively submitted by verified customers once their order is delivered.</div>
+                            </div>
                         </div>
                     </div>
+                </div>
+
+                <!-- Verified Customer Reviews List -->
+                <div class="d-flex flex-column gap-3">
+                    @forelse($approvedReviews as $rev)
+                        <div class="p-3 border rounded-2 bg-white">
+                            <div class="d-flex justify-content-between align-items-center mb-2 flex-wrap gap-2">
+                                <div class="d-flex align-items-center gap-2">
+                                    <div class="bg-dark text-white rounded-circle d-flex align-items-center justify-content-center fw-bold small" style="width: 32px; height: 32px;">
+                                        {{ strtoupper(substr($rev->user->name ?? 'C', 0, 1)) }}
+                                    </div>
+                                    <span class="fw-bold text-dark">{{ $rev->user->name ?? 'Verified Customer' }}</span>
+                                    <span class="badge bg-success-subtle text-success border border-success px-2 py-1" style="font-size: 0.7rem;">
+                                        <i class="fa-solid fa-circle-check me-1"></i> Verified Buyer
+                                    </span>
+                                </div>
+                                <small class="text-muted">{{ $rev->created_at->format('M d, Y') }}</small>
+                            </div>
+                            <div class="text-warning small mb-2">
+                                @for($s = 1; $s <= 5; $s++)
+                                    <i class="fa {{ $s <= $rev->rating ? 'fa-solid fa-star' : 'fa-regular fa-star text-muted text-opacity-25' }}"></i>
+                                @endfor
+                                <span class="ms-1 fw-bold text-dark small">{{ $rev->rating }}.0</span>
+                            </div>
+                            @if($rev->review)
+                                <p class="text-secondary small mb-0" style="line-height: 1.6;">"{{ $rev->review }}"</p>
+                            @else
+                                <p class="text-muted small fst-italic mb-0">Customer rated this product {{ $rev->rating }} out of 5 stars.</p>
+                            @endif
+                        </div>
+                    @empty
+                        <div class="text-muted py-5 text-center bg-light border rounded-2">
+                            <i class="fa-regular fa-comment-dots fs-1 text-muted mb-3 d-block opacity-50"></i>
+                            <h6 class="fw-bold text-dark mb-1">No customer reviews yet</h6>
+                            <p class="small text-muted mb-0">Customers who purchase and receive this item will share their verified ratings and reviews.</p>
+                        </div>
+                    @endforelse
                 </div>
             </div>
         </div>
@@ -273,14 +320,14 @@
                                     <span class="th-badge th-badge-discount">-{{ $relProduct->discount_percentage }}% OFF</span>
                                 @endif
 
-                                <a href="{{ route('shop.show', $relProduct->id) }}">
+                                <a href="{{ route('shop.show', $relProduct->slug ?: $relProduct->id) }}">
                                     <img src="{{ $relProduct->image ? (\Illuminate\Support\Str::startsWith($relProduct->image, ['http://', 'https://']) ? $relProduct->image : asset('storage/' . $relProduct->image)) : asset('admin/img/placeholder.png') }}" class="img-primary" alt="{{ $relProduct->name }}">
                                 </a>
                             </div>
                             <div>
                                 <small class="th-card-brand">{{ $relProduct->brand->name ?? 'Apparel' }}</small>
                                 <h6 class="th-card-title mb-1">
-                                    <a href="{{ route('shop.show', $relProduct->id) }}" class="text-dark">{{ $relProduct->name }}</a>
+                                    <a href="{{ route('shop.show', $relProduct->slug ?: $relProduct->id) }}" class="text-dark">{{ $relProduct->name }}</a>
                                 </h6>
                                 <div class="th-card-price">
                                     <span>{{ format_currency($relProduct->discounted_price) }}</span>
@@ -308,5 +355,24 @@
         if (val < 1) val = 1;
         input.value = val;
     }
+
+    function openReviewsTab(event) {
+        if (event) event.preventDefault();
+        const reviewTabBtn = document.getElementById('reviews-tab');
+        if (reviewTabBtn) {
+            const tab = bootstrap.Tab.getOrCreateInstance(reviewTabBtn);
+            tab.show();
+        }
+        const section = document.getElementById('reviewsSection');
+        if (section) {
+            section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+        if (window.location.hash === '#reviewsSection' || window.location.hash === '#reviews') {
+            openReviewsTab();
+        }
+    });
 </script>
 @endsection

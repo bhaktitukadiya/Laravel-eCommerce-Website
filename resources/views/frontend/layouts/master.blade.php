@@ -246,13 +246,52 @@
             border-bottom: 1px solid var(--th-gray-border);
             margin-bottom: 30px;
         }
+        .th-category-banner {
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--th-gray-border);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+            background: #ffffff;
+            margin-top: 24px;
+        }
+        .th-category-banner img {
+            width: 100%;
+            max-height: 280px;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+        }
+        .th-breadcrumbs-wrapper {
+            margin-bottom: 16px;
+        }
         .th-breadcrumbs {
             font-size: 0.72rem;
             font-weight: 600;
-            letter-spacing: 0.1em;
+            letter-spacing: 0.08em;
             text-transform: uppercase;
             color: var(--th-gray-muted);
-            margin-bottom: 12px;
+            line-height: 1.5;
+        }
+        .th-breadcrumb-link {
+            color: var(--th-gray-muted);
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+        .th-breadcrumb-link:hover {
+            color: var(--th-black);
+            text-decoration: underline;
+        }
+        .th-breadcrumb-separator {
+            font-size: 0.7rem;
+            color: #b0b0b0;
+            user-select: none;
+        }
+        .th-breadcrumb-current {
+            color: var(--th-black);
+            max-width: 320px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
         }
         .th-breadcrumbs a {
             color: var(--th-gray-muted);
@@ -423,23 +462,111 @@
             top: 10px;
             right: 10px;
             z-index: 3;
-            width: 32px;
-            height: 32px;
+            width: 34px;
+            height: 34px;
             border-radius: 50%;
-            background-color: var(--th-white);
-            border: 1px solid var(--th-gray-border);
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(0, 0, 0, 0.08);
             display: flex;
             align-items: center;
             justify-content: center;
             color: var(--th-black);
             cursor: pointer;
-            transition: var(--th-transition);
+            transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
             padding: 0;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.06);
         }
         .th-wishlist-btn:hover {
             background-color: var(--th-black);
             color: var(--th-white);
             border-color: var(--th-black);
+            transform: scale(1.12);
+        }
+        .th-wishlist-btn.active,
+        .th-wishlist-btn.wishlisted {
+            background-color: #ffffff;
+            color: #ef4444 !important;
+            border-color: #fecdd3;
+            box-shadow: 0 3px 10px rgba(239, 68, 68, 0.22);
+        }
+        .th-wishlist-btn.active:hover,
+        .th-wishlist-btn.wishlisted:hover {
+            background-color: #fee2e2;
+            color: #dc2626 !important;
+            border-color: #f87171;
+            transform: scale(1.15);
+        }
+        .th-wishlist-btn.active i,
+        .th-wishlist-btn.wishlisted i,
+        .th-wishlist-btn i.fa-solid.fa-heart {
+            color: #ef4444 !important;
+            animation: heartPulse 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        @keyframes heartPulse {
+            0% { transform: scale(0.7); }
+            50% { transform: scale(1.3); }
+            100% { transform: scale(1); }
+        }
+
+        /* ─── Customer Account & Inquiries Theme ─── */
+        .th-account-card {
+            border: 1px solid rgba(0, 0, 0, 0.08) !important;
+            border-radius: 8px !important;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04) !important;
+        }
+        .th-account-avatar {
+            width: 72px;
+            height: 72px;
+            background: #111827;
+            color: #ffffff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.6rem;
+            margin: 0 auto 12px;
+            box-shadow: 0 4px 12px rgba(17, 24, 39, 0.2);
+            border: 2px solid #ffffff;
+        }
+        .th-account-nav .list-group-item {
+            color: #4b5563;
+            font-weight: 600;
+            font-size: 0.9rem;
+            padding: 13px 18px;
+            border: none;
+            border-left: 3px solid transparent;
+            transition: all 0.2s ease;
+            background: transparent;
+        }
+        .th-account-nav .list-group-item:hover {
+            background-color: #f3f4f6;
+            color: #111827;
+            border-left-color: #9ca3af;
+        }
+        .th-account-nav .list-group-item.active {
+            background-color: #111827 !important;
+            color: #ffffff !important;
+            border-color: #111827 !important;
+            border-left-color: #111827 !important;
+            box-shadow: 0 2px 6px rgba(17, 24, 39, 0.15);
+        }
+        .th-account-nav .list-group-item.active i {
+            color: #ffffff !important;
+        }
+        .th-chat-bubble-customer {
+            background-color: #111827 !important;
+            color: #ffffff !important;
+            box-shadow: 0 2px 8px rgba(17, 24, 39, 0.15);
+            border-bottom-right-radius: 2px !important;
+        }
+        .th-chat-bubble-admin {
+            background-color: #ffffff !important;
+            color: #111827 !important;
+            border: 1px solid rgba(0, 0, 0, 0.08) !important;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+            border-bottom-left-radius: 2px !important;
         }
 
         /* Hover Overlay Action Bar */
@@ -734,8 +861,8 @@
                 Free Worldwide Express Shipping on Orders Above {{ format_currency($freeShippingThreshold) }}
             </div>
             <div class="d-flex gap-4 d-none d-md-flex">
-                <a href="{{ route('shop.index') }}"><i class="fa fa-location-dot me-1"></i> Store Locator</a>
-                <a href="#"><i class="fa fa-circle-question me-1"></i> Help & FAQs</a>
+                <a href="{{ route('pages.faq') }}"><i class="fa fa-circle-question me-1"></i> Help & FAQs</a>
+                <a href="{{ route('pages.contact') }}"><i class="fa fa-headset me-1"></i> Support</a>
             </div>
         </div>
     </div>
@@ -774,6 +901,8 @@
                 <li class="mb-3"><a href="{{ route('shop.index') }}" class="th-serif fs-4 fw-bold">Shop All</a></li>
                 <li class="mb-3"><a href="{{ route('wishlist.index') }}" class="th-serif fs-4 fw-bold">My Wishlist</a></li>
                 <li class="mb-3"><a href="{{ route('customer.orders') }}" class="th-serif fs-4 fw-bold">Track Order</a></li>
+                <li class="mb-3"><a href="{{ route('pages.faq') }}" class="th-serif fs-4 fw-bold">Help & FAQs</a></li>
+                <li class="mb-3"><a href="{{ route('pages.contact') }}" class="th-serif fs-4 fw-bold">Contact Support</a></li>
             </ul>
 
             <!-- Shop By Category Hierarchy -->
@@ -1175,6 +1304,85 @@
             const qvModal = new bootstrap.Modal(document.getElementById('quickViewModal'));
             qvModal.show();
         }
+
+        // ─── Global Wishlist AJAX Toggle Handler ─────────────────────────────
+        document.addEventListener('submit', function(e) {
+            const form = e.target.closest('.th-wishlist-form');
+            if (!form) return;
+
+            e.preventDefault();
+            const btn = form.querySelector('button');
+            const icon = btn ? btn.querySelector('i') : null;
+            const textSpan = form.querySelector('.wishlist-btn-text');
+            const url = form.action;
+            const token = form.querySelector('input[name="_token"]')?.value || '{{ csrf_token() }}';
+
+            if (btn) btn.style.transform = 'scale(0.85)';
+
+            fetch(url, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                    'X-CSRF-TOKEN': token,
+                    'X-Requested-With': 'XMLHttpRequest',
+                    'Accept': 'application/json'
+                },
+                body: new URLSearchParams(new FormData(form)).toString()
+            })
+            .then(res => {
+                if (res.status === 401) {
+                    window.location.href = '{{ route('login') }}';
+                    return null;
+                }
+                return res.json();
+            })
+            .then(data => {
+                if (!data) return;
+                const isWish = data.is_wishlisted;
+                const productId = form.dataset.productId;
+
+                // Sync all matching product cards on current view
+                document.querySelectorAll(`.th-wishlist-form[data-product-id="${productId}"]`).forEach(f => {
+                    const b = f.querySelector('button');
+                    const ic = b ? b.querySelector('i') : null;
+                    const txt = f.querySelector('.wishlist-btn-text');
+
+                    if (isWish) {
+                        if (b) {
+                            b.classList.add('active', 'wishlisted', 'text-danger');
+                            b.classList.remove('text-dark');
+                            b.setAttribute('title', 'Remove from Wishlist');
+                        }
+                        if (ic) ic.className = 'fa-solid fa-heart text-danger';
+                        if (txt) txt.innerText = 'In Wishlist (Saved)';
+                    } else {
+                        if (b) {
+                            b.classList.remove('active', 'wishlisted', 'text-danger');
+                            if (txt) b.classList.add('text-dark');
+                            b.setAttribute('title', 'Save to Wishlist');
+                        }
+                        if (ic) ic.className = 'fa-regular fa-heart';
+                        if (txt) txt.innerText = 'Save to Wishlist';
+                    }
+                });
+
+                // Update Header Badge Counter in Real-Time
+                document.querySelectorAll('.wishlist-count-badge').forEach(badge => {
+                    if (data.count > 0) {
+                        badge.innerText = data.count;
+                        badge.classList.remove('d-none');
+                    } else {
+                        badge.innerText = '0';
+                        badge.classList.add('d-none');
+                    }
+                });
+
+                if (btn) btn.style.transform = '';
+            })
+            .catch(() => {
+                form.submit();
+            });
+        });
     </script>
 </body>
 </html>

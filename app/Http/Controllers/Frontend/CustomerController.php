@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Frontend;
 
 use App\Http\Controllers\Controller;
 use App\Models\Order;
+use App\Models\Review;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -39,7 +40,7 @@ class CustomerController extends Controller
     }
 
     /**
-     * Display customer order history page.
+     * Display customer order history page with product ratings.
      */
     public function orders()
     {
@@ -53,6 +54,9 @@ class CustomerController extends Controller
         ->latest()
         ->paginate(10);
 
-        return view('frontend.account.orders', compact('user', 'orders'));
+        // Fetch user reviews indexed by product_id
+        $userReviews = Review::where('user_id', $user->id)->get()->keyBy('product_id');
+
+        return view('frontend.account.orders', compact('user', 'orders', 'userReviews'));
     }
 }

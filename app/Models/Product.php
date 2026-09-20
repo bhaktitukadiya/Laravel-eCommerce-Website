@@ -35,11 +35,43 @@ class Product extends Model
     ];
 
     /**
+     * Get the route key for the model.
+     */
+    public function getRouteKeyName(): string
+    {
+        return 'slug';
+    }
+
+    /**
+     * Retrieve the model for a bound value (supports both slug and numeric ID).
+     */
+    public function resolveRouteBinding($value, $field = null)
+    {
+        return $this->where($field ?? 'slug', $value)
+                    ->orWhere('id', $value)
+                    ->first() ?? abort(404);
+    }
+
+    /**
      * Get product gallery images.
      */
     public function images(): HasMany
     {
         return $this->hasMany(ProductImage::class);
+    }
+
+    /**
+     * Get absolute URL for primary image.
+     */
+    public function getPrimaryImageUrlAttribute(): string
+    {
+        if ($this->image) {
+            if (\Illuminate\Support\Str::startsWith($this->image, ['http://', 'https://'])) {
+                return $this->image;
+            }
+            return asset('storage/' . $this->image);
+        }
+        return asset('admin/img/placeholder.png');
     }
 
     /**
@@ -87,6 +119,23 @@ class Product extends Model
     }
 
     /**
+     * Check if product is in current authenticated user's wishlist.
+     */
+    public function getIsWishlistedAttribute(): bool
+    {
+        if (!auth()->check()) {
+            return false;
+        }
+
+        static $userWishlistIds = null;
+        if ($userWishlistIds === null) {
+            $userWishlistIds = \App\Models\Wishlist::where('user_id', auth()->id())->pluck('product_id')->flip()->toArray();
+        }
+
+        return isset($userWishlistIds[$this->id]);
+    }
+
+    /**
      * Calculate current effective discounted price.
      */
     public function getDiscountedPriceAttribute(): float
@@ -116,5 +165,20 @@ class Product extends Model
         }
 
         return $basePrice;
+    }
+
+    /**
+     * Get the discount percentage for display purposes.
+     */
+    public function getDiscountPercentageAttribute(): ?int
+    {
+        $original = (float)$this->price;
+        $discounted = $this->discounted_price;
+
+        if ($original <= 0 || $discounted >= $original) {
+            return null;
+        }
+
+        return (int)round((($original - $discounted) / $original) * 100);
     }
 }

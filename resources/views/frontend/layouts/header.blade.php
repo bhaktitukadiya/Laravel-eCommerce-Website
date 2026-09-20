@@ -21,19 +21,39 @@
 
             <!-- Center: The Hanger Brand Logo Wordmark -->
             <div class="text-center">
-                <a href="{{ route('home') }}" class="brand-logo-text">
+                <a href="{{ url('/') }}" class="brand-logo-text">
                     {{ \App\Models\SiteSetting::get('site_name', 'The Hanger') }}
                 </a>
             </div>
 
             <!-- Right: Utility Action Icons (Search, Account, Wishlist, Bag) -->
             <div class="d-flex align-items-center gap-2 gap-md-3">
-                <!-- Search Button Overlay Trigger -->
+                <!-- 1. Search Button Overlay Trigger -->
                 <a href="javascript:void(0)" class="th-header-icon" onclick="toggleSearchDrawer(true)" title="Search Store">
                     <i class="fa-solid fa-magnifying-glass"></i>
                 </a>
 
-                <!-- Customer Account Dropdown -->
+                <!-- 2. Wishlist Icon with Live Count -->
+                <a href="{{ route('wishlist.index') }}" class="th-header-icon" title="Saved Wishlist">
+                    <i class="fa-regular fa-heart"></i>
+                    @auth
+                        @php $wishlistCount = \App\Models\Wishlist::where('user_id', auth()->id())->count(); @endphp
+                        <span class="th-badge-count wishlist-count-badge {{ $wishlistCount > 0 ? '' : 'd-none' }}">{{ $wishlistCount }}</span>
+                    @else
+                        <span class="th-badge-count wishlist-count-badge d-none">0</span>
+                    @endauth
+                </a>
+
+                <!-- 3. Shopping Bag / Cart Drawer Trigger -->
+                <a href="javascript:void(0)" class="th-header-icon" data-bs-toggle="offcanvas" data-bs-target="#cartDrawer" aria-controls="cartDrawer" title="Shopping Bag">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    @php $cartCount = \App\Services\CartService::getCartCount(); @endphp
+                    @if($cartCount > 0)
+                        <span class="th-badge-count">{{ $cartCount }}</span>
+                    @endif
+                </a>
+
+                <!-- 4. Customer Account Dropdown (Last) -->
                 <div class="dropdown">
                     @auth
                         <a href="#" class="th-header-icon dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false" title="My Account">
@@ -49,6 +69,9 @@
                             <li><a class="dropdown-item py-2" href="{{ route('customer.dashboard') }}"><i class="fa fa-id-card me-2 text-dark"></i> Dashboard</a></li>
                             <li><a class="dropdown-item py-2" href="{{ route('customer.orders') }}"><i class="fa fa-box me-2 text-dark"></i> My Orders</a></li>
                             <li><a class="dropdown-item py-2" href="{{ route('wishlist.index') }}"><i class="fa fa-heart me-2 text-dark"></i> My Wishlist</a></li>
+                            <li><a class="dropdown-item py-2" href="{{ route('customer.messages.index') }}"><i class="fa fa-comments me-2 text-dark"></i> Support Inquiries</a></li>
+                            <li><a class="dropdown-item py-2" href="{{ route('customer.addresses.index') }}"><i class="fa fa-location-dot me-2 text-dark"></i> Saved Addresses</a></li>
+                            <li><a class="dropdown-item py-2" href="{{ route('customer.profile') }}"><i class="fa fa-user-gear me-2 text-dark"></i> Profile & Password</a></li>
                             <li><hr class="dropdown-divider"></li>
                             <li>
                                 <form action="{{ route('customer.logout') }}" method="POST">
@@ -63,26 +86,6 @@
                         </a>
                     @endauth
                 </div>
-
-                <!-- Wishlist Icon with Live Count -->
-                <a href="{{ route('wishlist.index') }}" class="th-header-icon d-none d-sm-inline-flex" title="Saved Wishlist">
-                    <i class="fa-regular fa-heart"></i>
-                    @auth
-                        @php $wishlistCount = \App\Models\Wishlist::where('user_id', auth()->id())->count(); @endphp
-                        @if($wishlistCount > 0)
-                            <span class="th-badge-count">{{ $wishlistCount }}</span>
-                        @endif
-                    @endauth
-                </a>
-
-                <!-- Shopping Bag / Cart Drawer Trigger -->
-                <a href="javascript:void(0)" class="th-header-icon" data-bs-toggle="offcanvas" data-bs-target="#cartDrawer" aria-controls="cartDrawer" title="Shopping Bag">
-                    <i class="fa-solid fa-bag-shopping"></i>
-                    @php $cartCount = \App\Services\CartService::getCartCount(); @endphp
-                    @if($cartCount > 0)
-                        <span class="th-badge-count">{{ $cartCount }}</span>
-                    @endif
-                </a>
             </div>
         </div>
     </div>

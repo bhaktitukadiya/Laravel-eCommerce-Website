@@ -59,14 +59,15 @@
             <table class="table table-hover align-middle mb-0">
                 <thead class="table-light">
                     <tr>
-                        <th style="width: 60px;">#</th>
-                        <th style="width: 80px;">Image</th>
+                        <th style="width: 50px;">#</th>
+                        <th style="width: 70px;">Icon</th>
+                        <th style="width: 140px;">Header Banner</th>
                         <th>Name</th>
                         <th>Slug</th>
                         <th>Sub Categories</th>
                         <th>Products</th>
                         <th>Status</th>
-                        <th class="text-end" style="width: 150px;">Actions</th>
+                        <th class="text-end" style="width: 130px;">Actions</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -74,10 +75,19 @@
                         <tr>
                             <td>{{ $loop->iteration + ($categories->currentPage() - 1) * $categories->perPage() }}</td>
                             <td>
-                                @if($category->image)
-                                    <img src="{{ \Illuminate\Support\Str::startsWith($category->image, ['http://', 'https://']) ? $category->image : asset('storage/' . $category->image) }}" alt="{{ $category->name }}" class="rounded border" style="width: 45px; height: 45px; object-fit: cover;">
+                                @if($category->image_url)
+                                    <img src="{{ $category->image_url }}" alt="{{ $category->name }}" class="rounded border" style="width: 42px; height: 42px; object-fit: cover;">
                                 @else
-                                    <span class="badge bg-secondary">No Image</span>
+                                    <span class="badge bg-light text-secondary border">No Icon</span>
+                                @endif
+                            </td>
+                            <td>
+                                @if($category->banner_image_url)
+                                    <div class="border rounded overflow-hidden" style="width: 120px; height: 42px; background: #fafafa;">
+                                        <img src="{{ $category->banner_image_url }}" alt="{{ $category->name }}" style="width: 100%; height: 100%; object-fit: cover;">
+                                    </div>
+                                @else
+                                    <span class="badge bg-light text-muted border">No Banner</span>
                                 @endif
                             </td>
                             <td class="fw-bold">{{ $category->name }}</td>
@@ -92,13 +102,13 @@
                                 @endif
                             </td>
                             <td class="text-end">
-                                <a href="{{ route('admin.categories.edit', $category->id) }}" class="btn btn-sm btn-outline-primary me-1">
+                                <a href="{{ route('admin.categories.edit', $category->id) }}" class="btn btn-sm btn-outline-primary me-1" title="Edit Category">
                                     <i class="fa fa-edit"></i>
                                 </a>
                                 <form action="{{ route('admin.categories.destroy', $category->id) }}" method="POST" class="d-inline" onsubmit="return confirm('Are you sure you want to delete this category?');">
                                     @csrf
                                     @method('DELETE')
-                                    <button class="btn btn-sm btn-outline-danger">
+                                    <button class="btn btn-sm btn-outline-danger" title="Delete Category">
                                         <i class="fa fa-trash"></i>
                                     </button>
                                 </form>
@@ -106,7 +116,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="8" class="text-center py-4 text-muted">No categories match your filter criteria.</td>
+                            <td colspan="9" class="text-center py-4 text-muted">No categories match your filter criteria.</td>
                         </tr>
                     @endforelse
                 </tbody>

@@ -4,6 +4,14 @@
 
 @section('content')
 <div class="container py-5 my-3" style="max-width: 520px;">
+    <div class="mb-4">
+        @include('frontend.layouts.breadcrumbs', [
+            'items' => [
+                'Account' => null,
+                'Sign In' => null,
+            ]
+        ])
+    </div>
     <div class="p-4 p-md-5 border bg-white shadow-xs">
         <div class="text-center mb-4">
             <span class="text-uppercase small fw-bold text-muted d-block mb-1" style="letter-spacing: 0.15em;">Welcome Back</span>

@@ -16,6 +16,7 @@ return new class extends Migration
             $table->string('name');
             $table->string('slug')->unique();
             $table->string('image')->nullable();
+            $table->string('banner_image')->nullable();
             $table->boolean('status')->default(true);
             $table->timestamps();
         });

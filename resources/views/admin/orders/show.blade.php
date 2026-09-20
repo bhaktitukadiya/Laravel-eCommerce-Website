@@ -26,9 +26,14 @@
                 <span class="badge bg-outline-warning text-dark border fs-6">Payment: {{ ucfirst($order->payment_status) }}</span>
             @endif
         </div>
-        <a href="{{ route('admin.orders.index') }}" class="btn btn-outline-secondary btn-sm">
-            <i class="fa fa-arrow-left me-1"></i> Back to Orders
-        </a>
+        <div class="d-flex gap-2">
+            <a href="{{ route('admin.orders.invoice', $order->id) }}" target="_blank" class="btn btn-dark btn-sm">
+                <i class="fa fa-file-invoice me-1 text-warning"></i> Print GST Invoice
+            </a>
+            <a href="{{ route('admin.orders.index') }}" class="btn btn-outline-secondary btn-sm">
+                <i class="fa fa-arrow-left me-1"></i> Back to Orders
+            </a>
+        </div>
     </div>
 </div>
 

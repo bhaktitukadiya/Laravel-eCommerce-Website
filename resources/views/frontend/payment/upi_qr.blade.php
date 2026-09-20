@@ -1,143 +1,166 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>UPI QR Payment - Order #{{ $order->order_number }}</title>
-    <!-- CoreUI 5 & Bootstrap 5 CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/@coreui/coreui@5.0.2/dist/css/coreui.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        body {
-            background-color: #f4f6f9;
-            font-family: 'Inter', sans-serif;
-        }
-        .payment-card {
-            max-width: 520px;
-            border-radius: 16px;
-            overflow: hidden;
-        }
-        .qr-wrapper {
-            background: #ffffff;
-            border: 2px dashed #0d6efd;
-            border-radius: 16px;
-            padding: 15px;
-            display: inline-block;
-            box-shadow: 0 4px 12px rgba(13, 110, 253, 0.08);
-        }
-        .upi-badge {
-            background: linear-gradient(135deg, #11998e, #38ef7d);
-            color: white;
-            font-weight: 700;
-            padding: 4px 12px;
-            border-radius: 20px;
-        }
-    </style>
-</head>
-<body class="d-flex align-items-center justify-content-center min-vh-100 py-4">
+@extends('frontend.layouts.master')
 
-<div class="container">
-    <div class="card payment-card shadow-lg mx-auto border-0">
-        <!-- Header -->
-        <div class="card-header bg-primary text-white text-center py-3">
-            <h5 class="mb-1 font-weight-bold"><i class="fa fa-qrcode me-2"></i>UPI QR Code Payment</h5>
-            <span class="upi-badge small"><i class="fa fa-shield-halved me-1"></i>100% Free & Zero Transaction Fee</span>
-        </div>
+@section('title', 'UPI QR Payment - Order #' . $order->order_number)
 
-        <div class="card-body p-4 text-center">
-            @if(session('success'))
-                <div class="alert alert-success text-start mb-3">
-                    <i class="fa fa-circle-check me-1"></i> {{ session('success') }}
+@section('content')
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-6 col-md-8">
+            <div class="card shadow-sm border-0 rounded-3 overflow-hidden">
+                <!-- Header -->
+                <div class="card-header bg-dark text-white p-4 text-center">
+                    <div class="mb-2">
+                        <span class="badge bg-success text-white px-3 py-1 text-uppercase fw-bold" style="letter-spacing: 0.08em;">
+                            <i class="fa-solid fa-qrcode me-1"></i> Direct UPI Payment (Zero Fee)
+                        </span>
+                    </div>
+                    <h4 class="th-serif fw-bold mb-1">Scan & Pay via UPI</h4>
+                    <p class="text-white-50 small mb-0">Order Reference: <strong>{{ $order->order_number }}</strong></p>
                 </div>
-            @endif
 
-            @if(session('error'))
-                <div class="alert alert-danger text-start mb-3">
-                    {{ session('error') }}
-                </div>
-            @endif
+                <div class="card-body p-4 text-center">
+                    @if(session('success'))
+                        <div class="alert alert-success alert-dismissible fade show rounded-2 text-start mb-4" role="alert">
+                            <i class="fa-solid fa-circle-check me-2"></i> {{ session('success') }}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    @endif
 
-            <!-- Order Summary Pill -->
-            <div class="bg-light p-3 rounded-3 mb-4 d-flex justify-content-between align-items-center border">
-                <div class="text-start">
-                    <small class="text-muted text-uppercase fw-bold d-block" style="font-size: 0.7rem;">Order Reference</small>
-                    <span class="fw-bold text-dark fs-6">#{{ $order->order_number }}</span>
-                </div>
-                <div class="text-end">
-                    <small class="text-muted text-uppercase fw-bold d-block" style="font-size: 0.7rem;">Amount Due</small>
-                    <span class="fw-bold text-success fs-5">{{ format_currency($order->grand_total) }}</span>
-                </div>
-            </div>
+                    @if(session('error'))
+                        <div class="alert alert-danger alert-dismissible fade show rounded-2 text-start mb-4" role="alert">
+                            <i class="fa-solid fa-circle-exclamation me-2"></i> {{ session('error') }}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    @endif
 
-            <!-- Dynamic QR Code Card -->
-            <div class="qr-wrapper mb-3">
-                <img src="{{ $qrCodeUrl }}" alt="UPI QR Code" class="img-fluid rounded" style="width: 240px; height: 240px;">
-                <div class="mt-2 text-muted small"><i class="fa fa-scan me-1 text-primary"></i>Scan with Google Pay, PhonePe, Paytm, BHIM</div>
-            </div>
-
-            <!-- UPI ID & Copy Action -->
-            <div class="mb-4">
-                <small class="text-muted d-block mb-1 font-weight-bold">Payable UPI VPA ID:</small>
-                <div class="input-group input-group-sm max-w-300 mx-auto" style="max-width: 320px;">
-                    <input type="text" id="upiIdInput" class="form-control text-center font-monospace fw-bold bg-white" value="{{ $upiId }}" readonly>
-                    <button class="btn btn-outline-primary" type="button" onclick="copyUpiId()">
-                        <i class="fa fa-copy me-1"></i> Copy
-                    </button>
-                </div>
-                <small id="copyMessage" class="text-success small fw-bold mt-1 d-none"><i class="fa fa-check me-1"></i>UPI ID Copied to Clipboard!</small>
-            </div>
-
-            <!-- Deep Link Button for Mobile Apps -->
-            <div class="d-grid mb-4">
-                <a href="{{ $upiIntentUrl }}" class="btn btn-outline-primary py-2 rounded-pill fw-bold">
-                    <i class="fa fa-mobile-screen me-2"></i>Pay via Mobile UPI App (GPay / PhonePe)
-                </a>
-            </div>
-
-            <hr class="my-4">
-
-            <!-- Instructions & UTR Submission Form -->
-            <div class="text-start">
-                <h6 class="fw-bold text-dark mb-2"><i class="fa fa-receipt me-2 text-primary"></i>Step 2: Confirm Payment UTR</h6>
-                <p class="text-muted small mb-3">{{ $instructions }}</p>
-
-                <form action="{{ route('payment.upi.confirm', $order->id) }}" method="POST">
-                    @csrf
-                    <div class="mb-3">
-                        <label for="upi_utr" class="form-label font-weight-bold small text-dark">Enter 12-Digit UPI Transaction / UTR Ref ID <span class="text-danger">*</span></label>
-                        <input type="text" name="upi_utr" id="upi_utr" class="form-control font-monospace @error('upi_utr') is-invalid @enderror" placeholder="e.g. 320491827491" value="{{ old('upi_utr') }}" required maxlength="20">
-                        @error('upi_utr')
-                            <div class="invalid-feedback">{{ $message }}</div>
-                        @enderror
+                    <!-- Order Summary Box -->
+                    <div class="bg-light p-3 rounded-2 border text-start mb-4">
+                        <div class="d-flex justify-content-between align-items-center mb-2 pb-2 border-bottom">
+                            <span class="text-muted small">Total Payable Amount:</span>
+                            <span class="fs-4 fw-bold th-serif text-dark">{{ format_currency($order->grand_total) }}</span>
+                        </div>
+                        <div class="d-flex justify-content-between small text-muted mb-1">
+                            <span>Customer Name:</span>
+                            <span class="fw-semibold text-dark">{{ $order->shipping_name }}</span>
+                        </div>
+                        <div class="d-flex justify-content-between small text-muted mb-1">
+                            <span>Email:</span>
+                            <span class="text-dark">{{ $order->shipping_email }}</span>
+                        </div>
+                        <div class="d-flex justify-content-between small text-muted">
+                            <span>Payment Status:</span>
+                            <span class="badge {{ $order->payment_status === 'paid' ? 'bg-success text-white' : 'bg-warning text-dark' }} px-2 py-1">
+                                {{ strtoupper($order->payment_status) }}
+                            </span>
+                        </div>
                     </div>
 
-                    <button type="submit" class="btn btn-success w-100 py-2 font-weight-bold text-white shadow-sm">
-                        <i class="fa fa-check-circle me-1"></i> Submit Payment Reference
-                    </button>
-                </form>
-            </div>
-        </div>
+                    <!-- Instant QR Code Canvas Box -->
+                    <div class="p-3 mb-4 rounded-3 border bg-white text-center shadow-sm">
+                        <div class="d-flex align-items-center justify-content-between mb-2 pb-2 border-bottom">
+                            <span class="fw-bold text-dark small"><i class="fa-solid fa-qrcode text-primary me-1"></i> Scan with Any UPI App</span>
+                            <span class="badge bg-success text-white small">Instant & Secure</span>
+                        </div>
 
-        <div class="card-footer bg-light text-center py-2 text-muted small border-0">
-            <i class="fa fa-lock me-1"></i> Secure End-to-End Encrypted UPI Transaction
+                        <!-- Canvas / SVG Render Container -->
+                        <div class="my-3 d-inline-block p-3 border rounded-3 bg-light" style="box-shadow: 0 4px 15px rgba(0,0,0,0.05);">
+                            <div id="upiQrCodeContainer" class="d-flex justify-content-center align-items-center" style="min-width: 200px; min-height: 200px;"></div>
+                        </div>
+
+                        <div class="small text-muted mb-3">
+                            <i class="fa-solid fa-mobile-screen me-1 text-primary"></i> Scan QR using Google Pay, PhonePe, Paytm, BHIM, or Cred
+                        </div>
+
+                        <!-- Payable UPI ID Copy Box -->
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold text-muted text-uppercase d-block mb-1" style="font-size: 0.72rem; letter-spacing: 0.05em;">
+                                Merchant UPI ID (VPA):
+                            </label>
+                            <div class="input-group input-group-sm mx-auto" style="max-width: 320px;">
+                                <input type="text" id="upiVpaInput" class="form-control text-center font-monospace fw-bold bg-light" value="{{ $upiId }}" readonly>
+                                <button class="btn btn-dark" type="button" onclick="copyUpiVpa()">
+                                    <i class="fa-solid fa-copy me-1"></i> Copy
+                                </button>
+                            </div>
+                            <small id="copySuccessMsg" class="text-success small fw-bold mt-1 d-none"><i class="fa-solid fa-check me-1"></i>UPI ID copied!</small>
+                        </div>
+
+                        <!-- Mobile Intent Link -->
+                        <div class="d-grid">
+                            <a href="{{ $upiIntentUrl }}" class="btn btn-outline-primary btn-sm py-2 fw-bold rounded-2">
+                                <i class="fa-solid fa-mobile-screen me-1"></i> Open Directly in UPI App (GPay / PhonePe)
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Confirm Payment / Submit UTR Reference -->
+                    <div class="p-3 mb-4 rounded-3 border bg-light text-start">
+                        <h6 class="fw-bold text-dark mb-2"><i class="fa-solid fa-receipt text-primary me-2"></i>Confirm Payment with 12-Digit UTR</h6>
+                        <p class="text-muted small mb-3">{{ $instructions }}</p>
+
+                        <form action="{{ route('payment.upi.confirm', $order->id) }}" method="POST">
+                            @csrf
+                            <div class="mb-3">
+                                <label for="upi_utr" class="form-label small fw-bold text-dark">UPI Transaction / UTR Reference Number <span class="text-danger">*</span></label>
+                                <input type="text" name="upi_utr" id="upi_utr" class="form-control font-monospace @error('upi_utr') is-invalid @enderror" placeholder="e.g. 320491827491" value="{{ old('upi_utr', $order->upi_utr) }}" required maxlength="20">
+                                <small class="text-muted">You will find this 12-digit number in your GPay / PhonePe / Paytm payment receipt.</small>
+                                @error('upi_utr')
+                                    <div class="invalid-feedback">{{ $message }}</div>
+                                @enderror
+                            </div>
+
+                            <button type="submit" class="btn btn-dark w-100 py-2 fw-bold text-white shadow-sm">
+                                <i class="fa-solid fa-circle-check me-1 text-success"></i> Submit Payment Reference
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Tax Invoice & Order History Links -->
+                    <div class="pt-3 border-top d-flex justify-content-between align-items-center flex-wrap gap-2">
+                        <a href="{{ route('customer.orders') }}" class="text-muted small text-decoration-none">
+                            <i class="fa-solid fa-arrow-left me-1"></i> My Orders
+                        </a>
+                        <a href="{{ route('customer.orders.invoice', $order->id) }}" target="_blank" class="btn btn-outline-dark btn-sm fw-semibold">
+                            <i class="fa-solid fa-file-invoice me-1 text-primary"></i> View Tax Invoice
+                        </a>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 </div>
 
+<!-- Standalone High Performance Client-Side QR Generator (Zero Network Failures) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
-function copyUpiId() {
-    var copyText = document.getElementById("upiIdInput");
-    copyText.select();
-    copyText.setSelectionRange(0, 99999);
-    navigator.clipboard.writeText(copyText.value);
+document.addEventListener('DOMContentLoaded', function() {
+    const upiUri = {!! json_encode($upiIntentUrl) !!};
+    const container = document.getElementById('upiQrCodeContainer');
+
+    if (typeof QRCode !== 'undefined') {
+        new QRCode(container, {
+            text: upiUri,
+            width: 200,
+            height: 200,
+            colorDark: "#111827",
+            colorLight: "#ffffff",
+            correctLevel: QRCode.CorrectLevel.M
+        });
+    } else {
+        // Fallback to dynamic image
+        container.innerHTML = '<img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&margin=8&data=' + encodeURIComponent(upiUri) + '" alt="UPI QR" class="img-fluid rounded">';
+    }
+});
+
+function copyUpiVpa() {
+    const input = document.getElementById('upiVpaInput');
+    input.select();
+    input.setSelectionRange(0, 99999);
+    navigator.clipboard.writeText(input.value);
     
-    var msg = document.getElementById("copyMessage");
-    msg.classList.remove("d-none");
-    setTimeout(function() {
-        msg.classList.add("d-none");
-    }, 3000);
+    const msg = document.getElementById('copySuccessMsg');
+    msg.classList.remove('d-none');
+    setTimeout(() => msg.classList.add('d-none'), 3000);
 }
 </script>
-
-</body>
-</html>
+@endsection

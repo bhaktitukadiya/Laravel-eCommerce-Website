@@ -4,6 +4,13 @@
 
 @section('content')
 <div class="container py-5" style="max-width: 680px;">
+    @include('frontend.layouts.breadcrumbs', [
+        'items' => [
+            'Shop' => route('shop.index'),
+            'Orders' => route('customer.orders'),
+            'Order Confirmed' => null,
+        ]
+    ])
     <div class="p-4 p-md-5 border bg-white text-center">
         <div class="mb-4">
             <i class="fa-solid fa-circle-check text-dark display-4 mb-3"></i>

@@ -35,29 +35,70 @@ class EcommerceSeeder extends Seeder
         }
 
         $categoriesData = [
-            'Electronics' => ['Smartphones', 'Laptops & Computers', 'Headphones & Audio'],
-            'Fashion & Apparel' => ["Men's Clothing", "Women's Clothing", 'Shoes & Footwear'],
-            'Home & Kitchen' => ['Kitchen Appliances', 'Furniture', 'Home Decor'],
-            'Sports & Fitness' => ['Gym Equipment', 'Sportswear', 'Outdoor Gear'],
-            'Beauty & Personal Care' => ['Skincare', 'Haircare', 'Makeup'],
-            'Books & Stationery' => ['Fiction & Non-Fiction', 'Office Supplies', 'Art Materials'],
-            'Toys & Games' => ['Board Games', 'Action Figures', 'Puzzles'],
-            'Automotive & Tools' => ['Car Accessories', 'Hand Tools', 'Power Tools'],
-            'Health & Wellness' => ['Vitamins & Supplements', 'Fitness Trackers', 'Personal Health'],
-            'Jewelry & Accessories' => ['Watches', 'Necklaces & Rings', 'Bags & Wallets'],
+            'Home & Kitchen' => [
+                'subcats' => ['Kitchen Appliances', 'Furniture', 'Home Decor'],
+                'image' => 'https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=600&q=80',
+                'banner' => 'sliders/home_kitchen_appliances.png',
+            ],
+            'Electronics' => [
+                'subcats' => ['Smartphones', 'Laptops & Computers', 'Headphones & Audio'],
+                'image' => 'https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=600&q=80',
+                'banner' => 'https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=1920&q=80',
+            ],
+            'Fashion & Apparel' => [
+                'subcats' => ["Men's Clothing", "Women's Clothing", 'Shoes & Footwear'],
+                'image' => 'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=600&q=80',
+                'banner' => 'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1920&q=80',
+            ],
+            'Sports & Fitness' => [
+                'subcats' => ['Gym Equipment', 'Sportswear', 'Outdoor Gear'],
+                'image' => 'https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=600&q=80',
+                'banner' => 'https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=1920&q=80',
+            ],
+            'Beauty & Personal Care' => [
+                'subcats' => ['Skincare', 'Haircare', 'Makeup'],
+                'image' => 'https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=600&q=80',
+                'banner' => 'https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=1920&q=80',
+            ],
+            'Jewelry & Accessories' => [
+                'subcats' => ['Watches', 'Necklaces & Rings', 'Bags & Wallets'],
+                'image' => 'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=600&q=80',
+                'banner' => 'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=1920&q=80',
+            ],
+            'Books & Stationery' => [
+                'subcats' => ['Fiction & Non-Fiction', 'Office Supplies', 'Art Materials'],
+                'image' => 'https://images.unsplash.com/photo-1507842229450-496667140e69?auto=format&fit=crop&w=600&q=80',
+                'banner' => 'https://images.unsplash.com/photo-1507842229450-496667140e69?auto=format&fit=crop&w=1920&q=80',
+            ],
+            'Toys & Games' => [
+                'subcats' => ['Board Games', 'Action Figures', 'Puzzles'],
+                'image' => 'https://images.unsplash.com/photo-1566576912321-d58ddd7a6088?auto=format&fit=crop&w=600&q=80',
+                'banner' => 'https://images.unsplash.com/photo-1566576912321-d58ddd7a6088?auto=format&fit=crop&w=1920&q=80',
+            ],
+            'Automotive & Tools' => [
+                'subcats' => ['Car Accessories', 'Hand Tools', 'Power Tools'],
+                'image' => 'https://images.unsplash.com/photo-1486006920555-c77dce18193b?auto=format&fit=crop&w=600&q=80',
+                'banner' => 'https://images.unsplash.com/photo-1486006920555-c77dce18193b?auto=format&fit=crop&w=1920&q=80',
+            ],
+            'Health & Wellness' => [
+                'subcats' => ['Vitamins & Supplements', 'Fitness Trackers', 'Personal Health'],
+                'image' => 'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=600&q=80',
+                'banner' => 'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=1920&q=80',
+            ],
         ];
 
         $subCategoryPairs = [];
 
-        foreach ($categoriesData as $catName => $subCats) {
+        foreach ($categoriesData as $catName => $data) {
             $category = Category::create([
                 'name' => $catName,
                 'slug' => Str::slug($catName),
-                'image' => 'https://picsum.photos/600/400?random=' . rand(1, 100),
+                'image' => $data['image'],
+                'banner_image' => $data['banner'],
                 'status' => true,
             ]);
 
-            foreach ($subCats as $subCatName) {
+            foreach ($data['subcats'] as $subCatName) {
                 $subCategory = SubCategory::create([
                     'category_id' => $category->id,
                     'name' => $subCatName,
@@ -222,10 +263,10 @@ class EcommerceSeeder extends Seeder
 
         // Seed Site Settings
         \App\Models\SiteSetting::set('site_name', 'YourWish');
-        \App\Models\SiteSetting::set('site_email', 'info@YourWish.com');
-        \App\Models\SiteSetting::set('site_phone', '+1 800 555-1234');
+        \App\Models\SiteSetting::set('site_email', 'tukadiyabhakti233@gmail.com');
+        \App\Models\SiteSetting::set('site_phone', '9512371708');
         \App\Models\SiteSetting::set('site_address', '100 YourWish Way, Fashion District');
-        \App\Models\SiteSetting::set('currency_symbol', '$');
+        \App\Models\SiteSetting::set('currency_symbol', '₹');
         \App\Models\SiteSetting::set('maintenance_mode', '0');
         \App\Models\SiteSetting::set('footer_text', '© ' . date('Y') . ' YourWish. All rights reserved.');
         \App\Models\SiteSetting::set('facebook_url', 'https://facebook.com/YourWish');

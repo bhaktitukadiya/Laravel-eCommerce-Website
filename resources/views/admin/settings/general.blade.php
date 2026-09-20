@@ -162,10 +162,59 @@
                             <div class="invalid-feedback">{{ $message }}</div>
                         @enderror
                     </div>
+            <!-- Section 4: GST & Tax Invoice Settings Card Div -->
+            <div class="card mb-4 bg-light border">
+                <div class="card-header bg-white font-weight-bold text-dark py-3 d-flex justify-content-between align-items-center">
+                    <div><i class="fa fa-file-invoice me-2 text-primary"></i>GST & Tax Invoice Configuration</div>
+                    <span class="badge bg-primary text-white">GST Invoicing Active</span>
+                </div>
+                <div class="card-body p-4">
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <label for="company_legal_name" class="form-label font-weight-bold">Registered Legal Entity / Business Name</label>
+                            <input type="text" name="company_legal_name" id="company_legal_name" class="form-control @error('company_legal_name') is-invalid @enderror" value="{{ old('company_legal_name', $companyLegalName) }}" placeholder="e.g. YourWish Lifestyle Pvt. Ltd.">
+                            <small class="text-muted">Printed on top of official GST invoices.</small>
+                            @error('company_legal_name')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="company_gstin" class="form-label font-weight-bold">Seller GSTIN (GST Number)</label>
+                            <input type="text" name="company_gstin" id="company_gstin" class="form-control font-monospace text-uppercase @error('company_gstin') is-invalid @enderror" value="{{ old('company_gstin', $companyGstin) }}" placeholder="e.g. 24AAACT1234F1Z5">
+                            <small class="text-muted">15-digit GST Identification Number.</small>
+                            @error('company_gstin')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+                        </div>
+                    </div>
+
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <label for="company_pan" class="form-label font-weight-bold">Company PAN Number</label>
+                            <input type="text" name="company_pan" id="company_pan" class="form-control font-monospace text-uppercase @error('company_pan') is-invalid @enderror" value="{{ old('company_pan', $companyPan) }}" placeholder="e.g. AAACT1234F">
+                        </div>
+
+                        <div class="col-md-4">
+                            <label for="company_state" class="form-label font-weight-bold">Seller State Name</label>
+                            <input type="text" name="company_state" id="company_state" class="form-control @error('company_state') is-invalid @enderror" value="{{ old('company_state', $companyState) }}" placeholder="e.g. Gujarat">
+                            <small class="text-muted">Used to split CGST+SGST vs IGST.</small>
+                        </div>
+
+                        <div class="col-md-2">
+                            <label for="company_state_code" class="form-label font-weight-bold">State Code</label>
+                            <input type="text" name="company_state_code" id="company_state_code" class="form-control font-monospace @error('company_state_code') is-invalid @enderror" value="{{ old('company_state_code', $companyStateCode) }}" placeholder="e.g. 24">
+                        </div>
+
+                        <div class="col-md-2">
+                            <label for="default_gst_rate" class="form-label font-weight-bold">Default GST %</label>
+                            <input type="number" name="default_gst_rate" id="default_gst_rate" class="form-control font-monospace @error('default_gst_rate') is-invalid @enderror" value="{{ old('default_gst_rate', $defaultGstRate) }}" placeholder="18" min="0" max="100">
+                        </div>
+                    </div>
                 </div>
             </div>
 
-            <!-- Section 4: Regional & System Preferences Card Div -->
+            <!-- Section 5: Regional & System Preferences Card Div -->
             <div class="card mb-4 bg-light border">
                 <div class="card-header bg-white font-weight-bold text-dark py-3">
                     <i class="fa fa-gear me-2 text-primary"></i>Regional & System Settings

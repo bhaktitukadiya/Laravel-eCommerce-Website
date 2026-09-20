@@ -4,14 +4,12 @@
 
 @section('content')
 <div class="container py-4">
-    <!-- Breadcrumbs -->
-    <div class="th-breadcrumbs mb-4">
-        <a href="{{ route('home') }}">Home</a>
-        <span class="mx-2">/</span>
-        <a href="{{ route('shop.index') }}">Shop</a>
-        <span class="mx-2">/</span>
-        <span class="text-dark">Shopping Bag</span>
-    </div>
+    @include('frontend.layouts.breadcrumbs', [
+        'items' => [
+            'Shop' => route('shop.index'),
+            'Shopping Bag' => null,
+        ]
+    ])
 
     <div class="d-flex justify-content-between align-items-baseline mb-4 border-bottom pb-3">
         <h1 class="th-serif display-6 fw-bold mb-0">Shopping Bag</h1>

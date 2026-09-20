@@ -47,6 +47,22 @@ class User extends Authenticatable
     }
 
     /**
+     * Get saved addresses of this user.
+     */
+    public function addresses(): HasMany
+    {
+        return $this->hasMany(UserAddress::class);
+    }
+
+    /**
+     * Get user default shipping address.
+     */
+    public function defaultAddress()
+    {
+        return $this->hasOne(UserAddress::class)->where('is_default', true);
+    }
+
+    /**
      * Check if user has purchased a specific product.
      */
     public function hasPurchasedProduct(int|string $productId): bool

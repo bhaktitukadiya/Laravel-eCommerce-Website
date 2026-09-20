@@ -21,14 +21,24 @@ class ShopController extends Controller
 
         $query = Product::where('status', true)->with(['category', 'brand', 'images', 'reviews']);
 
-        // Search Filter
-        if ($request->filled('search')) {
-            $search = $request->search;
-            $query->where(function ($q) use ($search) {
-                $q->where('name', 'like', "%{$search}%")
-                  ->orWhere('description', 'like', "%{$search}%")
-                  ->orWhereHas('category', fn ($c) => $c->where('name', 'like', "%{$search}%"))
-                  ->orWhereHas('brand', fn ($b) => $b->where('name', 'like', "%{$search}%"));
+        // Search Filter (Supports 'search', 'q', 'keyword')
+        $searchTerm = trim((string)$request->input('search', $request->input('q', $request->input('keyword', ''))));
+        if ($searchTerm !== '') {
+            $words = array_filter(explode(' ', $searchTerm));
+            $query->where(function ($q) use ($searchTerm, $words) {
+                $q->where('name', 'like', "%{$searchTerm}%")
+                  ->orWhere('description', 'like', "%{$searchTerm}%")
+                  ->orWhere('sku', 'like', "%{$searchTerm}%")
+                  ->orWhereHas('category', fn ($c) => $c->where('name', 'like', "%{$searchTerm}%"))
+                  ->orWhereHas('subCategory', fn ($sc) => $sc->where('name', 'like', "%{$searchTerm}%"))
+                  ->orWhereHas('brand', fn ($b) => $b->where('name', 'like', "%{$searchTerm}%"));
+
+                if (count($words) > 1) {
+                    foreach ($words as $word) {
+                        $q->orWhere('name', 'like', "%{$word}%")
+                          ->orWhere('description', 'like', "%{$word}%");
+                    }
+                }
             });
         }
 
@@ -90,8 +100,27 @@ class ShopController extends Controller
                 break;
         }
 
-        $products = $query->get();
-        $totalProductsCount = $products->count();
+        $products = $query->paginate(12)->withQueryString();
+        $totalProductsCount = $products->total();
+
+        if ($request->ajax() || $request->wantsJson()) {
+            $html = '';
+            foreach ($products as $product) {
+                $html .= view('frontend.shop.partials.product_card', compact('product'))->render();
+            }
+
+            return response()->json([
+                'html' => $html,
+                'count' => $products->count(),
+                'next_page_url' => $products->nextPageUrl(),
+                'has_more' => $products->hasMorePages(),
+                'current_page' => $products->currentPage(),
+                'last_page' => $products->lastPage(),
+                'first_item' => $products->firstItem() ?? 0,
+                'last_item' => $products->lastItem() ?? 0,
+                'total' => $products->total(),
+            ]);
+        }
 
         return view('frontend.shop.index', compact('products', 'categories', 'brands', 'totalProductsCount', 'activeCategory', 'activeSubCategory'));
     }
@@ -99,18 +128,30 @@ class ShopController extends Controller
     /**
      * Display product detail view.
      */
-    public function show(Product $product)
+    public function show($product)
     {
-        $product->load(['category', 'brand', 'images', 'reviews.user']);
+        if ($product instanceof Product) {
+            $productModel = $product;
+        } else {
+            $productModel = Product::where('slug', $product)
+                ->orWhere('id', $product)
+                ->first();
+        }
+
+        if (!$productModel) {
+            abort(404, 'Product not found.');
+        }
+
+        $productModel->load(['category', 'brand', 'images', 'reviews.user']);
 
         $relatedProducts = Product::where('status', true)
-            ->where('category_id', $product->category_id)
-            ->where('id', '!=', $product->id)
+            ->where('category_id', $productModel->category_id)
+            ->where('id', '!=', $productModel->id)
             ->with(['brand', 'images', 'reviews'])
             ->take(4)
             ->get();
 
-        return view('frontend.shop.show', compact('product', 'relatedProducts'));
+        return view('frontend.shop.show', ['product' => $productModel, 'relatedProducts' => $relatedProducts]);
     }
 
     /**
@@ -118,7 +159,7 @@ class ShopController extends Controller
      */
     public function suggestions(Request $request)
     {
-        $search = trim($request->get('q', ''));
+        $search = trim((string)$request->input('q', $request->input('search', '')));
         if (strlen($search) < 1) {
             return response()->json([
                 'products' => [],
@@ -134,16 +175,13 @@ class ShopController extends Controller
                   ->orWhere('description', 'like', "%{$search}%")
                   ->orWhere('sku', 'like', "%{$search}%")
                   ->orWhereHas('brand', fn ($b) => $b->where('name', 'like', "%{$search}%"))
-                  ->orWhereHas('category', fn ($c) => $c->where('name', 'like', "%{$search}%"));
+                  ->orWhereHas('category', fn ($c) => $c->where('name', 'like', "%{$search}%"))
+                  ->orWhereHas('subCategory', fn ($sc) => $sc->where('name', 'like', "%{$search}%"));
             })
             ->with(['brand', 'category'])
             ->take(6)
             ->get()
             ->map(function ($product) {
-                $image = $product->image
-                    ? (\Illuminate\Support\Str::startsWith($product->image, ['http://', 'https://']) ? $product->image : asset('storage/' . $product->image))
-                    : asset('admin/img/placeholder.png');
-
                 return [
                     'id' => $product->id,
                     'name' => $product->name,
@@ -152,7 +190,7 @@ class ShopController extends Controller
                     'price' => format_currency($product->discounted_price),
                     'original_price' => $product->discounted_price < $product->price ? format_currency($product->price) : null,
                     'discount' => $product->discount_percentage,
-                    'image' => $image,
+                    'image' => $product->primary_image_url,
                     'url' => route('shop.show', $product->id),
                 ];
             });
@@ -175,7 +213,8 @@ class ShopController extends Controller
                   ->orWhere('description', 'like', "%{$search}%")
                   ->orWhere('sku', 'like', "%{$search}%")
                   ->orWhereHas('brand', fn ($b) => $b->where('name', 'like', "%{$search}%"))
-                  ->orWhereHas('category', fn ($c) => $c->where('name', 'like', "%{$search}%"));
+                  ->orWhereHas('category', fn ($c) => $c->where('name', 'like', "%{$search}%"))
+                  ->orWhereHas('subCategory', fn ($sc) => $sc->where('name', 'like', "%{$search}%"));
             })
             ->count();
 

@@ -9,10 +9,11 @@
         @endif
 
         <!-- Floating Wishlist Heart Button -->
-        <form action="{{ route('wishlist.toggle', $product->id) }}" method="POST">
+        <form action="{{ route('wishlist.toggle', $product->id) }}" method="POST" class="th-wishlist-form" data-product-id="{{ $product->id }}">
             @csrf
-            <button type="submit" class="th-wishlist-btn" title="Save to Wishlist">
-                <i class="fa-regular fa-heart"></i>
+            @php $isWish = $product->is_wishlisted; @endphp
+            <button type="submit" class="th-wishlist-btn {{ $isWish ? 'active wishlisted text-danger' : '' }}" title="{{ $isWish ? 'Remove from Wishlist' : 'Save to Wishlist' }}">
+                <i class="{{ $isWish ? 'fa-solid fa-heart text-danger' : 'fa-regular fa-heart' }}"></i>
             </button>
         </form>
 

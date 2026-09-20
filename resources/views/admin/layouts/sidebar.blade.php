@@ -51,6 +51,11 @@
 
         <li class="nav-title">SALES & PROMOTIONS</li>
         <li class="nav-item">
+            <a class="nav-link {{ request()->routeIs('admin.sliders.*') ? 'active' : '' }}" href="{{ route('admin.sliders.index') }}">
+                <i class="fa-solid fa-images nav-icon"></i> Hero Sliders
+            </a>
+        </li>
+        <li class="nav-item">
             <a class="nav-link {{ request()->routeIs('admin.coupons.*') ? 'active' : '' }}" href="{{ route('admin.coupons.index') }}">
                 <i class="fa fa-ticket nav-icon"></i> Coupons
             </a>
@@ -91,7 +96,25 @@
             </li>
         @endcan
 
-        <li class="nav-title">ENGAGEMENT & SYSTEM</li>
+        <li class="nav-title">ENGAGEMENT & SUPPORT</li>
+        <li class="nav-item">
+            <a class="nav-link {{ request()->routeIs('admin.contact-messages.*') ? 'active' : '' }}" href="{{ route('admin.contact-messages.index') }}">
+                <i class="fa fa-envelope-open-text nav-icon"></i> Inquiries & Chat
+                @php
+                    $unreadInquiries = 0;
+                    try {
+                        if (\Illuminate\Support\Facades\Schema::hasTable('contact_messages')) {
+                            $unreadInquiries = \App\Models\ContactMessage::where('is_read', false)->count();
+                        }
+                    } catch (\Throwable $e) {
+                        $unreadInquiries = 0;
+                    }
+                @endphp
+                @if($unreadInquiries > 0)
+                    <span class="badge bg-danger ms-auto">{{ $unreadInquiries }}</span>
+                @endif
+            </a>
+        </li>
         <li class="nav-item">
             <a class="nav-link {{ request()->routeIs('admin.reviews.*') ? 'active' : '' }}" href="{{ route('admin.reviews.index') }}">
                 <i class="fa fa-star nav-icon"></i> Reviews

@@ -117,6 +117,9 @@
                             </td>
                             <td><small class="text-muted">{{ $order->created_at->format('M d, Y H:i') }}</small></td>
                             <td class="text-end">
+                                <a href="{{ route('admin.orders.invoice', $order->id) }}" target="_blank" class="btn btn-sm btn-outline-dark me-1" title="GST Tax Invoice">
+                                    <i class="fa fa-file-invoice"></i>
+                                </a>
                                 <a href="{{ route('admin.orders.show', $order->id) }}" class="btn btn-sm btn-outline-primary me-1" title="View Order Details">
                                     <i class="fa fa-eye me-1"></i> View
                                 </a>
