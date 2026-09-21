@@ -92,4 +92,34 @@ class User extends Authenticatable
 
         return asset('storage/' . $this->avatar);
     }
+
+    /**
+     * Check if the user has administrative privileges (Admin, Manager, Staff, etc.).
+     */
+    public function hasAdminAccess(): bool
+    {
+        try {
+            if ($this->hasAnyRole(['Admin', 'Manager', 'Staff', 'admin', 'Super Admin'])) {
+                return true;
+            }
+        } catch (\Throwable $e) {
+            // Spatie roles not initialized or error
+        }
+
+        $roleAttr = strtolower(trim($this->role ?? ''));
+        if (in_array($roleAttr, ['admin', 'manager', 'staff', 'superadmin', 'super_admin'])) {
+            return true;
+        }
+
+        try {
+            if ($this->can('dashboard.view')) {
+                return true;
+            }
+        } catch (\Throwable $e) {
+            // Permission check fallback
+        }
+
+        return false;
+    }
 }
+

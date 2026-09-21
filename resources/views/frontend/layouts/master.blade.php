@@ -3,10 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title', 'Shop Online') - {{ \App\Models\SiteSetting::get('site_name', 'The Hanger') }}</title>
+    <title>@yield('title', 'Shop Online') - {{ \App\Models\SiteSetting::get('site_name', 'YourWish') }}</title>
 
     @if($siteFavicon = \App\Models\SiteSetting::get('site_favicon'))
         <link rel="icon" href="{{ asset('storage/' . $siteFavicon) }}">
+    @else
+        <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
+        <link rel="alternate icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
+        <link rel="apple-touch-icon" href="{{ asset('favicon.svg') }}">
     @endif
 
     <!-- Bootstrap 5 CSS & FontAwesome 6 -->
@@ -83,7 +87,7 @@
             opacity: 1;
         }
 
-        /* The Hanger Sticky Header */
+        /*  Sticky Header */
         .th-header {
             background-color: var(--th-white);
             border-bottom: 1px solid var(--th-gray-border);
@@ -186,7 +190,7 @@
             line-height: 1;
         }
 
-        /* The Hanger Buttons */
+        /*  Buttons */
         .btn-th-solid {
             background-color: var(--th-black);
             color: var(--th-white);
@@ -393,7 +397,7 @@
             color: var(--th-black);
         }
 
-        /* The Hanger Product Card */
+        /*  Product Card */
         .th-product-card {
             position: relative;
             background: var(--th-white);
@@ -796,7 +800,7 @@
             font-weight: 700;
         }
 
-        /* The Hanger Footer */
+        /*  Footer */
         .th-footer {
             background-color: var(--th-black);
             color: #a3a3a3;
@@ -867,15 +871,26 @@
         </div>
     </div>
 
-    <!-- 2. The Hanger Header Navigation -->
+    <!-- 2.  Header Navigation -->
     @include('frontend.layouts.header')
 
     <!-- 3. Main Body Content -->
     <main class="flex-grow-1">
+        @if(session('warning'))
+            <div class="container mt-3">
+                <div class="alert alert-warning alert-dismissible fade show rounded-0 d-flex align-items-center justify-content-between shadow-xs mb-3" role="alert">
+                    <div class="d-flex align-items-center">
+                        <i class="fa-solid fa-triangle-exclamation text-warning-emphasis me-2 fs-5"></i>
+                        <span class="small fw-semibold">{{ session('warning') }}</span>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            </div>
+        @endif
         @yield('content')
     </main>
 
-    <!-- 4. The Hanger Footer -->
+    <!-- 4.  Footer -->
     @include('frontend.layouts.footer')
 
     <!-- 5. Left Off-canvas Navigation Menu Drawer -->
@@ -1065,7 +1080,7 @@
         </div>
     </div>
 
-    <!-- 8. The Hanger Quick View Modal -->
+    <!-- 8.  Quick View Modal -->
     <div class="modal fade" id="quickViewModal" tabindex="-1" aria-labelledby="quickViewModalLabel" aria-hidden="true">
         <div class="modal-dialog modal-lg modal-dialog-centered">
             <div class="modal-content rounded-0 border-0 shadow-lg">

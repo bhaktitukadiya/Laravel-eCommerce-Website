@@ -21,7 +21,7 @@
 <body>
     <div class="container">
         <div class="header">
-            <h1>{{ \App\Models\SiteSetting::get('site_name', 'The Hanger') }}</h1>
+            <h1>{{ \App\Models\SiteSetting::get('site_name', 'YourWish Store') }}</h1>
             <p style="margin: 5px 0 0 0; color: #666; font-size: 14px;">Thank you for your order!</p>
         </div>
 
@@ -83,7 +83,7 @@
         </p>
 
         <div class="footer">
-            &copy; {{ date('Y') }} {{ \App\Models\SiteSetting::get('site_name', 'The Hanger') }}. All rights reserved.
+            &copy; {{ date('Y') }} {{ \App\Models\SiteSetting::get('site_name', 'YourWish Store') }}. All rights reserved.
         </div>
     </div>
 </body>

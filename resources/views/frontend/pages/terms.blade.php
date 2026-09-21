@@ -25,7 +25,7 @@
         <div class="col-lg-8">
             <div class="prose" style="line-height: 1.9; color: #444;">
 
-                <p class="lead text-secondary mb-5">Please read these Terms and Conditions carefully before using {{ \App\Models\SiteSetting::get('site_name', 'The Hanger') }}. By accessing or using our website, you agree to be bound by these terms.</p>
+                <p class="lead text-secondary mb-5">Please read these Terms and Conditions carefully before using {{ \App\Models\SiteSetting::get('site_name', 'YourWish') }}. By accessing or using our website, you agree to be bound by these terms.</p>
 
                 <h4 class="th-serif mb-3">1. Acceptance of Terms</h4>
                 <p>By accessing and using this website, you accept and agree to be bound by these Terms and Conditions and our Privacy Policy. If you do not agree to these terms, please do not use our website.</p>
@@ -49,10 +49,10 @@
                 <p>Our return and exchange policy allows returns within 14 days of delivery for unused, unwashed items in original packaging. Sale items and custom orders are non-returnable. Refunds will be processed within 5–7 business days of receiving the returned item. Please contact us via our <a href="{{ route('pages.contact') }}">Contact page</a> to initiate a return.</p>
 
                 <h4 class="th-serif mb-3 mt-5">8. Intellectual Property</h4>
-                <p>All content on this website, including text, images, logos, graphics, and software, is the property of {{ \App\Models\SiteSetting::get('site_name', 'The Hanger') }} and is protected by applicable copyright and trademark laws. You may not reproduce, distribute, or use any content without our prior written consent.</p>
+                <p>All content on this website, including text, images, logos, graphics, and software, is the property of {{ \App\Models\SiteSetting::get('site_name', 'YourWish') }} and is protected by applicable copyright and trademark laws. You may not reproduce, distribute, or use any content without our prior written consent.</p>
 
                 <h4 class="th-serif mb-3 mt-5">9. Limitation of Liability</h4>
-                <p>To the maximum extent permitted by law, {{ \App\Models\SiteSetting::get('site_name', 'The Hanger') }} shall not be liable for any indirect, incidental, special, or consequential damages arising out of or in connection with your use of this website or products purchased from us.</p>
+                <p>To the maximum extent permitted by law, {{ \App\Models\SiteSetting::get('site_name', 'YourWish') }} shall not be liable for any indirect, incidental, special, or consequential damages arising out of or in connection with your use of this website or products purchased from us.</p>
 
                 <h4 class="th-serif mb-3 mt-5">10. Governing Law</h4>
                 <p>These Terms and Conditions are governed by and construed in accordance with applicable local laws. Any disputes arising under these terms shall be subject to the exclusive jurisdiction of the courts in our registered jurisdiction.</p>
@@ -61,7 +61,7 @@
                 <p>We reserve the right to modify these Terms and Conditions at any time. Changes will be effective immediately upon posting to the website. Your continued use of the website after any changes constitutes your acceptance of the new terms.</p>
 
                 <h4 class="th-serif mb-3 mt-5">12. Contact Information</h4>
-                <p>If you have any questions about these Terms, please contact us at <a href="mailto:{{ \App\Models\SiteSetting::get('site_email', 'hello@thehanger.com') }}">{{ \App\Models\SiteSetting::get('site_email', 'hello@thehanger.com') }}</a> or visit our <a href="{{ route('pages.contact') }}">Contact page</a>.</p>
+                <p>If you have any questions about these Terms, please contact us at <a href="mailto:{{ \App\Models\SiteSetting::get('site_email', 'hello@yourwish.com') }}">{{ \App\Models\SiteSetting::get('site_email', 'hello@yourwish.com') }}</a> or visit our <a href="{{ route('pages.contact') }}">Contact page</a>.</p>
 
             </div>
         </div>

@@ -1,6 +1,6 @@
 @extends('frontend.layouts.master')
 
-@section('title', 'Order Confirmed #' . $order->order_number . ' - ' . \App\Models\SiteSetting::get('site_name', 'The Hanger'))
+@section('title', 'Order Confirmed #' . $order->order_number . ' - ' . \App\Models\SiteSetting::get('site_name', 'YourWish'))
 
 @section('content')
 <div class="container py-5" style="max-width: 680px;">

@@ -1,6 +1,6 @@
 @extends('frontend.layouts.master')
 
-@section('title', 'Pay for Order #' . $order->order_number . ' - ' . ($siteName ?? 'The Hanger'))
+@section('title', 'Pay for Order #' . $order->order_number . ' - ' . ($siteName ?? 'YourWish'))
 
 @section('content')
 <div class="container py-5">

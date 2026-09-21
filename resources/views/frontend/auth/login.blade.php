@@ -1,6 +1,6 @@
 @extends('frontend.layouts.master')
 
-@section('title', 'Sign In - ' . \App\Models\SiteSetting::get('site_name', 'The Hanger'))
+@section('title', 'Sign In - ' . \App\Models\SiteSetting::get('site_name', 'YourWish'))
 
 @section('content')
 <div class="container py-5 my-3" style="max-width: 520px;">

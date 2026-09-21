@@ -1,6 +1,6 @@
 @extends('frontend.layouts.master')
 
-@section('title', 'Modern Classic Luxury Apparel - ' . \App\Models\SiteSetting::get('site_name', 'The Hanger'))
+@section('title', 'Modern Classic Luxury Apparel - ' . \App\Models\SiteSetting::get('site_name', 'YourWish'))
 
 @section('content')
 <!-- 1. YOURWISH-Style Dynamic Hero Carousel Slider -->
@@ -569,7 +569,7 @@
     </div>
 </div>
 
-<!-- 3. Curated Tabbed Product Showcase (The Hanger Signature Section) -->
+<!-- 3. Curated Tabbed Product Showcase ( Signature Section) -->
 <section class="py-5" style="background-color: var(--th-gray-bg); border-top: 1px solid var(--th-gray-border); border-bottom: 1px solid var(--th-gray-border);">
     <div class="container">
         <div class="text-center mb-5">
@@ -653,7 +653,7 @@
     </div>
 </section>
 
-<!-- 4. Split Lookbook Editorial Story Banner (The Hanger Signature) -->
+<!-- 4. Split Lookbook Editorial Story Banner ( Signature) -->
 <section class="py-5 my-3">
     <div class="container">
         <div class="row align-items-center g-5">
@@ -689,7 +689,7 @@
     </div>
 </section>
 
-<!-- 5. The Hanger 4-Item Value Proposition Bar -->
+<!-- 5.  4-Item Value Proposition Bar -->
 <section class="py-5 border-top border-bottom" style="background-color: var(--th-white);">
     <div class="container">
         <div class="row g-4 text-center">

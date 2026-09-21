@@ -259,7 +259,7 @@
                         <h4 class="th-serif mb-2">Still need help?</h4>
                         <p class="text-secondary small mb-3">Our dedicated customer support team is ready to assist you Monday through Saturday.</p>
                         <div class="d-flex flex-column gap-2 small text-muted">
-                            <div><i class="fa fa-envelope me-2 text-dark"></i> {{ \App\Models\SiteSetting::get('site_email', 'concierge@thehanger.com') }}</div>
+                            <div><i class="fa fa-envelope me-2 text-dark"></i> {{ \App\Models\SiteSetting::get('site_email', 'concierge@yourwish.com') }}</div>
                             <div><i class="fa fa-phone me-2 text-dark"></i> {{ \App\Models\SiteSetting::get('site_phone', '+1 800 555-0199') }} (9:00 AM – 6:00 PM IST)</div>
                         </div>
                     </div>

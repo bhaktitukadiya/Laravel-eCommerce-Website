@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#111827" />
+      <stop offset="100%" stop-color="#1e293b" />
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f59e0b" />
+      <stop offset="100%" stop-color="#d97706" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Base Background -->
+  <rect width="64" height="64" rx="16" fill="url(#bgGrad)" />
+  <rect x="1" y="1" width="62" height="62" rx="15" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="1.5" />
+  
+  <!-- Bag Handle -->
+  <path d="M24 23 C 24 15, 40 15, 40 23" fill="none" stroke="url(#goldGrad)" stroke-width="3.5" stroke-linecap="round" />
+  
+  <!-- Bag Body -->
+  <path d="M16 23 L48 23 L45 49 C 44.8 51.2, 43 53, 40.5 53 L23.5 53 C 21 53, 19.2 51.2, 19 49 Z" fill="#ffffff" />
+  
+  <!-- Hanger / V Accent -->
+  <path d="M26 31 L32 38 L38 31" fill="none" stroke="#0f172a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M32 38 L32 45" fill="none" stroke="#0f172a" stroke-width="3" stroke-linecap="round" />
+  
+  <!-- Star Sparkle -->
+  <circle cx="44" cy="19" r="3.5" fill="url(#goldGrad)" />
+</svg>

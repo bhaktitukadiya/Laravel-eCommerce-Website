@@ -159,7 +159,7 @@
                         <!-- Merchant Name -->
                         <div class="mb-3">
                             <label for="upi_merchant_name" class="form-label small fw-bold text-uppercase text-muted">Merchant / Payee Name</label>
-                            <input type="text" name="upi_merchant_name" id="upi_merchant_name" class="form-control @error('upi_merchant_name') is-invalid @enderror" value="{{ old('upi_merchant_name', $merchantName) }}" placeholder="e.g. The Hanger Store">
+                            <input type="text" name="upi_merchant_name" id="upi_merchant_name" class="form-control @error('upi_merchant_name') is-invalid @enderror" value="{{ old('upi_merchant_name', $merchantName) }}" placeholder="e.g. YourWish Store">
                             <small class="text-muted">Displayed on customer's payment app.</small>
                             @error('upi_merchant_name')
                                 <div class="invalid-feedback">{{ $message }}</div>

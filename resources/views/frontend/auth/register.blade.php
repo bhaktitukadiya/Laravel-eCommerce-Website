@@ -1,6 +1,6 @@
 @extends('frontend.layouts.master')
 
-@section('title', 'Create Account - ' . \App\Models\SiteSetting::get('site_name', 'The Hanger'))
+@section('title', 'Create Account - ' . \App\Models\SiteSetting::get('site_name', 'YourWish'))
 
 @section('content')
 <div class="container py-5 my-3" style="max-width: 580px;">
@@ -14,7 +14,7 @@
     </div>
     <div class="p-4 p-md-5 border bg-white shadow-xs">
         <div class="text-center mb-4">
-            <span class="text-uppercase small fw-bold text-muted d-block mb-1" style="letter-spacing: 0.15em;">Join The Hanger</span>
+            <span class="text-uppercase small fw-bold text-muted d-block mb-1" style="letter-spacing: 0.15em;">Join YourWish</span>
             <h2 class="th-serif display-6 fw-bold text-dark mb-2">Create an Account</h2>
             <p class="text-muted small">Enjoy 10% off your first order, track delivery progress, and save your favorite items.</p>
         </div>

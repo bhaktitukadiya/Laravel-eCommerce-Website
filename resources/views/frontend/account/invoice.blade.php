@@ -333,7 +333,7 @@
                     <ul class="text-muted small ps-3 mb-0" style="font-size: 11px;">
                         <li>Goods sold are covered under 14 days return & exchange policy.</li>
                         <li>This is a computer generated invoice and requires no physical signature under IT Act 2000.</li>
-                        <li>Subject to Surat, Gujarat jurisdiction.</li>
+                        <li>Subject to Porbandar, Gujarat jurisdiction.</li>
                     </ul>
                 </div>
                 <div class="col-4 text-center">

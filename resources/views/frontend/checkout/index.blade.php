@@ -1,6 +1,6 @@
 @extends('frontend.layouts.master')
 
-@section('title', 'Secure Checkout - ' . \App\Models\SiteSetting::get('site_name', 'The Hanger'))
+@section('title', 'Secure Checkout - ' . \App\Models\SiteSetting::get('site_name', 'YourWish'))
 
 @section('content')
 <div class="container py-4">

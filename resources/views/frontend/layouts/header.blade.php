@@ -19,10 +19,10 @@
                 </nav>
             </div>
 
-            <!-- Center: The Hanger Brand Logo Wordmark -->
+            <!-- Center:  Brand Logo Wordmark -->
             <div class="text-center">
                 <a href="{{ url('/') }}" class="brand-logo-text">
-                    {{ \App\Models\SiteSetting::get('site_name', 'The Hanger') }}
+                    {{ \App\Models\SiteSetting::get('site_name', 'YourWish') }}
                 </a>
             </div>
 
@@ -63,7 +63,7 @@
                             <li class="dropdown-header font-weight-bold text-dark border-bottom pb-2 mb-1">
                                 <i class="fa fa-circle-user me-1 text-muted"></i> {{ Auth::user()->name }}
                             </li>
-                            @if(Auth::user()->hasAnyRole(['Admin', 'Manager', 'Staff']))
+                            @if(Auth::user()->hasAdminAccess())
                                 <li><a class="dropdown-item py-2" href="{{ route('dashboard') }}"><i class="fa fa-gauge-high me-2 text-dark"></i> Admin Panel</a></li>
                             @endif
                             <li><a class="dropdown-item py-2" href="{{ route('customer.dashboard') }}"><i class="fa fa-id-card me-2 text-dark"></i> Dashboard</a></li>

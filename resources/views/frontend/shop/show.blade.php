@@ -1,6 +1,6 @@
 @extends('frontend.layouts.master')
 
-@section('title', $product->name . ' - ' . \App\Models\SiteSetting::get('site_name', 'The Hanger'))
+@section('title', $product->name . ' - ' . \App\Models\SiteSetting::get('site_name', 'YourWish'))
 
 @section('content')
 <div class="container py-4">
@@ -218,7 +218,7 @@
                     <tbody>
                         <tr>
                             <th class="bg-light w-25 small text-uppercase">Brand</th>
-                            <td class="small">{{ $product->brand->name ?? 'The Hanger Edition' }}</td>
+                            <td class="small">{{ $product->brand->name ?? 'YourWish Edition' }}</td>
                         </tr>
                         <tr>
                             <th class="bg-light small text-uppercase">Category</th>

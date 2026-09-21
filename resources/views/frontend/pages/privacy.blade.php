@@ -24,7 +24,7 @@
     <div class="row justify-content-center">
         <div class="col-lg-8">
             <div class="prose" style="line-height: 1.9; color: #444;">
-                <p class="lead text-secondary mb-5">At {{ \App\Models\SiteSetting::get('site_name', 'The Hanger') }}, we value and respect your privacy. This Privacy Policy describes how your personal information is collected, used, and shared when you visit or make a purchase from our store.</p>
+                <p class="lead text-secondary mb-5">At {{ \App\Models\SiteSetting::get('site_name', 'YourWish') }}, we value and respect your privacy. This Privacy Policy describes how your personal information is collected, used, and shared when you visit or make a purchase from our store.</p>
 
                 <h4 class="th-serif mb-3">1. Information We Collect</h4>
                 <p>When you visit the site, we automatically collect certain device information, including web browser, IP address, time zone, and cookies installed on your device. Additionally, as you browse, we collect information about the web pages or products that you view. When you make a purchase or attempt to make a purchase, we collect details including your name, billing address, shipping address, email address, and phone number.</p>
@@ -39,7 +39,7 @@
                 <p>When you place an order through the site, we will maintain your order information for our records unless and until you ask us to delete this information. We implement appropriate technical and organizational measures to protect personal data from unauthorized access, loss, or misuse.</p>
 
                 <h4 class="th-serif mb-3 mt-5">5. Contact Us</h4>
-                <p>For more information about our privacy practices, if you have questions, or if you would like to make a complaint, please contact us by e-mail at <a href="mailto:{{ \App\Models\SiteSetting::get('site_email', 'hello@thehanger.com') }}">{{ \App\Models\SiteSetting::get('site_email', 'hello@thehanger.com') }}</a>.</p>
+                <p>For more information about our privacy practices, if you have questions, or if you would like to make a complaint, please contact us by e-mail at <a href="mailto:{{ \App\Models\SiteSetting::get('site_email', 'hello@yourwish.com') }}">{{ \App\Models\SiteSetting::get('site_email', 'hello@yourwish.com') }}</a>.</p>
             </div>
         </div>
     </div>

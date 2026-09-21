@@ -28,7 +28,7 @@ test('admin can view and update razorpay payment settings', function () {
         'razorpay_theme_color' => '#111827',
         'upi_qr_enabled'       => '1',
         'upi_id'               => 'merchant@upi',
-        'upi_merchant_name'    => 'The Hanger Store',
+        'upi_merchant_name'    => 'YourWish',
         'upi_instructions'     => 'Scan QR Code to pay.',
     ]);
 
@@ -59,13 +59,13 @@ test('order placed with razorpay redirects to razorpay checkout page', function 
 
     // Process checkout with razorpay
     $checkoutResponse = $this->actingAs($user)->post(route('checkout.process'), [
-        'shipping_name'    => 'Ramesh Patel',
+        'shipping_name'    => 'Ramesh',
         'shipping_email'   => 'ramesh@example.com',
         'shipping_phone'   => '9876543210',
         'shipping_address' => '456 Diamond Avenue',
-        'shipping_city'    => 'Surat',
+        'shipping_city'    => 'Porbandar',
         'shipping_state'   => 'Gujarat',
-        'shipping_zip'     => '395006',
+        'shipping_zip'     => '360575',
         'shipping_country' => 'India',
         'payment_method'   => 'razorpay',
     ]);
@@ -94,11 +94,11 @@ test('razorpay callback verifies payment and marks order as paid', function () {
         'payment_method'  => 'razorpay',
         'payment_status'  => 'pending',
         'order_status'    => 'pending',
-        'shipping_name'   => 'Ramesh Patel',
+        'shipping_name'   => 'Ramesh',
         'shipping_email'  => 'ramesh@example.com',
         'shipping_phone'  => '9876543210',
         'shipping_address'=> '456 Diamond Avenue',
-        'shipping_city'   => 'Surat',
+        'shipping_city'   => 'Porbandar',
     ]);
 
     $response = $this->actingAs($user)->post(route('payment.razorpay.callback', $order->id), [

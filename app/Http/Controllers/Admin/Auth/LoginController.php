@@ -16,8 +16,20 @@ class LoginController extends Controller
      */
     public function create(): View|RedirectResponse
     {
-        if (Auth::check() && Auth::user()->hasAnyRole(['Admin', 'Manager', 'Staff'])) {
-            return redirect()->route('dashboard');
+        if (Auth::check()) {
+            $user = Auth::user();
+            if ($user->hasAdminAccess()) {
+                return redirect()->route('dashboard');
+            }
+
+            $previous = url()->previous();
+            $target = ($previous && !str_contains($previous, '/admin') && $previous !== url()->current())
+                ? redirect()->to($previous)
+                : redirect()->route('home');
+
+            return $target
+                ->with('warning', 'You are not authorise to access')
+                ->with('error', 'You are not authorise to access');
         }
 
         return view('admin.auth.login');
@@ -28,19 +40,38 @@ class LoginController extends Controller
      */
     public function store(LoginRequest $request): RedirectResponse
     {
+        if (Auth::check()) {
+            $user = Auth::user();
+            if (!$user->hasAdminAccess()) {
+                $previous = url()->previous();
+                $target = ($previous && !str_contains($previous, '/admin') && $previous !== url()->current())
+                    ? redirect()->to($previous)
+                    : redirect()->route('home');
+
+                return $target
+                    ->with('warning', 'You are not authorise to access')
+                    ->with('error', 'You are not authorise to access');
+            }
+        }
+
         $request->authenticate();
 
         $user = Auth::user();
 
         // Ensure user is an Admin/Staff member
-        if (!$user->hasAnyRole(['Admin', 'Manager', 'Staff']) && !$user->can('dashboard.view')) {
+        if (!$user->hasAdminAccess()) {
             Auth::guard('web')->logout();
             $request->session()->invalidate();
             $request->session()->regenerateToken();
 
-            return back()->withErrors([
-                'email' => 'Access denied. Only authorized staff and administrators can access the Admin Panel.',
-            ])->onlyInput('email');
+            $previous = url()->previous();
+            $target = ($previous && !str_contains($previous, '/admin') && $previous !== url()->current())
+                ? redirect()->to($previous)
+                : redirect()->route('home');
+
+            return $target
+                ->with('warning', 'You are not authorise to access')
+                ->with('error', 'You are not authorise to access');
         }
 
         $request->session()->regenerate();

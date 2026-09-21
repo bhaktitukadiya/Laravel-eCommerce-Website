@@ -1,9 +1,9 @@
 @extends('frontend.layouts.master')
 
-@section('title', ($activeCategory->name ?? 'Shop Catalog') . ' - ' . \App\Models\SiteSetting::get('site_name', 'The Hanger'))
+@section('title', ($activeCategory->name ?? 'Shop Catalog') . ' - ' . \App\Models\SiteSetting::get('site_name', 'YourWish'))
 
 @section('content')
-<!-- 1. Category Hero Subheader (Matching The Hanger Category Banner) -->
+<!-- 1. Category Hero Subheader (Matching The YourWish Category Banner) -->
 <section class="th-category-hero">
     <div class="container">
         @php
@@ -53,7 +53,7 @@
             @endif
         </p>
 
-        <!-- Subcategory Navigation Pills (The Hanger Signature) -->
+        <!-- Subcategory Navigation Pills (The YourWish Signature) -->
         <div class="th-subcategory-nav">
             @if(isset($activeCategory) && $activeCategory)
                 <a href="{{ route('shop.index', ['category' => $activeCategory->id]) }}" class="th-subcat-pill {{ !request('subcategory') ? 'active' : '' }}">
@@ -209,7 +209,7 @@
         </div>
     </div>
 
-    <!-- 3. The Hanger Product Grid -->
+    <!-- 3. The YourWish Product Grid -->
     <div id="productGrid" class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-4 mb-4">
         @forelse($products as $product)
             @include('frontend.shop.partials.product_card', ['product' => $product])
@@ -255,7 +255,7 @@
     </div>
 </div>
 
-<!-- 5. The Hanger Left Slide-Out Offcanvas Filter Drawer -->
+<!-- 5. The YourWish Left Slide-Out Offcanvas Filter Drawer -->
 <div class="offcanvas offcanvas-start" tabindex="-1" id="filterDrawer" aria-labelledby="filterDrawerLabel">
     <div class="offcanvas-header">
         <h5 class="offcanvas-title" id="filterDrawerLabel">Filter Products</h5>

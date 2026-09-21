@@ -6,7 +6,7 @@
                 @if($sidebarFavicon = \App\Models\SiteSetting::get('site_favicon'))
                     <img src="{{ asset('storage/' . $sidebarFavicon) }}" style="width: 100%; height: 100%; object-fit: contain;">
                 @else
-                    <i class="fa fa-shopping-bag fs-5"></i>
+                    <img src="{{ asset('favicon.svg') }}" style="width: 100%; height: 100%; object-fit: contain;">
                 @endif
             </div>
             <div>

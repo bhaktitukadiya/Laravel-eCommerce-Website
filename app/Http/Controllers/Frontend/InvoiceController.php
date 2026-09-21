@@ -28,15 +28,15 @@ class InvoiceController extends Controller
 
         // 2. Company / Seller GST Information
         $seller = [
-            'name'          => SiteSetting::get('company_legal_name', SiteSetting::get('site_name', 'The Hanger Lifestyle Pvt. Ltd.')),
-            'trade_name'    => SiteSetting::get('site_name', 'The Hanger'),
+            'name'          => SiteSetting::get('company_legal_name', SiteSetting::get('site_name', 'YourWish Luxury Ecommerce Lifestyle')),
+            'trade_name'    => SiteSetting::get('site_name', 'YourWish'),
             'gstin'         => SiteSetting::get('company_gstin', '24AAACT1234F1Z5'),
             'pan'           => SiteSetting::get('company_pan', 'AAACT1234F'),
-            'address'       => SiteSetting::get('site_address', '100 Fashion Avenue, Ring Road'),
-            'city'          => SiteSetting::get('company_city', 'Surat'),
+            'address'       => SiteSetting::get('site_address', 'Bhod Patiya, Porbandar'),
+            'city'          => SiteSetting::get('company_city', 'Porbandar'),
             'state'         => SiteSetting::get('company_state', 'Gujarat'),
             'state_code'    => SiteSetting::get('company_state_code', '24'),
-            'email'         => SiteSetting::get('site_email', 'billing@thehanger.com'),
+            'email'         => SiteSetting::get('site_email', 'tukadiyabhakti233@gmail.com'),
             'phone'         => SiteSetting::get('site_phone', '+91 98765 43210'),
             'cin'           => SiteSetting::get('company_cin', 'U52100GJ2026PTC123456'),
         ];

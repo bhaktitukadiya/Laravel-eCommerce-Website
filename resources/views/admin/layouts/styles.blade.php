@@ -4,6 +4,10 @@
 
 @if($siteFavicon = \App\Models\SiteSetting::get('site_favicon'))
 <link rel="icon" href="{{ asset('storage/' . $siteFavicon) }}">
+@else
+<link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
+<link rel="alternate icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
+<link rel="apple-touch-icon" href="{{ asset('favicon.svg') }}">
 @endif
 
 <!-- CoreUI 5 CSS -->

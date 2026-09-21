@@ -25,4 +25,34 @@ return Application::configure(basePath: dirname(__DIR__))
         $exceptions->shouldRenderJsonWhen(
             fn (Request $request) => $request->is('api/*'),
         );
+
+        $exceptions->render(function (\Symfony\Component\HttpKernel\Exception\NotFoundHttpException $e, Request $request) {
+            if ($request->is('admin*')) {
+                if ($request->expectsJson()) {
+                    return response()->json(['message' => '404 - Admin page not found.'], 404);
+                }
+
+                if (auth()->check()) {
+                    $user = auth()->user();
+                    if ($user->hasAdminAccess()) {
+                        return redirect()->route('dashboard')
+                            ->with('warning', '404 - The requested admin page was not found.')
+                            ->with('error', '404 - The requested admin page was not found.');
+                    }
+
+                    $previous = url()->previous();
+                    $target = ($previous && !str_contains($previous, '/admin') && $previous !== url()->current())
+                        ? redirect()->to($previous)
+                        : redirect()->route('home');
+
+                    return $target
+                        ->with('warning', 'You are not authorise to access')
+                        ->with('error', 'You are not authorise to access');
+                }
+
+                return redirect()->route('admin.login')
+                    ->with('warning', '404 - Page not found. Please log in.')
+                    ->with('error', '404 - Page not found. Please log in.');
+            }
+        });
     })->create();

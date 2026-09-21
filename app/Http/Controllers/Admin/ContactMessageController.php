@@ -115,7 +115,7 @@ class ContactMessageController extends Controller
             'user_id'            => $admin?->id,
             'sender_type'        => 'admin',
             'sender_name'        => $admin ? $admin->name : 'Store Support Team',
-            'sender_email'       => $admin ? $admin->email : 'support@thehanger.com',
+            'sender_email'       => $admin ? $admin->email : 'support@yourwish.com',
             'message'            => $request->message,
             'attachment'         => $attachmentPath,
         ]);

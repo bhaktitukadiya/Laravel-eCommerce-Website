@@ -25,46 +25,21 @@ class AdminMiddleware
 
         $user = Auth::user();
 
-        // 2. Check if user possesses administrative roles or direct admin permissions
-        $hasAdminRole = false;
-
-        // A. Check Spatie roles
-        try {
-            if (method_exists($user, 'hasAnyRole')) {
-                $hasAdminRole = $user->hasAnyRole(['Admin', 'Manager', 'Staff', 'admin', 'Super Admin']);
-            }
-        } catch (\Throwable $e) {
-            $hasAdminRole = false;
-        }
-
-        // B. Check direct role string attribute or dashboard.view permission
-        if (!$hasAdminRole) {
-            $roleAttr = strtolower(trim($user->role ?? ''));
-            if (in_array($roleAttr, ['admin', 'manager', 'staff', 'superadmin', 'super_admin'])) {
-                $hasAdminRole = true;
-            }
-        }
-
-        // C. Check Spatie permission if role was not explicitly matched
-        if (!$hasAdminRole) {
-            try {
-                if (method_exists($user, 'can') && $user->can('dashboard.view')) {
-                    $hasAdminRole = true;
-                }
-            } catch (\Throwable $e) {
-                // Ignore
-            }
-        }
-
-        // 3. Deny access if user does NOT have any admin role
-        if (!$hasAdminRole) {
+        // 2. Check if user possesses administrative privileges
+        if (!$user->hasAdminAccess()) {
             if ($request->expectsJson()) {
-                return response()->json(['message' => 'Forbidden: You do not have permission to access the Admin Panel.'], 403);
+                return response()->json(['message' => 'Forbidden: You are not authorise to access.'], 403);
             }
 
-            // Redirect customer back to their customer dashboard with warning
-            return redirect()->route('customer.dashboard')
-                ->with('error', 'Access Denied: You do not have administrative privileges to access the Admin Panel.');
+            // Redirect customer back (or client home if no previous page) with warning
+            $previous = url()->previous();
+            $target = ($previous && !str_contains($previous, '/admin') && $previous !== url()->current())
+                ? redirect()->to($previous)
+                : redirect()->route('home');
+
+            return $target
+                ->with('warning', 'You are not authorise to access')
+                ->with('error', 'You are not authorise to access');
         }
 
         return $next($request);

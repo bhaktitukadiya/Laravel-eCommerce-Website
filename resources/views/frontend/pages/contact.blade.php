@@ -44,8 +44,8 @@
                 </div>
                 <div>
                     <div class="fw-semibold mb-1">Email Us</div>
-                    <a href="mailto:{{ \App\Models\SiteSetting::get('site_email', 'hello@thehanger.com') }}" class="small text-secondary">
-                        {{ \App\Models\SiteSetting::get('site_email', 'hello@thehanger.com') }}
+                    <a href="mailto:{{ \App\Models\SiteSetting::get('site_email', 'hello@yourwish.com') }}" class="small text-secondary">
+                        {{ \App\Models\SiteSetting::get('site_email', 'hello@yourwish.com') }}
                     </a>
                 </div>
             </div>

@@ -45,7 +45,7 @@ class RazorpayPaymentController extends Controller
         $keyId = config('services.razorpay.key') ?: SiteSetting::get('razorpay_key_id', env('RAZORPAY_KEY', 'rzp_test_YourRazorpayKey'));
         $currency = SiteSetting::get('razorpay_currency', 'INR');
         $themeColor = SiteSetting::get('razorpay_theme_color', '#111827');
-        $siteName = SiteSetting::get('site_name', 'The Hanger');
+        $siteName = SiteSetting::get('site_name', 'YourWish');
 
         // Amount in sub-units (paise for INR)
         $amountInPaise = (int) round($order->grand_total * 100);

@@ -14,7 +14,7 @@
         </div>
         <div class="text-center">
             <span class="text-uppercase small fw-bold text-muted d-block mb-2" style="letter-spacing: 0.2em;">Our Story</span>
-            <h1 class="th-serif display-4 mb-3">About The Hanger</h1>
+            <h1 class="th-serif display-4 mb-3">About YourWish</h1>
         <p class="lead text-secondary mx-auto" style="max-width: 600px;">
             Where modern luxury meets conscious craftsmanship. Every piece we offer is a story of heritage, quality, and timeless style.
         </p>
@@ -28,7 +28,7 @@
             <span class="text-uppercase small fw-bold text-muted d-block mb-2" style="letter-spacing: 0.15em;">Our Mission</span>
             <h2 class="th-serif mb-4">Crafting a New Standard of Luxury</h2>
             <p class="text-secondary mb-3" style="line-height: 1.9;">
-                Founded in 2020, The Hanger was born from a simple belief — that truly exceptional clothing should be both beautiful and responsible. We work only with certified artisans, sustainable fabric mills, and ethical supply chains to bring you garments built to last.
+                Founded in 2020, YourWish was born from a simple belief — that truly exceptional clothing should be both beautiful and responsible. We work only with certified artisans, sustainable fabric mills, and ethical supply chains to bring you garments built to last.
             </p>
             <p class="text-secondary mb-4" style="line-height: 1.9;">
                 Every piece in our collection is designed with a philosophy of "less but better" — fewer, more meaningful items that become the backbone of a timeless wardrobe.

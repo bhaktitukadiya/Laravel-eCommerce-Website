@@ -91,7 +91,7 @@
         <div class="row g-4 mb-5">
             <!-- Col 1: Store Brand Info -->
             <div class="col-lg-4 col-md-6">
-                <h6 class="text-white">{{ \App\Models\SiteSetting::get('site_name', 'The Hanger') }}</h6>
+                <h6 class="text-white">{{ \App\Models\SiteSetting::get('site_name', 'YourWish') }}</h6>
                 <p class="small mb-4" style="line-height: 1.7; color: #a3a3a3;">
                     A modern classic e-commerce experience offering thoughtfully curated apparel, footwear, and timeless accessories. High craftsmanship, sustainable production, and worldwide express delivery.
                 </p>
@@ -132,7 +132,7 @@
             <!-- Col 4: Contact & Payments -->
             <div class="col-lg-3 col-md-6">
                 <h6>Contact & Support</h6>
-                <div class="small mb-2 text-white-50"><i class="fa fa-envelope me-2"></i> {{ \App\Models\SiteSetting::get('site_email', 'concierge@thehanger.com') }}</div>
+                <div class="small mb-2 text-white-50"><i class="fa fa-envelope me-2"></i> {{ \App\Models\SiteSetting::get('site_email', 'concierge@yourwish.com') }}</div>
                 <div class="small mb-4 text-white-50"><i class="fa fa-phone me-2"></i> {{ \App\Models\SiteSetting::get('site_phone', '+1 800 555-0199') }}</div>
                 
                 <h6>Guaranteed Safe Checkout</h6>
@@ -148,10 +148,10 @@
 
         <div class="d-flex flex-column flex-md-row justify-content-between align-items-center small text-white-50">
             <div>
-                <strong>{{ \App\Models\SiteSetting::get('site_name', 'The Hanger') }}</strong> &copy; {{ date('Y') }}. All rights reserved.
+                <strong>{{ \App\Models\SiteSetting::get('site_name', 'YourWish') }}</strong> &copy; {{ date('Y') }}. All rights reserved.
             </div>
             <div class="mt-2 mt-md-0">
-                Powered by The Hanger Modern Classic Template.
+                Powered by YourWish Modern Classic Template.
             </div>
         </div>
     </div>
