@@ -95,7 +95,7 @@ Route::get('/register', [CustomerAuthController::class, 'showRegisterForm'])->na
 Route::post('/register', [CustomerAuthController::class, 'register'])->name('register.post');
 Route::post('/logout', [CustomerAuthController::class, 'logout'])->name('customer.logout');
 
-// Socialite OAuth Routes (Google & GitHub)
+// Socialite OAuth Routes (Google)
 Route::get('/auth/{provider}/redirect', [SocialAuthController::class, 'redirectToProvider'])->name('social.redirect');
 Route::get('/auth/{provider}/callback', [SocialAuthController::class, 'handleProviderCallback'])->name('social.callback');
 

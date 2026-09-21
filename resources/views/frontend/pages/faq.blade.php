@@ -231,12 +231,12 @@
                     <div class="accordion-item faq-item border-0 border-bottom border-dark border-opacity-10 rounded-0">
                         <h2 class="accordion-header">
                             <button class="accordion-button collapsed rounded-0 bg-white fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#faq11">
-                                Can I sign in with Google or GitHub?
+                                Can I sign in with Google?
                             </button>
                         </h2>
                         <div id="faq11" class="accordion-collapse collapse" data-bs-parent="#accordionAccount">
                             <div class="accordion-body text-secondary" style="line-height: 1.8;">
-                                Yes, we support instant 1-click authentication via <strong>Google</strong> and <strong>GitHub</strong> for secure, fast login.
+                                Yes, we support instant 1-click authentication via <strong>Google</strong> for secure, fast login.
                             </div>
                         </div>
                     </div>

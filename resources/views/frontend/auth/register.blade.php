@@ -24,9 +24,6 @@
             <a href="{{ route('social.redirect', 'google') }}" class="btn btn-outline-dark rounded-0 d-flex align-items-center justify-content-center gap-2 py-2 small fw-bold text-uppercase" style="letter-spacing: 0.08em; font-size: 0.75rem;">
                 <i class="fab fa-google"></i> Sign Up with Google
             </a>
-            <a href="{{ route('social.redirect', 'github') }}" class="btn btn-outline-dark rounded-0 d-flex align-items-center justify-content-center gap-2 py-2 small fw-bold text-uppercase" style="letter-spacing: 0.08em; font-size: 0.75rem;">
-                <i class="fab fa-github"></i> Sign Up with GitHub
-            </a>
         </div>
 
         <div class="d-flex align-items-center my-4 text-muted">

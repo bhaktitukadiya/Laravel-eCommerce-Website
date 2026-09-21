@@ -12,10 +12,10 @@ use Spatie\Permission\Models\Role;
 
 class SocialAuthController extends Controller
 {
-    protected array $allowedProviders = ['google', 'github'];
+    protected array $allowedProviders = ['google'];
 
     /**
-     * Redirect customer to the OAuth provider (Google/GitHub).
+     * Redirect customer to the OAuth provider (Google).
      */
     public function redirectToProvider(string $provider)
     {

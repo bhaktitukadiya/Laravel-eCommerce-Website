@@ -12,8 +12,8 @@
 | **Department** | Department of Computer Science & Information Technology |
 | **College / Institution** | **Dr. V. R. Godhaniya College of I.T, Porbandar** |
 | **Affiliated University** | **Bhakta Kavi Narsinh Mehta University (BKNMU)** |
-| **Project Guide** | **Prof. Parikshit Mehta** (Assistant Professor) |
-| **Developed By (Team)** | 1. **Badiyani Isha** (Lead Full Stack Developer)<br>2. **Lodhari Darshna** (Database & Security Systems Engineer) |
+| **Project Guide** | **Dr. Nirav Dattani** (Assistant Professor) |
+| **Developed By** | **Bhaktiben Laljibhai Tukadiya** (Lead Full Stack Developer & Systems Architect) |
 | **Technology Stack** | Laravel 12.x LTS, PHP 8.2+, MySQL 8.0, Razorpay SDK, Direct UPI QR Engine |
 
 ---
@@ -50,13 +50,13 @@
 ## 1. Certificate of Approval
 
 > **CERTIFICATE OF BONAFIDE WORK**  
-> This is to certify that the project report entitled **"YourWish (The Hanger) Luxury E-Commerce Platform"** is a bonafide record of work carried out by **Badiyani Isha** and **Lodhari Darshna**, students of **Bachelor of Computer Applications (BCA) - Semester VI** at **Dr. V. R. Godhaniya College of I.T, Porbandar**, affiliated with **Bhakta Kavi Narsinh Mehta University (BKNMU)**, during the academic year **2025–2026**.  
+> This is to certify that the project report entitled **"YourWish (The Hanger) Luxury E-Commerce Platform"** is a bonafide record of work carried out by **Bhaktiben Laljibhai Tukadiya**, student of **Bachelor of Computer Applications (BCA) - Semester VI** at **Dr. V. R. Godhaniya College of I.T, Porbandar**, affiliated with **Bhakta Kavi Narsinh Mehta University (BKNMU)**, during the academic year **2025–2026**.  
 > The project has been executed under our supervision and guidance in partial fulfillment of the requirements for the award of the Degree of Bachelor of Computer Applications.
 
 | Project Guide | Head of Department | External Examiner |
 | :---: | :---: | :---: |
 | ____________________ | ____________________ | ____________________ |
-| **Prof. Parikshit Mehta** | **Head of Department** | **External Examiner** |
+| **Dr. Nirav Dattani** | **Head of Department** | **External Examiner** |
 | Dr. V. R. Godhaniya College of I.T | Dept. of Computer Science | BKNMU University |
 
 ---
@@ -67,7 +67,7 @@
 The exponential growth of digital commerce requires modern software engineering solutions that provide high security, frictionless customer onboarding, fast checkout experiences, and strict adherence to tax regulations. **YourWish (The Hanger)** was engineered as a luxury lifestyle and fashion platform built on modern technologies: **Laravel 12 (PHP 8.2+)**, **MySQL 8.0**, **Tailwind CSS**, and **Blade**. It addresses critical industry challenges including high payment gateway commissions, review manipulation, and Indian GST tax compliance.
 
 ### Acknowledgement
-We express our deepest gratitude to our project guide, **Prof. Parikshit Mehta**, for his continuous mentorship, technical reviews, and inspiring guidance throughout the software development lifecycle. We are also grateful to the Management, Principal, and Faculty members of **Dr. V. R. Godhaniya College of I.T, Porbandar** and **Bhakta Kavi Narsinh Mehta University (BKNMU)** for providing the infrastructure and technical resources.
+I express my deepest gratitude to my project guide, **Dr. Nirav Dattani**, for his continuous mentorship, technical reviews, and inspiring guidance throughout the software development lifecycle. I am also grateful to the Management, Principal, and Faculty members of **Dr. V. R. Godhaniya College of I.T, Porbandar** and **Bhakta Kavi Narsinh Mehta University (BKNMU)** for providing the infrastructure and technical resources.
 
 ---
 
