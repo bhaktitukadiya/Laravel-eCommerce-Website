@@ -41,8 +41,11 @@
                         <!-- Avatar Upload Section -->
                         <div class="d-flex align-items-center gap-4 mb-4 pb-3 border-bottom">
                             <div>
-                                @if($user->avatar)
-                                    <img id="avatarPreview" src="{{ \Illuminate\Support\Str::startsWith($user->avatar, ['http://', 'https://']) ? $user->avatar : asset('storage/' . $user->avatar) }}" class="rounded-circle border shadow-sm" style="width: 80px; height: 80px; object-fit: cover;">
+                                @if($user->avatar_url)
+                                    <img id="avatarPreview" src="{{ $user->avatar_url }}" class="rounded-circle border shadow-sm" style="width: 80px; height: 80px; object-fit: cover;" onerror="this.classList.add('d-none'); document.getElementById('avatarFallback').classList.remove('d-none');">
+                                    <div id="avatarFallback" class="th-account-avatar m-0 d-none" style="width: 80px; height: 80px; font-size: 1.8rem;">
+                                        {{ strtoupper(substr($user->name, 0, 1)) }}
+                                    </div>
                                 @else
                                     <div id="avatarFallback" class="th-account-avatar m-0" style="width: 80px; height: 80px; font-size: 1.8rem;">
                                         {{ strtoupper(substr($user->name, 0, 1)) }}

@@ -12,7 +12,7 @@ use Illuminate\Http\Request;
 class ShopController extends Controller
 {
     /**
-     * Display product catalog with AJIO-style faceted filters.
+     * Display product catalog with YOURWISH-style faceted filters.
      */
     public function index(Request $request)
     {

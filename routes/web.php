@@ -59,6 +59,8 @@ Route::get('/product/{product}', [ShopController::class, 'show']);
 Route::get('/about', [PageController::class, 'about'])->name('pages.about');
 Route::get('/contact', [PageController::class, 'contact'])->name('pages.contact');
 Route::get('/presentation', fn () => response()->file(public_path('presentation.html')))->name('presentation');
+Route::get('/documentation', fn () => response()->file(public_path('documentation.html')))->name('documentation');
+Route::get('/project-report', fn () => response()->file(public_path('documentation.html')))->name('project-report');
 Route::post('/contact', [PageController::class, 'contactSubmit'])->name('pages.contact.submit');
 Route::get('/support', [PageController::class, 'contact'])->name('pages.support');
 Route::get('/faq', [PageController::class, 'faq'])->name('pages.faq');
@@ -141,7 +143,7 @@ Route::prefix('admin')->group(function () {
 });
 
 // ─── Admin Authenticated Routes ───────────────────────────────────────────────
-Route::middleware(['auth'])->prefix('admin')->group(function () {
+Route::middleware(['auth', 'admin'])->prefix('admin')->group(function () {
     Route::post('logout', [AdminLoginController::class, 'destroy'])->name('admin.logout');
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 

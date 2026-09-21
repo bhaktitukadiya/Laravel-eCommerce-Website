@@ -3,23 +3,23 @@
 @section('title', 'Modern Classic Luxury Apparel - ' . \App\Models\SiteSetting::get('site_name', 'The Hanger'))
 
 @section('content')
-<!-- 1. AJIO-Style Dynamic Hero Carousel Slider -->
+<!-- 1. YOURWISH-Style Dynamic Hero Carousel Slider -->
 <style>
-    .ajio-slider-container {
+    .yourwish-slider-container {
         position: relative;
         width: 100%;
         overflow: hidden;
         background-color: #111827;
         user-select: none;
     }
-    .ajio-slider-track {
+    .yourwish-slider-track {
         display: flex;
         flex-wrap: nowrap;
         transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
         width: 100%;
         will-change: transform;
     }
-    .ajio-slide-item {
+    .yourwish-slide-item {
         flex: 0 0 100%;
         width: 100%;
         min-width: 100%;
@@ -30,7 +30,7 @@
         align-items: center;
         overflow: hidden;
     }
-    .ajio-slide-bg {
+    .yourwish-slide-bg {
         position: absolute;
         top: 0;
         left: 0;
@@ -38,13 +38,13 @@
         height: 100%;
         z-index: 1;
     }
-    .ajio-slide-bg img {
+    .yourwish-slide-bg img {
         width: 100%;
         height: 100%;
         object-fit: cover;
         object-position: center;
     }
-    .ajio-slide-overlay-dark {
+    .yourwish-slide-overlay-dark {
         position: absolute;
         top: 0;
         left: 0;
@@ -52,7 +52,7 @@
         height: 100%;
         background: linear-gradient(90deg, rgba(17, 24, 39, 0.94) 0%, rgba(17, 24, 39, 0.75) 40%, rgba(17, 24, 39, 0.2) 75%, rgba(17, 24, 39, 0) 100%);
     }
-    .ajio-slide-overlay-light {
+    .yourwish-slide-overlay-light {
         position: absolute;
         top: 0;
         left: 0;
@@ -60,13 +60,13 @@
         height: 100%;
         background: linear-gradient(90deg, rgba(255, 255, 255, 0.98) 0%, rgba(255, 255, 255, 0.9) 35%, rgba(255, 255, 255, 0.4) 65%, rgba(255, 255, 255, 0) 100%);
     }
-    .ajio-slide-content {
+    .yourwish-slide-content {
         position: relative;
         z-index: 5;
         padding-top: 80px;
         padding-bottom: 80px;
     }
-    .ajio-badge-pill {
+    .yourwish-badge-pill {
         background-color: rgba(17, 24, 39, 0.85);
         color: #ffffff;
         border: 1px solid rgba(255, 255, 255, 0.3);
@@ -82,7 +82,7 @@
         gap: 6px;
         box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
     }
-    .ajio-badge-pill-dark {
+    .yourwish-badge-pill-dark {
         background-color: #111827;
         color: #ffffff;
         border: 1px solid #111827;
@@ -97,7 +97,7 @@
         gap: 6px;
         box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
     }
-    .ajio-slide-title {
+    .yourwish-slide-title {
         font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
         font-weight: 700;
         font-size: clamp(2.4rem, 5.5vw, 4.2rem);
@@ -107,7 +107,7 @@
         line-height: 1.06;
         text-shadow: 0 4px 24px rgba(0,0,0,0.5);
     }
-    .ajio-slide-subtitle {
+    .yourwish-slide-subtitle {
         font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
         font-weight: 600;
         font-size: clamp(0.95rem, 1.8vw, 1.2rem);
@@ -116,14 +116,14 @@
         text-transform: uppercase;
         text-shadow: 0 2px 10px rgba(0,0,0,0.4);
     }
-    .ajio-slide-desc-dark {
+    .yourwish-slide-desc-dark {
         color: #1f2937 !important;
         font-weight: 500;
         font-size: 0.95rem;
         line-height: 1.6;
         text-shadow: none;
     }
-    .ajio-btn-primary {
+    .yourwish-btn-primary {
         background: #111827;
         color: #ffffff !important;
         border: 1.5px solid #111827;
@@ -140,14 +140,14 @@
         transition: all 0.25s ease;
         text-decoration: none;
     }
-    .ajio-btn-primary:hover {
+    .yourwish-btn-primary:hover {
         background: #000000;
         border-color: #000000;
         color: #ffffff !important;
         transform: translateY(-2px);
         box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
     }
-    .ajio-btn-secondary-dark {
+    .yourwish-btn-secondary-dark {
         background: transparent !important;
         color: #111827 !important;
         border: 1.5px solid #111827 !important;
@@ -163,12 +163,12 @@
         transition: all 0.25s ease;
         text-decoration: none;
     }
-    .ajio-btn-secondary-dark:hover {
+    .yourwish-btn-secondary-dark:hover {
         background: #111827 !important;
         color: #ffffff !important;
         transform: translateY(-2px);
     }
-    .ajio-btn-secondary-light {
+    .yourwish-btn-secondary-light {
         background: rgba(255, 255, 255, 0.12) !important;
         backdrop-filter: blur(10px);
         color: #ffffff !important;
@@ -185,12 +185,12 @@
         transition: all 0.25s ease;
         text-decoration: none;
     }
-    .ajio-btn-secondary-light:hover {
+    .yourwish-btn-secondary-light:hover {
         background: rgba(255, 255, 255, 0.3) !important;
         border-color: #ffffff !important;
         transform: translateY(-2px);
     }
-    .ajio-nav-btn {
+    .yourwish-nav-btn {
         position: absolute;
         top: 50%;
         transform: translateY(-50%);
@@ -210,14 +210,14 @@
         color: #ffffff;
         font-size: 0.95rem;
     }
-    .ajio-nav-btn:hover {
+    .yourwish-nav-btn:hover {
         background-color: rgba(0, 0, 0, 0.78);
         color: #ffffff;
         transform: translateY(-50%) scale(1.1);
     }
-    .ajio-nav-prev { left: 24px; }
-    .ajio-nav-next { right: 24px; }
-    .ajio-dots-wrapper {
+    .yourwish-nav-prev { left: 24px; }
+    .yourwish-nav-next { right: 24px; }
+    .yourwish-dots-wrapper {
         position: absolute;
         bottom: 22px;
         left: 50%;
@@ -227,7 +227,7 @@
         align-items: center;
         gap: 8px;
     }
-    .ajio-dot-pill {
+    .yourwish-dot-pill {
         width: 8px;
         height: 8px;
         border-radius: 50%;
@@ -238,7 +238,7 @@
         padding: 0;
         transition: all 0.3s ease;
     }
-    .ajio-dot-pill.active {
+    .yourwish-dot-pill.active {
         background-color: #111827;
         width: 28px;
         border-radius: 4px;
@@ -246,14 +246,14 @@
     }
 
     /* Bank Offer & Coupon Strip */
-    .ajio-bank-offer-strip {
+    .yourwish-bank-offer-strip {
         background: linear-gradient(90deg, #fffbeb 0%, #fef3c7 100%);
         border-top: 1px solid #fef3c7;
         border-bottom: 1px solid #fde68a;
         padding: 14px 0;
         font-size: 0.88rem;
     }
-    .ajio-offer-tag {
+    .yourwish-offer-tag {
         background-color: #92400e;
         color: #ffffff;
         font-weight: 800;
@@ -263,11 +263,11 @@
         letter-spacing: 0.06em;
         text-transform: uppercase;
     }
-    .ajio-offer-text {
+    .yourwish-offer-text {
         color: #78350f;
         font-weight: 500;
     }
-    .ajio-coupon-btn {
+    .yourwish-coupon-btn {
         background-color: #ffffff;
         border: 1px dashed #d97706;
         color: #b45309;
@@ -282,22 +282,22 @@
         gap: 6px;
         transition: all 0.2s ease;
     }
-    .ajio-coupon-btn:hover {
+    .yourwish-coupon-btn:hover {
         background-color: #fef3c7;
         border-color: #b45309;
     }
 
     @media (max-width: 767.98px) {
-        .ajio-slide-item { min-height: 440px; }
-        .ajio-nav-btn { width: 38px; height: 38px; font-size: 0.85rem; }
-        .ajio-nav-prev { left: 10px; }
-        .ajio-nav-next { right: 10px; }
-        .ajio-slide-content { padding-top: 40px; padding-bottom: 60px; }
+        .yourwish-slide-item { min-height: 440px; }
+        .yourwish-nav-btn { width: 38px; height: 38px; font-size: 0.85rem; }
+        .yourwish-nav-prev { left: 10px; }
+        .yourwish-nav-next { right: 10px; }
+        .yourwish-slide-content { padding-top: 40px; padding-bottom: 60px; }
     }
 </style>
 
-<div class="ajio-slider-container" id="ajioHeroSlider">
-    <div class="ajio-slider-track" id="ajioSliderTrack">
+<div class="yourwish-slider-container" id="yourwishHeroSlider">
+    <div class="yourwish-slider-track" id="yourwishSliderTrack">
         @forelse($sliders ?? [] as $idx => $slide)
             @php
                 $isDarkText = ($slide->text_color === 'dark');
@@ -308,56 +308,56 @@
                     default => 'col-lg-8 text-start',
                 };
             @endphp
-            <div class="ajio-slide-item" data-slide-index="{{ $idx }}">
+            <div class="yourwish-slide-item" data-slide-index="{{ $idx }}">
                 <!-- Background Image & Gradient Overlay -->
-                <div class="ajio-slide-bg">
+                <div class="yourwish-slide-bg">
                     <picture>
                         @if($slide->mobile_image_url)
                             <source media="(max-width: 767.98px)" srcset="{{ $slide->mobile_image_url }}">
                         @endif
                         <img src="{{ $slide->image_url }}" alt="{{ $slide->title }}">
                     </picture>
-                    <div class="{{ $isDarkText ? 'ajio-slide-overlay-light' : 'ajio-slide-overlay-dark' }}" style="pointer-events: none;"></div>
+                    <div class="{{ $isDarkText ? 'yourwish-slide-overlay-light' : 'yourwish-slide-overlay-dark' }}" style="pointer-events: none;"></div>
                 </div>
 
                 <!-- Slide Content Typography -->
-                <div class="container ajio-slide-content">
+                <div class="container yourwish-slide-content">
                     <div class="row align-items-center">
                         <div class="{{ $colClass }}">
                             @if($slide->badge)
                                 <div class="mb-3">
-                                    <span class="{{ $isDarkText ? 'ajio-badge-pill-dark' : 'ajio-badge-pill' }}">
+                                    <span class="{{ $isDarkText ? 'yourwish-badge-pill-dark' : 'yourwish-badge-pill' }}">
                                         <i class="fa-solid fa-bolt"></i> {{ $slide->badge }}
                                     </span>
                                 </div>
                             @endif
 
-                            <h1 class="ajio-slide-title mb-3 {{ $isDarkText ? 'text-dark' : 'text-white' }}" style="{{ $isDarkText ? 'color: #111827 !important; text-shadow: none;' : '' }}">
+                            <h1 class="yourwish-slide-title mb-3 {{ $isDarkText ? 'text-dark' : 'text-white' }}" style="{{ $isDarkText ? 'color: #111827 !important; text-shadow: none;' : '' }}">
                                 {!! nl2br(e($slide->title)) !!}
                             </h1>
 
                             @if($slide->subtitle)
-                                <p class="ajio-slide-subtitle mb-3 {{ $isDarkText ? 'text-dark' : 'text-light' }}" style="{{ $isDarkText ? 'color: #1f2937 !important; text-shadow: none;' : '' }}">
+                                <p class="yourwish-slide-subtitle mb-3 {{ $isDarkText ? 'text-dark' : 'text-light' }}" style="{{ $isDarkText ? 'color: #1f2937 !important; text-shadow: none;' : '' }}">
                                     {{ $slide->subtitle }}
                                 </p>
                             @endif
 
                             @if($slide->description)
-                                <p class="mb-4 {{ $isDarkText ? 'ajio-slide-desc-dark' : 'text-white-50' }}" style="max-width: 540px; line-height: 1.6; {{ $textAlign === 'center' ? 'margin-left: auto; margin-right: auto;' : ($textAlign === 'right' ? 'margin-left: auto;' : '') }}">
+                                <p class="mb-4 {{ $isDarkText ? 'yourwish-slide-desc-dark' : 'text-white-50' }}" style="max-width: 540px; line-height: 1.6; {{ $textAlign === 'center' ? 'margin-left: auto; margin-right: auto;' : ($textAlign === 'right' ? 'margin-left: auto;' : '') }}">
                                     {{ $slide->description }}
                                 </p>
                             @endif
 
                             <div class="d-flex flex-wrap gap-3 mt-4 {{ $textAlign === 'center' ? 'justify-content-center' : ($textAlign === 'right' ? 'justify-content-end' : '') }}">
                                 @if($slide->btn_text)
-                                    <a href="{{ $slide->primary_button_url }}" class="ajio-btn-primary">
+                                    <a href="{{ $slide->primary_button_url }}" class="yourwish-btn-primary">
                                         <span>{{ $slide->btn_text }}</span>
                                         <i class="fa-solid fa-arrow-right"></i>
                                     </a>
                                 @endif
 
                                 @if($slide->btn_text_2)
-                                    <a href="{{ $slide->secondary_button_url }}" class="{{ $isDarkText ? 'ajio-btn-secondary-dark' : 'ajio-btn-secondary-light' }}">
+                                    <a href="{{ $slide->secondary_button_url }}" class="{{ $isDarkText ? 'yourwish-btn-secondary-dark' : 'yourwish-btn-secondary-light' }}">
                                         <span>{{ $slide->btn_text_2 }}</span>
                                     </a>
                                 @endif
@@ -367,17 +367,17 @@
                 </div>
             </div>
         @empty
-            <div class="ajio-slide-item">
-                <div class="container ajio-slide-content py-5">
+            <div class="yourwish-slide-item">
+                <div class="container yourwish-slide-content py-5">
                     <div class="row align-items-center g-5">
                         <div class="col-lg-8 text-start">
-                            <span class="ajio-badge-pill mb-3">
+                            <span class="yourwish-badge-pill mb-3">
                                 <i class="fa-solid fa-bolt"></i> FOOTWEAR FEST
                             </span>
-                            <h1 class="ajio-slide-title mb-4">AJIO SNEAKERS & FOOTWEAR EDIT</h1>
-                            <p class="ajio-slide-subtitle mb-4">NIKE, ADIDAS, PUMA, SKECHERS | MIN. 40% OFF</p>
+                            <h1 class="yourwish-slide-title mb-4">YOURWISH SNEAKERS & FOOTWEAR EDIT</h1>
+                            <p class="yourwish-slide-subtitle mb-4">NIKE, ADIDAS, PUMA, SKECHERS | MIN. 40% OFF</p>
                             <div class="d-flex flex-wrap gap-3 mt-4">
-                                <a href="{{ route('shop.index') }}" class="ajio-btn-primary">
+                                <a href="{{ route('shop.index') }}" class="yourwish-btn-primary">
                                     <span>SHOP FOOTWEAR</span>
                                     <i class="fa-solid fa-arrow-right"></i>
                                 </a>
@@ -391,17 +391,17 @@
 
     @if(isset($sliders) && $sliders->count() > 1)
         <!-- Previous / Next Navigation Arrows -->
-        <button class="ajio-nav-btn ajio-nav-prev" id="ajioPrevBtn" onclick="window.ajioPrev && window.ajioPrev()" type="button" aria-label="Previous Slide">
+        <button class="yourwish-nav-btn yourwish-nav-prev" id="yourwishPrevBtn" onclick="window.yourwishPrev && window.yourwishPrev()" type="button" aria-label="Previous Slide">
             <i class="fa-solid fa-chevron-left"></i>
         </button>
-        <button class="ajio-nav-btn ajio-nav-next" id="ajioNextBtn" onclick="window.ajioNext && window.ajioNext()" type="button" aria-label="Next Slide">
+        <button class="yourwish-nav-btn yourwish-nav-next" id="yourwishNextBtn" onclick="window.yourwishNext && window.yourwishNext()" type="button" aria-label="Next Slide">
             <i class="fa-solid fa-chevron-right"></i>
         </button>
 
         <!-- Indicators -->
-        <div class="ajio-dots-wrapper" id="ajioDotsWrapper">
+        <div class="yourwish-dots-wrapper" id="yourwishDotsWrapper">
             @foreach($sliders as $idx => $slide)
-                <button type="button" class="ajio-dot-pill {{ $idx === 0 ? 'active' : '' }}" onclick="window.ajioGoTo && window.ajioGoTo({{ $idx }})" data-slide-index="{{ $idx }}" aria-label="Go to Slide {{ $idx + 1 }}"></button>
+                <button type="button" class="yourwish-dot-pill {{ $idx === 0 ? 'active' : '' }}" onclick="window.yourwishGoTo && window.yourwishGoTo({{ $idx }})" data-slide-index="{{ $idx }}" aria-label="Go to Slide {{ $idx + 1 }}"></button>
             @endforeach
         </div>
     @endif
@@ -448,10 +448,10 @@
         const slideInterval = 5000;
 
         function getElements() {
-            const slider = document.getElementById('ajioHeroSlider');
-            const track = document.getElementById('ajioSliderTrack');
-            const slides = track ? track.querySelectorAll('.ajio-slide-item') : [];
-            const dots = document.querySelectorAll('.ajio-dot-pill');
+            const slider = document.getElementById('yourwishHeroSlider');
+            const track = document.getElementById('yourwishSliderTrack');
+            const slides = track ? track.querySelectorAll('.yourwish-slide-item') : [];
+            const dots = document.querySelectorAll('.yourwish-dot-pill');
             return { slider, track, slides, dots, total: slides.length };
         }
 
@@ -483,17 +483,17 @@
         }
 
         // Global functions for buttons
-        window.ajioNext = function() {
+        window.yourwishNext = function() {
             updateSlide(currentIndex + 1);
             startAutoplay();
         };
 
-        window.ajioPrev = function() {
+        window.yourwishPrev = function() {
             updateSlide(currentIndex - 1);
             startAutoplay();
         };
 
-        window.ajioGoTo = function(idx) {
+        window.yourwishGoTo = function(idx) {
             updateSlide(idx);
             startAutoplay();
         };
@@ -522,8 +522,8 @@
             slider.addEventListener('touchend', function() {
                 const diff = startX - currentX;
                 if (Math.abs(diff) > 40) {
-                    if (diff > 0) window.ajioNext();
-                    else window.ajioPrev();
+                    if (diff > 0) window.yourwishNext();
+                    else window.yourwishPrev();
                 }
                 startAutoplay();
             });

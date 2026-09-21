@@ -61,3 +61,26 @@ test('admin logout redirects directly to admin login page', function () {
     $response->assertRedirect(route('admin.login'));
     $this->assertGuest();
 });
+
+test('logged in customer cannot access admin dashboard or any admin pages', function () {
+    $customerRole = Role::firstOrCreate(['name' => 'Customer']);
+    $customer = User::factory()->create();
+    $customer->assignRole($customerRole);
+
+    $response = $this->actingAs($customer)->get(route('dashboard'));
+
+    $response->assertRedirect(route('customer.dashboard'));
+    $response->assertSessionHas('error');
+});
+
+test('user without any role assigned cannot access admin dashboard or any admin pages', function () {
+    $userWithoutRole = User::factory()->create([
+        'role' => null,
+    ]);
+
+    $response = $this->actingAs($userWithoutRole)->get(route('dashboard'));
+
+    $response->assertRedirect(route('customer.dashboard'));
+    $response->assertSessionHas('error');
+});
+

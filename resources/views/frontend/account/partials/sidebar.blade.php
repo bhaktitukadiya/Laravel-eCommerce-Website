@@ -1,10 +1,13 @@
 <!-- Customer Account Sidebar Partial -->
 <div class="card th-account-card border-0 shadow-sm rounded-3 overflow-hidden">
     <div class="card-body text-center p-4 bg-light">
-        @if(Auth::user()->avatar)
-            <img src="{{ Auth::user()->avatar }}" class="rounded-circle border mb-3" style="width: 72px; height: 72px; object-fit: cover;">
+        @if(Auth::user()->avatar_url)
+            <img src="{{ Auth::user()->avatar_url }}" alt="{{ Auth::user()->name }}" class="rounded-circle border mb-3 shadow-xs" style="width: 72px; height: 72px; object-fit: cover;" onerror="this.style.display='none'; document.getElementById('sidebarFallbackAvatar').classList.remove('d-none');">
+            <div id="sidebarFallbackAvatar" class="th-account-avatar d-none mb-3">
+                {{ strtoupper(substr(Auth::user()->name, 0, 1)) }}
+            </div>
         @else
-            <div class="th-account-avatar">
+            <div class="th-account-avatar mb-3">
                 {{ strtoupper(substr(Auth::user()->name, 0, 1)) }}
             </div>
         @endif

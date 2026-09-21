@@ -33,7 +33,7 @@ class SliderSeeder extends Seeder
 
         Slider::create([
             'badge'         => 'FOOTWEAR FEST',
-            'title'         => "AJIO SNEAKERS &\nFOOTWEAR EDIT",
+            'title'         => "YOURWISH SNEAKERS &\nFOOTWEAR EDIT",
             'subtitle'      => 'NIKE, ADIDAS, PUMA, SKECHERS | MIN. 40% OFF',
             'description'   => 'Step up your sneaker game with the freshest drops, running essentials, and luxury lifestyle footwear.',
             'image'         => 'https://images.unsplash.com/photo-1556906781-9a412961c28c?auto=format&fit=crop&w=1920&q=80',
@@ -50,7 +50,7 @@ class SliderSeeder extends Seeder
 
         Slider::create([
             'badge'         => 'TRENDING NOW',
-            'title'         => "AJIO WOMEN\nTRENDING EDIT",
+            'title'         => "YOURWISH WOMEN\nTRENDING EDIT",
             'subtitle'      => 'WESTERN WEAR, DRESSES & TOPS | 50% - 80% OFF',
             'description'   => 'Statement silhouettes, elevated everyday essentials, and evening couture curated from top international brands.',
             'image'         => 'https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1920&q=80',
@@ -66,7 +66,7 @@ class SliderSeeder extends Seeder
         ]);
 
         Slider::create([
-            'badge'         => 'AJIOLUXE EXCLUSIVE',
+            'badge'         => 'YOURWISHLUXE EXCLUSIVE',
             'title'         => "PREMIUM LUXURY\nMEN & WOMEN EDIT",
             'subtitle'      => 'LUXURY APPAREL, TIMEPIECES & ACCESSORIES',
             'description'   => 'Experience effortless sophistication crafted with certified luxury fabrics, structured cotton, and Italian leather.',

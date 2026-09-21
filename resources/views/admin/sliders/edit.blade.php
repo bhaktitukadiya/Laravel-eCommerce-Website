@@ -125,7 +125,7 @@
                         <div class="col-md-4">
                             <label class="form-label fw-semibold small">Text Alignment <span class="text-danger">*</span></label>
                             <select name="text_position" class="form-select @error('text_position') is-invalid @enderror" required>
-                                <option value="left" {{ old('text_position', $slider->text_position) === 'left' ? 'selected' : '' }}>Left Aligned (AJIO Classic)</option>
+                                <option value="left" {{ old('text_position', $slider->text_position) === 'left' ? 'selected' : '' }}>Left Aligned (YOURWISH Classic)</option>
                                 <option value="center" {{ old('text_position', $slider->text_position) === 'center' ? 'selected' : '' }}>Center Aligned</option>
                                 <option value="right" {{ old('text_position', $slider->text_position) === 'right' ? 'selected' : '' }}>Right Aligned</option>
                             </select>

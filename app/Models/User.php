@@ -73,4 +73,23 @@ class User extends Authenticatable
                   ->whereIn('order_status', ['delivered', 'processing', 'shipped']);
         })->where('product_id', $productId)->exists();
     }
+    /**
+     * Get avatar image URL with fallback to null.
+     */
+    public function getAvatarUrlAttribute(): ?string
+    {
+        if (empty($this->avatar)) {
+            return null;
+        }
+
+        if (\Illuminate\Support\Str::startsWith($this->avatar, ['http://', 'https://'])) {
+            return $this->avatar;
+        }
+
+        if (\Illuminate\Support\Str::startsWith($this->avatar, 'storage/')) {
+            return asset($this->avatar);
+        }
+
+        return asset('storage/' . $this->avatar);
+    }
 }
