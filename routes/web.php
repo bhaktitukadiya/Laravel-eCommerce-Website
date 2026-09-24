@@ -167,10 +167,10 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->group(function () {
     Route::patch('customers/{customer}/toggle-status', [AdminCustomerController::class, 'toggleStatus'])->name('admin.customers.toggle-status');
     Route::resource('reviews', AdminReviewController::class)->only(['index', 'show', 'destroy'])->names('admin.reviews');
     Route::get('settings/payment', [PaymentSettingController::class, 'index'])->name('admin.settings.payment');
-    Route::get('settings/payment', [PaymentSettingController::class, 'index'])->name('admin.settings.payment.index');
+    Route::get('settings/payment/index', [PaymentSettingController::class, 'index'])->name('admin.settings.payment.index');
     Route::post('settings/payment', [PaymentSettingController::class, 'update'])->name('admin.settings.payment.update');
     Route::get('settings/general', [GeneralSettingController::class, 'index'])->name('admin.settings.general');
-    Route::get('settings/general', [GeneralSettingController::class, 'index'])->name('admin.settings.general.index');
+    Route::get('settings/general/index', [GeneralSettingController::class, 'index'])->name('admin.settings.general.index');
     Route::post('settings/general', [GeneralSettingController::class, 'update'])->name('admin.settings.general.update');
 
     // Contact Messages & Customer Support Conversations

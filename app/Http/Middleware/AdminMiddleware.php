@@ -31,13 +31,7 @@ class AdminMiddleware
                 return response()->json(['message' => 'Forbidden: You are not authorise to access.'], 403);
             }
 
-            // Redirect customer back (or client home if no previous page) with warning
-            $previous = url()->previous();
-            $target = ($previous && !str_contains($previous, '/admin') && $previous !== url()->current())
-                ? redirect()->to($previous)
-                : redirect()->route('home');
-
-            return $target
+            return redirect()->route('customer.dashboard')
                 ->with('warning', 'You are not authorise to access')
                 ->with('error', 'You are not authorise to access');
         }

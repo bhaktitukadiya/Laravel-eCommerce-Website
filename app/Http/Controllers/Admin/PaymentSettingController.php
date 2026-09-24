@@ -46,31 +46,49 @@ class PaymentSettingController extends Controller
     {
         $request->validate([
             // Razorpay Validation
-            'razorpay_status'     => 'required|in:0,1',
+            'razorpay_status'     => 'nullable|in:0,1',
             'razorpay_key_id'     => 'nullable|string|max:255',
             'razorpay_key_secret' => 'nullable|string|max:255',
-            'razorpay_currency'   => 'required|string|max:10',
+            'razorpay_currency'   => 'nullable|string|max:10',
             'razorpay_theme_color'=> 'nullable|string|max:20',
 
             // UPI Validation
             'upi_id'              => 'nullable|string|max:100',
             'upi_merchant_name'   => 'nullable|string|max:100',
             'upi_instructions'    => 'nullable|string',
-            'upi_qr_enabled'      => 'required|in:0,1',
+            'upi_qr_enabled'      => 'nullable|in:0,1',
         ]);
 
         // Save Razorpay Settings
-        SiteSetting::set('razorpay_status', $request->razorpay_status);
-        SiteSetting::set('razorpay_key_id', trim($request->razorpay_key_id ?? ''));
-        SiteSetting::set('razorpay_key_secret', trim($request->razorpay_key_secret ?? ''));
-        SiteSetting::set('razorpay_currency', strtoupper(trim($request->razorpay_currency ?? 'INR')));
-        SiteSetting::set('razorpay_theme_color', trim($request->razorpay_theme_color ?? '#111827'));
+        if ($request->has('razorpay_status')) {
+            SiteSetting::set('razorpay_status', $request->razorpay_status);
+        }
+        if ($request->has('razorpay_key_id')) {
+            SiteSetting::set('razorpay_key_id', trim($request->razorpay_key_id ?? ''));
+        }
+        if ($request->has('razorpay_key_secret')) {
+            SiteSetting::set('razorpay_key_secret', trim($request->razorpay_key_secret ?? ''));
+        }
+        if ($request->has('razorpay_currency')) {
+            SiteSetting::set('razorpay_currency', strtoupper(trim($request->razorpay_currency ?? 'INR')));
+        }
+        if ($request->has('razorpay_theme_color')) {
+            SiteSetting::set('razorpay_theme_color', trim($request->razorpay_theme_color ?? '#111827'));
+        }
 
         // Save UPI Settings
-        SiteSetting::set('upi_id', trim($request->upi_id ?? ''));
-        SiteSetting::set('upi_merchant_name', trim($request->upi_merchant_name ?? ''));
-        SiteSetting::set('upi_instructions', trim($request->upi_instructions ?? ''));
-        SiteSetting::set('upi_qr_enabled', $request->upi_qr_enabled);
+        if ($request->has('upi_id')) {
+            SiteSetting::set('upi_id', trim($request->upi_id ?? ''));
+        }
+        if ($request->has('upi_merchant_name')) {
+            SiteSetting::set('upi_merchant_name', trim($request->upi_merchant_name ?? ''));
+        }
+        if ($request->has('upi_instructions')) {
+            SiteSetting::set('upi_instructions', trim($request->upi_instructions ?? ''));
+        }
+        if ($request->has('upi_qr_enabled')) {
+            SiteSetting::set('upi_qr_enabled', $request->upi_qr_enabled);
+        }
 
         return back()->with('success', 'Payment Gateway settings updated successfully.');
     }

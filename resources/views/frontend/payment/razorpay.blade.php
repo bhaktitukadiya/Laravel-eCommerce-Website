@@ -11,7 +11,7 @@
                 <div class="card-header bg-dark text-white p-4 text-center">
                     <div class="mb-2">
                         <span class="badge bg-success text-white px-3 py-1 text-uppercase fw-bold" style="letter-spacing: 0.08em;">
-                            <i class="fa-solid fa-qrcode me-1"></i> Instant UPI & Razorpay Checkout
+                            <i class="fa-solid fa-shield-halved me-1"></i> Razorpay Secure Checkout
                         </span>
                     </div>
                     <h4 class="th-serif fw-bold mb-1">Complete Your Payment</h4>

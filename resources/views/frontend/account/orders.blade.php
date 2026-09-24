@@ -167,7 +167,7 @@
                                                                     </div>
                                                                     <button type="button" class="btn btn-dark btn-sm py-1 px-3 rounded-2 fw-semibold"
                                                                         onclick="openProductReviewModal({{ $item->product_id }}, '{{ addslashes($item->product_name) }}', '{{ $productImg }}', 5, '')">
-                                                                        <i class="fa-solid fa-star text-warning me-1"></i> Rate & Review
+                                                                        <i class="fa-solid fa-star text-warning me-1"></i> Rate &amp; Review
                                                                     </button>
                                                                 @endif
                                                             @else

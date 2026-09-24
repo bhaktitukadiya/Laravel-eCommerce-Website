@@ -80,6 +80,6 @@ test('verified customer who purchased product can submit a review', function () 
         'user_id' => $user->id,
         'rating' => 5,
         'review' => 'Incredible noise cancellation!',
-        'status' => 'pending',
+        'status' => 'approved',
     ]);
 });

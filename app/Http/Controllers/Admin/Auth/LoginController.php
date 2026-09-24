@@ -7,6 +7,7 @@ use App\Http\Requests\Auth\LoginRequest;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 
 class LoginController extends Controller
@@ -22,12 +23,7 @@ class LoginController extends Controller
                 return redirect()->route('dashboard');
             }
 
-            $previous = url()->previous();
-            $target = ($previous && !str_contains($previous, '/admin') && $previous !== url()->current())
-                ? redirect()->to($previous)
-                : redirect()->route('home');
-
-            return $target
+            return redirect()->route('customer.dashboard')
                 ->with('warning', 'You are not authorise to access')
                 ->with('error', 'You are not authorise to access');
         }
@@ -43,14 +39,13 @@ class LoginController extends Controller
         if (Auth::check()) {
             $user = Auth::user();
             if (!$user->hasAdminAccess()) {
-                $previous = url()->previous();
-                $target = ($previous && !str_contains($previous, '/admin') && $previous !== url()->current())
-                    ? redirect()->to($previous)
-                    : redirect()->route('home');
+                Auth::guard('web')->logout();
+                $request->session()->invalidate();
+                $request->session()->regenerateToken();
 
-                return $target
-                    ->with('warning', 'You are not authorise to access')
-                    ->with('error', 'You are not authorise to access');
+                throw ValidationException::withMessages([
+                    'email' => __('auth.failed'),
+                ]);
             }
         }
 
@@ -64,14 +59,9 @@ class LoginController extends Controller
             $request->session()->invalidate();
             $request->session()->regenerateToken();
 
-            $previous = url()->previous();
-            $target = ($previous && !str_contains($previous, '/admin') && $previous !== url()->current())
-                ? redirect()->to($previous)
-                : redirect()->route('home');
-
-            return $target
-                ->with('warning', 'You are not authorise to access')
-                ->with('error', 'You are not authorise to access');
+            throw ValidationException::withMessages([
+                'email' => __('auth.failed'),
+            ]);
         }
 
         $request->session()->regenerate();

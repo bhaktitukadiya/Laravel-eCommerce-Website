@@ -74,9 +74,7 @@ test('logged in customer cannot access admin dashboard or any admin pages', func
 });
 
 test('user without any role assigned cannot access admin dashboard or any admin pages', function () {
-    $userWithoutRole = User::factory()->create([
-        'role' => null,
-    ]);
+    $userWithoutRole = User::factory()->create();
 
     $response = $this->actingAs($userWithoutRole)->get(route('dashboard'));
 
